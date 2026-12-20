@@ -1,0 +1,250 @@
+.objeto {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  cursor: zoom-in;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Os desenhos atravessam a grade. A borda de cada objeto continua recebendo
+   o toque mesmo nos pontos onde ela avança sobre o vizinho. */
+.objeto .peca, .p-chamada { pointer-events: none; }
+.p-jornal::after, .p-relogio::after, .p-borboleta::after, .p-ramo::after {
+  content: "";
+  position: absolute;
+  top: 99%;
+  z-index: 2;
+}
+.p-jornal::after {
+  left: 33%;
+  width: 43%;
+  height: 48%;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.p-relogio::after {
+  left: 0;
+  width: 95%;
+  height: 19%;
+  clip-path: ellipse(50% 100% at 46% 0);
+}
+.p-borboleta::after { right: 0; width: 64%; height: 14%; }
+.p-ramo::after { left: 0; width: 38%; height: 48%; }
+
+.p-torre .peca {
+  -webkit-mask-image: linear-gradient(#000 73%, transparent);
+  mask-image: linear-gradient(#000 73%, transparent);
+}
+.objeto:focus-visible,
+.exame .fechar:focus-visible {
+  outline: 3px solid #741b12;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px #fff3d2;
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .objeto:hover { z-index: 1; }
+  .objeto:hover .peca { transform: translateY(-2px) scale(1.045); }
+}
+
+.objeto:active .peca { transform: scale(.97); }
+.exame:not([open]) { display: none; }
+.exame {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 2.5rem 1.4rem 1.6rem;
+  width: min(90%, 26rem);
+  max-height: 90vh;
+  max-height: 90dvh;
+  background: #fae2b4 url("assets/papel.webp") 50% 38% / 165% auto;
+  color: #491810;
+  border: 1px solid #714827;
+  outline: 3px double #9d6734;
+  outline-offset: -9px;
+  text-align: center;
+  box-shadow: 0 18px 50px #1008007a;
+}
+
+.exame::backdrop { background-color: rgb(23 14 4 / 70%); }
+.exame .fechar {
+  position: absolute;
+  right: .85rem;
+  top: .85rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #521911;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.exame .fechar:hover { background: #6b2e1015; }
+.exame .ampliacao {
+  display: block;
+  width: 100%;
+  height: min(53vh, 20rem);
+  height: min(53dvh, 20rem);
+  margin: 1rem auto .7rem;
+}
+.exame #nome-objeto {
+  margin: 0;
+  color: #6e2014;
+  font: 400 clamp(2rem, 9vw, 2.75rem)/1.12 "Alex Brush", Georgia, serif;
+}
+.exame #pista {
+  font: 500 1.125rem/1.3 "Alegreya", Georgia, serif;
+  margin: .75rem auto 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .objeto .peca { transition: transform .18s ease-out; }
+  .exame[open] { animation: examinar-objeto .24s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes examinar-objeto {
+    from { opacity: .5; transform: translateY(7px) scale(.94); }
+  }
+}
+
+/* A lente passa a mostrar o número da pista e depois o distintivo. */
+.p-lupa .insignia {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  left: 55%;
+  top: 1%;
+  width: 1.85rem;
+  height: auto;
+  filter: drop-shadow(0 1px 1px #42160566);
+}
+.p-lupa[data-resolvido] .insignia { display: block; }
+
+.p-lupa[data-marca]::before {
+  content: attr(data-marca);
+  position: absolute;
+  left: 56%;
+  top: 4%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #fff1c3;
+  background: #751d17;
+  border: 1px solid #431709;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #e1ad5c, 0 1px 4px #42160566;
+  font: 700 1rem/1 "Alegreya", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  pointer-events: none;
+}
+
+.exame [hidden] { display: none !important; }
+.exame form { margin: 0; }
+.exame.com-pista { padding: 2.65rem 1.55rem 1.3rem; }
+.exame.com-pista .ampliacao {
+  height: clamp(7rem, 29vh, 15rem);
+  height: clamp(7rem, 29dvh, 15rem);
+  margin: .25rem auto .7rem;
+}
+.exame.com-pista #nome-objeto {
+  text-wrap: balance;
+  font-size: clamp(1.75rem, 8.4vw, 2.5rem);
+  outline: none;
+}
+.exame #etapa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  margin: .6rem auto 0;
+  font: 700 .85rem/1.3 "Alegreya", Georgia, serif;
+  letter-spacing: .09em;
+  color: #732314;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.exame #etapa::before, .exame #etapa::after {
+  content: "";
+  flex: 1 0 .4em;
+  max-width: 1.6em;
+  height: 1px;
+  background: #955b22;
+  margin-bottom: .12em;
+}
+.exame.com-pista #pista {
+  margin: .55rem auto 1rem;
+  max-width: 29ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 4.7vw, 1.2rem);
+  line-height: 1.32;
+  color: #341a0c;
+}
+.exame #investigar { display: grid; justify-items: center; }
+.exame #investigar button {
+  min-height: 44px;
+  cursor: pointer;
+  font: 700 1rem/1.2 "Alegreya", Georgia, serif;
+  padding: .7rem 1.35rem;
+  border: 0;
+}
+.exame .continuar {
+  background: #173e2e;
+  color: #fff6db;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px #173e2e, inset 0 0 0 4px #d6ad68, 0 2px 3px #50270842;
+}
+.exame #recomecar {
+  color: #6b1d0e;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  background: transparent;
+}
+.exame #investigar button:focus-visible {
+  outline: 3px solid #521911;
+  outline-offset: 2px;
+}
+.exame #investigar button:hover { filter: brightness(1.15); }
+
+@media (max-height: 34rem) and (min-width: 32rem) {
+  .exame.com-pista {
+    width: min(96%, 44rem);
+    padding: 1.65rem 3.5rem 1.3rem 1.1rem;
+  }
+  .exame.com-pista form {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: center;
+    gap: .7rem;
+  }
+  .exame.com-pista .ampliacao { height: 12rem; }
+  .exame.com-pista #nome-objeto { font-size: 1.88rem; }
+  .exame.com-pista #etapa { margin-top: .24rem; font-size: .77rem; }
+  .exame.com-pista #pista { font-size: 1rem; margin-block: .36rem .6rem; }
+  .exame.resolvido #investigar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+  }
+  .exame #investigar button { padding-inline: .85rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exame.resolvido[open] .ampliacao {
+    animation: revelar-distintivo .62s cubic-bezier(.18,.7,.19,1);
+  }
+  @keyframes revelar-distintivo {
+    from { opacity: 0; transform: translateY(12px) rotate(-9deg) scale(.78); }
+  }
+}

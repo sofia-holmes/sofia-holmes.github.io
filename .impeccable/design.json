@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T23:10:59Z",
+  "title": "Design System: Carta de mistério",
+  "extensions": {
+    "colorMeta": {
+      "verde": {
+        "role": "primary",
+        "displayName": "Esmalte verde",
+        "canonical": "#173e2e",
+        "tonalRamp": [
+          "oklch(15% 0.0170 163.9)",
+          "oklch(26% 0.0340 163.9)",
+          "oklch(38% 0.0472 163.9)",
+          "oklch(49% 0.0531 163.9)",
+          "oklch(61% 0.0520 163.9)",
+          "oklch(72% 0.0446 163.9)",
+          "oklch(84% 0.0297 163.9)",
+          "oklch(95% 0.0111 163.9)"
+        ]
+      },
+      "vinho": {
+        "role": "secondary",
+        "displayName": "Vinho",
+        "canonical": "#761f1c",
+        "tonalRamp": [
+          "oklch(15% 0.0389 26.7)",
+          "oklch(26% 0.0777 26.7)",
+          "oklch(38% 0.1081 26.7)",
+          "oklch(49% 0.1214 26.7)",
+          "oklch(61% 0.1190 26.7)",
+          "oklch(72% 0.1020 26.7)",
+          "oklch(84% 0.0680 26.7)",
+          "oklch(95% 0.0255 26.7)"
+        ]
+      },
+      "ouro": {
+        "role": "tertiary",
+        "displayName": "Filete de ouro",
+        "canonical": "#d6ad68",
+        "tonalRamp": [
+          "oklch(15% 0.0319 79.5)",
+          "oklch(26% 0.0637 79.5)",
+          "oklch(38% 0.0886 79.5)",
+          "oklch(49% 0.0996 79.5)",
+          "oklch(61% 0.0976 79.5)",
+          "oklch(72% 0.0836 79.5)",
+          "oklch(84% 0.0558 79.5)",
+          "oklch(95% 0.0209 79.5)"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel amarelado",
+        "canonical": "#f9daaa",
+        "tonalRamp": [
+          "oklch(15% 0.0227 78.5)",
+          "oklch(26% 0.0455 78.5)",
+          "oklch(38% 0.0632 78.5)",
+          "oklch(49% 0.0711 78.5)",
+          "oklch(61% 0.0696 78.5)",
+          "oklch(72% 0.0597 78.5)",
+          "oklch(84% 0.0398 78.5)",
+          "oklch(95% 0.0149 78.5)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta escura",
+        "canonical": "#301f14",
+        "tonalRamp": [
+          "oklch(15% 0.0105 53.6)",
+          "oklch(26% 0.0210 53.6)",
+          "oklch(38% 0.0293 53.6)",
+          "oklch(49% 0.0329 53.6)",
+          "oklch(61% 0.0322 53.6)",
+          "oklch(72% 0.0276 53.6)",
+          "oklch(84% 0.0184 53.6)",
+          "oklch(95% 0.0069 53.6)"
+        ]
+      },
+      "marfim": {
+        "role": "neutral",
+        "displayName": "Marfim",
+        "canonical": "#fff6db",
+        "tonalRamp": [
+          "oklch(15% 0.0117 91.7)",
+          "oklch(26% 0.0234 91.7)",
+          "oklch(38% 0.0325 91.7)",
+          "oklch(49% 0.0365 91.7)",
+          "oklch(61% 0.0358 91.7)",
+          "oklch(72% 0.0307 91.7)",
+          "oklch(84% 0.0205 91.7)",
+          "oklch(95% 0.0077 91.7)"
+        ]
+      },
+      "couro": {
+        "role": "neutral",
+        "displayName": "Couro verde",
+        "canonical": "#122512",
+        "tonalRamp": [
+          "oklch(15% 0.0139 144.1)",
+          "oklch(26% 0.0277 144.1)",
+          "oklch(38% 0.0386 144.1)",
+          "oklch(49% 0.0433 144.1)",
+          "oklch(61% 0.0425 144.1)",
+          "oklch(72% 0.0364 144.1)",
+          "oklch(84% 0.0243 144.1)",
+          "oklch(95% 0.0091 144.1)"
+        ]
+      },
+      "bilhete": {
+        "role": "neutral",
+        "displayName": "Papel do bilhete",
+        "canonical": "#fae2b4",
+        "tonalRamp": [
+          "oklch(15% 0.0209 83.6)",
+          "oklch(26% 0.0417 83.6)",
+          "oklch(38% 0.0580 83.6)",
+          "oklch(49% 0.0652 83.6)",
+          "oklch(61% 0.0639 83.6)",
+          "oklch(72% 0.0547 83.6)",
+          "oklch(84% 0.0365 83.6)",
+          "oklch(95% 0.0137 83.6)"
+        ]
+      },
+      "fechar": {
+        "role": "neutral",
+        "displayName": "Tinta do botão de fechar",
+        "canonical": "#521911",
+        "tonalRamp": [
+          "oklch(15% 0.0279 30.7)",
+          "oklch(26% 0.0557 30.7)",
+          "oklch(38% 0.0775 30.7)",
+          "oklch(49% 0.0871 30.7)",
+          "oklch(61% 0.0853 30.7)",
+          "oklch(72% 0.0732 30.7)",
+          "oklch(84% 0.0488 30.7)",
+          "oklch(95% 0.0183 30.7)"
+        ]
+      },
+      "recomecar": {
+        "role": "secondary",
+        "displayName": "Tinta do comando de reinício",
+        "canonical": "#6b1d0e",
+        "tonalRamp": [
+          "oklch(15% 0.0363 32.9)",
+          "oklch(26% 0.0726 32.9)",
+          "oklch(38% 0.1010 32.9)",
+          "oklch(49% 0.1134 32.9)",
+          "oklch(61% 0.1112 32.9)",
+          "oklch(72% 0.0953 32.9)",
+          "oklch(84% 0.0635 32.9)",
+          "oklch(95% 0.0238 32.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "titulo": {
+        "displayName": "Título",
+        "purpose": "Assinatura caligráfica da carta."
+      },
+      "leitura": {
+        "displayName": "Leitura",
+        "purpose": "Texto corrido da carta."
+      },
+      "acao": {
+        "displayName": "Ação principal",
+        "purpose": "Rótulo da placa verde."
+      },
+      "mapa": {
+        "displayName": "Mapa",
+        "purpose": "Rótulo da placa menor."
+      },
+      "pista": {
+        "displayName": "Pista",
+        "purpose": "Texto da charada no bilhete."
+      },
+      "etapa": {
+        "displayName": "Etapa",
+        "purpose": "Posição na sequência de pistas."
+      },
+      "comando": {
+        "displayName": "Comandos",
+        "purpose": "Ações do bilhete."
+      }
+    },
+    "shadows": [
+      {
+        "name": "folha",
+        "value": "0 3px 6px #130b0299, 0 17px 31px #100d03a6",
+        "purpose": "Folha sobre o couro."
+      },
+      {
+        "name": "placa",
+        "value": "inset 0 0 0 3px var(--esmalte), inset 0 0 0 4px var(--ouro), 0 2px 3px #50270842",
+        "purpose": "Filete de ouro recuado e sombra sob o esmalte verde ou vinho."
+      },
+      {
+        "name": "bilhete",
+        "value": "0 18px 50px #1008007a",
+        "purpose": "Bilhete sobre a carta escurecida."
+      },
+      {
+        "name": "progresso",
+        "value": "inset 0 0 0 2px #e1ad5c, 0 1px 4px #42160566",
+        "purpose": "Marca de progresso no canto da lupa."
+      }
+    ],
+    "motion": [
+      {
+        "name": "toque",
+        "value": "filter .18s ease-out, transform .18s ease-out",
+        "purpose": "Mudança de brilho e deslocamento das placas."
+      },
+      {
+        "name": "gravura",
+        "value": "transform .18s ease-out",
+        "purpose": "Movimento da gravura sob o ponteiro."
+      },
+      {
+        "name": "exame",
+        "value": "examinar-objeto .24s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Entrada do bilhete."
+      },
+      {
+        "name": "distintivo",
+        "value": "revelar-distintivo .62s cubic-bezier(.18,.7,.19,1)",
+        "purpose": "Revelação do distintivo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "folha-inteira",
+        "value": "(max-width: 29rem)"
+      },
+      {
+        "name": "escrivaninha",
+        "value": "(min-width: 29.01rem)"
+      },
+      {
+        "name": "duas-folhas",
+        "value": "(min-width: 46rem) and (min-aspect-ratio: 1/1), (min-width: 65rem)"
+      },
+      {
+        "name": "bilhete-horizontal",
+        "value": "(max-height: 34rem) and (min-width: 32rem)"
+      }
+    ],
+    "focusRings": [
+      {
+        "name": "placa",
+        "value": "3px solid #271204",
+        "purpose": "Contorno a 3px da placa."
+      },
+      {
+        "name": "gravura",
+        "value": "3px solid #741b12",
+        "purpose": "Contorno a 3px da peça ou do botão de fechar, com halo de 4px em #fff3d2."
+      },
+      {
+        "name": "comando",
+        "value": "3px solid #521911",
+        "purpose": "Contorno a 2px do comando do bilhete."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Confirmar presença",
+      "kind": "button",
+      "refersTo": "confirmar",
+      "description": "Placa larga da ação principal.",
+      "html": "<div class=\"ds-folha\"><a class=\"ds-placa\" role=\"link\" tabindex=\"0\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"> <path d=\"M4.1 17.2a9.6 9.6 0 1 1 3.8 3.4L2.5 22Z\"></path> <path d=\"M8.2 6.6q.5-.3 1.3-.1c.3 0 .4.3.6.7l.9 2c.2.4 0 .7-.3 1l-.7.9c-.1.2 0 .4.1.6.9 1.5 2 2.4 3.4 3 .3.1.5.1.7-.2l1-1.2c.2-.3.4-.3.8-.2l2.1 1c.4.2.4.4.4.7 0 .9-.6 1.7-1.1 2.1-1.1.8-2.3.8-4.1.1a12.3 12.3 0 0 1-6.2-5.5c-.6-1.1-1.1-3.2 1.1-4.9Z\" fill=\"currentColor\" stroke=\"none\"></path> </svg>Confirmar presença</a></div>",
+      "css": ".ds-folha{container-type:inline-size;background:var(--papel,#f9daaa);padding-block:1rem}.ds-placa{--esmalte:var(--verde,#173e2e);width:83.333333%;font:700 clamp(1.05rem, 5.42cqw, 1.6rem)/1.1 Alegreya,Georgia,serif;box-sizing:border-box;margin:auto;display:flex;align-items:center;justify-content:center;gap:.49em;min-height:max(46px,16.5cqw - 6px);padding:.48em .8em;color:var(--marfim,#fff6db);background:var(--esmalte);border:1px solid #4d2b15;border-radius:7px;box-shadow:inset 0 0 0 3px var(--esmalte),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842;cursor:pointer;text-decoration:none;text-align:center;text-wrap:balance}.ds-placa svg{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-placa:focus-visible{outline:3px solid #271204;outline-offset:3px}@media(hover:hover){.ds-placa:hover{filter:brightness(1.18)}}.ds-placa:active{transform:translateY(1px);filter:brightness(1.22)}@media(prefers-reduced-motion:no-preference){.ds-placa{transition:filter .18s ease-out,transform .18s ease-out}}@media(forced-colors:active){.ds-placa{border:2px solid LinkText}.ds-placa:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Ver no mapa",
+      "kind": "button",
+      "refersTo": "mapa",
+      "description": "Placa menor da ação secundária.",
+      "html": "<div class=\"ds-folha\"><a class=\"ds-placa\" role=\"link\" tabindex=\"0\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"> <path d=\"M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z\"></path> <circle cx=\"12\" cy=\"10\" r=\"2.9\"></circle> </svg>Ver no mapa</a></div>",
+      "css": ".ds-folha{container-type:inline-size;background:var(--papel,#f9daaa);padding-block:1rem}.ds-placa{--esmalte:var(--vinho,#761f1c);width:50%;font:700 clamp(.9rem, 4.05cqw, 1.24rem)/1.1 Alegreya,Georgia,serif;box-sizing:border-box;margin:auto;display:flex;align-items:center;justify-content:center;gap:.49em;min-height:max(46px,16.5cqw - 6px);padding:.48em .8em;color:var(--marfim,#fff6db);background:var(--esmalte);border:1px solid #4d2b15;border-radius:7px;box-shadow:inset 0 0 0 3px var(--esmalte),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842;cursor:pointer;text-decoration:none;text-align:center;text-wrap:balance}.ds-placa svg{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-placa:focus-visible{outline:3px solid #271204;outline-offset:3px}@media(hover:hover){.ds-placa:hover{filter:brightness(1.18)}}.ds-placa:active{transform:translateY(1px);filter:brightness(1.22)}@media(prefers-reduced-motion:no-preference){.ds-placa{transition:filter .18s ease-out,transform .18s ease-out}}@media(forced-colors:active){.ds-placa{border:2px solid LinkText}.ds-placa:focus-visible{outline-color:Highlight}}"
+    },
+    {
+      "name": "Lupa",
+      "kind": "custom",
+      "refersTo": "objeto",
+      "description": "A gravura funciona como botão para examinar a peça.",
+      "html": "<div class=\"ds-capa\"><button type=\"button\" class=\"ds-objeto\" aria-label=\"Examinar a lupa\" aria-haspopup=\"dialog\"><svg viewBox=\"-88 -85 245 190\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-cabo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop stop-color=\"#16100b\"/><stop offset=\".14\" stop-color=\"#473626\"/><stop offset=\".21\" stop-color=\"#98724e\"/> <stop offset=\".32\" stop-color=\"#271e16\"/><stop offset=\".59\" stop-color=\"#0b0a08\"/><stop offset=\".87\" stop-color=\"#100b08\"/> <stop offset=\"1\" stop-color=\"#463829\"/> </linearGradient><linearGradient id=\"ds-aro-lupa\" x1=\".16\" y1=\".09\" x2=\".76\" y2=\".93\"> <stop stop-color=\"#080705\"/><stop offset=\".09\" stop-color=\"#f8ebc7\"/><stop offset=\".15\" stop-color=\"#5c4835\"/> <stop offset=\".33\" stop-color=\"#171611\"/><stop offset=\".48\" stop-color=\"#e6d1aa\"/> <stop offset=\".62\" stop-color=\"#2c2119\"/><stop offset=\".88\" stop-color=\"#080705\"/><stop offset=\"1\" stop-color=\"#c8a672\"/> </linearGradient><radialGradient id=\"ds-luz-lupa\" cx=\".45\" cy=\".46\" r=\".55\"> <stop offset=\".14\" stop-color=\"#fffce5\" stop-opacity=\".02\"/><stop offset=\".65\" stop-color=\"#fffce8\" stop-opacity=\".11\"/> <stop offset=\".83\" stop-color=\"#fcffef\" stop-opacity=\".28\"/><stop offset=\".93\" stop-color=\"#9c6537\" stop-opacity=\".4\"/> <stop offset=\"1\" stop-color=\"#492608\" stop-opacity=\".78\"/> </radialGradient></defs><g transform=\"rotate(31)\"> <path fill=\"url(#ds-cabo)\" stroke=\"#120b05\" stroke-width=\"1.85\" d=\"M66-5H84L90-8 151-13Q162-14 162-8V9Q161 15 152 14L90 9 84 5H66Z\"/> <path d=\"M70-6 74-8H77L81-6V6L77 8H74L70 6ZM86-7H91V8H86ZM155-13H157V13H155Z\" fill=\"url(#ds-aro-lupa)\" stroke=\"#20160d\" stroke-width=\".85\"/> <path d=\"M93-5Q132-7 153-10M74-5H83\" stroke=\"#edd0a1\" stroke-linecap=\"round\" stroke-width=\".92\" fill=\"none\" opacity=\".82\"/> <path d=\"M88-6V7M149-10 154-10\" stroke=\"#ffebce\" stroke-width=\"1.6\"/> <circle r=\"68.4\" stroke=\"#080705\" stroke-width=\"5.8\" fill=\"none\"/> <circle r=\"69.1\" stroke=\"url(#ds-aro-lupa)\" stroke-width=\"1.85\" fill=\"none\"/> <circle r=\"65\" fill=\"url(#ds-luz-lupa)\" stroke=\"url(#ds-aro-lupa)\" stroke-width=\"1.3\"/> <path fill=\"#fffbed\" opacity=\".74\" d=\"M-57-20Q-30-78 24-55C-13-67-44-46-57-20Z\"/> <path fill=\"none\" stroke=\"#fff7e5\" stroke-linecap=\"round\" d=\"M-41-44Q-4-75 36-46M36 51Q9 69-20 57\" stroke-width=\"1.8\" opacity=\".52\"/> <path fill=\"none\" stroke=\"#fffdf3\" stroke-linecap=\"round\" d=\"M40-40Q48-33 50-25M53-18 54-15M-51 30-42 42\" stroke-width=\"4.8\" opacity=\".71\"/> <path fill=\"none\" stroke=\"#fff0dc\" stroke-width=\"1.25\" d=\"M-47-49Q-31-65-5-68M-55 40Q-44 55-31 61\"/> </g></svg></button></div>",
+      "css": ".ds-capa{background:var(--papel,#f9daaa);padding:1rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.ds-objeto{grid-column:6/span 3;display:block;min-width:0;padding:0;margin:0;border:0;background:transparent;cursor:zoom-in}.ds-objeto svg{display:block;width:100%;pointer-events:none;overflow:visible}.ds-objeto:focus-visible{outline:3px solid #741b12;outline-offset:3px;box-shadow:0 0 0 4px #fff3d2}@media(hover:hover){.ds-objeto:hover svg{transform:translateY(-2px) scale(1.045)}}.ds-objeto:active svg{transform:scale(.97)}@media(prefers-reduced-motion:no-preference){.ds-objeto svg{transition:transform .18s ease-out}}"
+    },
+    {
+      "name": "Ampliação",
+      "kind": "custom",
+      "refersTo": "exame",
+      "description": "Bilhete para ver de perto a mesma peça da capa.",
+      "html": "<div class=\"ds-exame\" role=\"dialog\" aria-label=\"Lupa\"><button type=\"button\" class=\"ds-fechar\" aria-label=\"Fechar\"><svg aria-hidden=\"true\" height=\"22\" viewBox=\"0 0 24 24\" width=\"22\"><path d=\"m5 5 14 14M5 19 19 5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"></path></svg></button><svg viewBox=\"-88 -85 245 190\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-cabo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"> <stop stop-color=\"#16100b\"/><stop offset=\".14\" stop-color=\"#473626\"/><stop offset=\".21\" stop-color=\"#98724e\"/> <stop offset=\".32\" stop-color=\"#271e16\"/><stop offset=\".59\" stop-color=\"#0b0a08\"/><stop offset=\".87\" stop-color=\"#100b08\"/> <stop offset=\"1\" stop-color=\"#463829\"/> </linearGradient><linearGradient id=\"ds-aro-lupa\" x1=\".16\" y1=\".09\" x2=\".76\" y2=\".93\"> <stop stop-color=\"#080705\"/><stop offset=\".09\" stop-color=\"#f8ebc7\"/><stop offset=\".15\" stop-color=\"#5c4835\"/> <stop offset=\".33\" stop-color=\"#171611\"/><stop offset=\".48\" stop-color=\"#e6d1aa\"/> <stop offset=\".62\" stop-color=\"#2c2119\"/><stop offset=\".88\" stop-color=\"#080705\"/><stop offset=\"1\" stop-color=\"#c8a672\"/> </linearGradient><radialGradient id=\"ds-luz-lupa\" cx=\".45\" cy=\".46\" r=\".55\"> <stop offset=\".14\" stop-color=\"#fffce5\" stop-opacity=\".02\"/><stop offset=\".65\" stop-color=\"#fffce8\" stop-opacity=\".11\"/> <stop offset=\".83\" stop-color=\"#fcffef\" stop-opacity=\".28\"/><stop offset=\".93\" stop-color=\"#9c6537\" stop-opacity=\".4\"/> <stop offset=\"1\" stop-color=\"#492608\" stop-opacity=\".78\"/> </radialGradient></defs><g transform=\"rotate(31)\"> <path fill=\"url(#ds-cabo)\" stroke=\"#120b05\" stroke-width=\"1.85\" d=\"M66-5H84L90-8 151-13Q162-14 162-8V9Q161 15 152 14L90 9 84 5H66Z\"/> <path d=\"M70-6 74-8H77L81-6V6L77 8H74L70 6ZM86-7H91V8H86ZM155-13H157V13H155Z\" fill=\"url(#ds-aro-lupa)\" stroke=\"#20160d\" stroke-width=\".85\"/> <path d=\"M93-5Q132-7 153-10M74-5H83\" stroke=\"#edd0a1\" stroke-linecap=\"round\" stroke-width=\".92\" fill=\"none\" opacity=\".82\"/> <path d=\"M88-6V7M149-10 154-10\" stroke=\"#ffebce\" stroke-width=\"1.6\"/> <circle r=\"68.4\" stroke=\"#080705\" stroke-width=\"5.8\" fill=\"none\"/> <circle r=\"69.1\" stroke=\"url(#ds-aro-lupa)\" stroke-width=\"1.85\" fill=\"none\"/> <circle r=\"65\" fill=\"url(#ds-luz-lupa)\" stroke=\"url(#ds-aro-lupa)\" stroke-width=\"1.3\"/> <path fill=\"#fffbed\" opacity=\".74\" d=\"M-57-20Q-30-78 24-55C-13-67-44-46-57-20Z\"/> <path fill=\"none\" stroke=\"#fff7e5\" stroke-linecap=\"round\" d=\"M-41-44Q-4-75 36-46M36 51Q9 69-20 57\" stroke-width=\"1.8\" opacity=\".52\"/> <path fill=\"none\" stroke=\"#fffdf3\" stroke-linecap=\"round\" d=\"M40-40Q48-33 50-25M53-18 54-15M-51 30-42 42\" stroke-width=\"4.8\" opacity=\".71\"/> <path fill=\"none\" stroke=\"#fff0dc\" stroke-width=\"1.25\" d=\"M-47-49Q-31-65-5-68M-55 40Q-44 55-31 61\"/> </g></svg><h2>Lupa</h2></div>",
+      "css": ".ds-exame{position:relative;box-sizing:border-box;margin:1rem auto;padding:2.5rem 1.4rem 1.6rem;width:min(90%,26rem);max-height:90dvh;overflow:auto;background:#fae2b4;color:#491810;border:1px solid #714827;outline:3px double #9d6734;outline-offset:-9px;text-align:center;box-shadow:0 18px 50px #1008007a}.ds-exame .ds-fechar{position:absolute;right:.85rem;top:.85rem}.ds-exame>svg{display:block;width:100%;height:min(53dvh,20rem);margin:1rem auto .7rem}.ds-exame h2{margin:0;color:#6e2014;font:400 clamp(2rem,9vw,2.75rem)/1.12 \"Alex Brush\",Georgia,serif}.ds-fechar{width:44px;height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#521911}.ds-fechar:hover,.ds-fechar:active{background:#6b2e1015}.ds-fechar:focus-visible{outline:3px solid #741b12;outline-offset:3px;box-shadow:0 0 0 4px #fff3d2}"
+    },
+    {
+      "name": "Fechar",
+      "kind": "button",
+      "refersTo": "fechar",
+      "description": "Controle circular no canto superior do bilhete.",
+      "html": "<button type=\"button\" class=\"ds-fechar\" aria-label=\"Fechar\"><svg aria-hidden=\"true\" height=\"22\" viewBox=\"0 0 24 24\" width=\"22\"><path d=\"m5 5 14 14M5 19 19 5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"></path></svg></button>",
+      "css": ".ds-fechar{width:44px;height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#521911}.ds-fechar:hover,.ds-fechar:active{background:#6b2e1015}.ds-fechar:focus-visible{outline:3px solid #741b12;outline-offset:3px;box-shadow:0 0 0 4px #fff3d2}"
+    },
+    {
+      "name": "Procurar no convite",
+      "kind": "button",
+      "refersTo": "continuar",
+      "description": "Volta à carta para procurar o objeto indicado.",
+      "html": "<div class=\"ds-bilhete\"><button type=\"button\" class=\"ds-comando\">Procurar no convite</button></div>",
+      "css": ".ds-bilhete{background:#fae2b4;padding:1rem;display:grid;justify-items:center}.ds-comando{min-height:44px;cursor:pointer;font:700 1rem/1.2 Alegreya,Georgia,serif;padding:.7rem 1.35rem;border:0;background:var(--verde,#173e2e);color:var(--marfim,#fff6db);border-radius:6px;box-shadow:inset 0 0 0 3px var(--verde,#173e2e),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842}.ds-comando:focus-visible{outline:3px solid #521911;outline-offset:2px}.ds-comando:hover,.ds-comando:active{filter:brightness(1.15)}@media(max-height:34rem) and (min-width:32rem){.ds-comando{padding-inline:.85rem}}"
+    },
+    {
+      "name": "Jogar de novo",
+      "kind": "button",
+      "refersTo": "recomecar",
+      "description": "Reabre a primeira pista depois da última resposta.",
+      "html": "<div class=\"ds-bilhete\"><button type=\"button\" class=\"ds-comando\">Jogar de novo</button></div>",
+      "css": ".ds-bilhete{background:#fae2b4;padding:1rem;display:grid;justify-items:center}.ds-comando{min-height:44px;cursor:pointer;font:700 1rem/1.2 Alegreya,Georgia,serif;padding:.7rem 1.35rem;border:0;color:#6b1d0e;text-decoration:underline;text-underline-offset:.2em;background:transparent}.ds-comando:focus-visible{outline:3px solid #521911;outline-offset:2px}.ds-comando:hover,.ds-comando:active{filter:brightness(1.15)}@media(max-height:34rem) and (min-width:32rem){.ds-comando{padding-inline:.85rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A carta sobre a escrivaninha",
+    "overview": "As flores, o jornal e o mapa ocupam as bordas do papel amarelado. No centro, o espaço livre dá destaque à moldura e à caligrafia.\n\nA lupa convida a investigar. Quem prefere só ler pode ir direto às duas placas esmaltadas.",
+    "keyCharacteristics": [
+      "Gravuras vitorianas com hachuras e reflexos de metal.",
+      "Leitura centralizada sobre papel texturizado.",
+      "Objetos que se ampliam ao toque, ao clique ou pelo teclado."
+    ],
+    "rules": [],
+    "dos": [
+      "Mantenha as áreas de toque nas partes da gravura que ultrapassam a célula.",
+      "Preserve pelo menos 44px de altura nos comandos do bilhete."
+    ],
+    "donts": [
+      "Dependa do ponteiro para revelar uma pista.",
+      "Ative as animações de entrada quando o visitante preferir movimento reduzido."
+    ]
+  }
+}

@@ -3,29 +3,1079 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sofia-Holmes</title>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        min-height: 100svh;
-        display: grid;
-        place-items: center;
-        font-family: system-ui, sans-serif;
-        text-align: center;
-        color: #243b35;
-        background: #faf9f5;
-      }
-
-      main { padding: 1rem; }
-      h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.5rem); }
-      p { margin: 0.5rem 0 0; }
-    </style>
+    <meta name="theme-color" content="#142e21">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Aniversário da Sofia · Sofia Holmes</title>
+    <meta name="description" content="Você está convidado para uma grande aventura! Confirme sua presença no aniversário da Sofia e veja como chegar.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aniversário da Sofia">
+    <meta property="og:description" content="Uma tarde de mistério, diversão e muitas surpresas. Abra o convite para confirmar sua presença e ver o mapa.">
+    <meta property="og:image" content="https://sofia-holmes.github.io/assets/convite.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1536">
+    <meta property="og:image:alt" content="Convite Sofia Holmes com uma lupa, flores e um jornal de Londres.">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="assets/lupa.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/alegreya-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/alex-brush-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/unifrakturmaguntia-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="convite.css">
+    <link rel="stylesheet" href="exame.css">
+    <script defer src="convite.js"></script>
+    <script defer src="examinar.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Sofia-Holmes</h1>
-      <p>Em breve.</p>
+    <main class="convite" data-lacre="B2oTlzpClURj_-wpD_zu0alzjKw51_nwIvjVcpHEnKVhp9BszSaKMnkiuoPzTW5WUnUkjbj2lv2Zvs-eado7W8ozFL0DVSqFEihp6f7cG2PwUYydj8dC4fmZaZ25WBX44ePLj2Cq4jGcENGz_10BFtnR6O2OF5JcJqwuydOoWKepRfNkZmcIKgKFyHJvANuz02Bagtj4ofuPpwG4nuRv6Ix9IuAabG5vajqHUXh7W9plHrEY-5ihDQ7ZyyLoWUp7ZKLhh8hWz_PeHbqvXp19NCGTJ1Cmx4NVemj0fEb9u0drggLLPg">
+      <div class="capa">
+        <div class="cena" role="group" aria-label="Sofia Holmes. Você está convidado para uma grande aventura! Objetos para examinar.">
+          <button type="button" class="objeto p-jornal" data-objeto="jornal" data-nome="Jornal de Londres" data-quadro="-34 -45 611 475" aria-label="Examinar o jornal de Londres" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="0 0 512 236.544" aria-hidden="true" overflow="visible"><use href="#jornal"/></svg>
+          </button>
+          <button type="button" class="objeto p-cartografia" data-objeto="cartografia" data-nome="Mapa de Londres" data-quadro="475 -26 595 391" aria-label="Examinar o mapa de Londres" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="512 0 341.333 236.544" aria-hidden="true" overflow="visible"><use href="#cartografia"/></svg>
+          </button>
+          <button type="button" class="objeto p-buque" data-objeto="buque" data-nome="Flores" data-quadro="790 -75 312 529" aria-label="Examinar as flores" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="853.333 0 170.667 405.504" aria-hidden="true" overflow="visible"><use href="#buque"/></svg>
+          </button>
+          <button type="button" class="objeto p-relogio" data-objeto="relogio" data-nome="Relógio de bolso" data-quadro="-43 204 242 287" aria-label="Examinar o relógio de bolso" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="0 236.544 170.667 202.752" aria-hidden="true" overflow="visible"><use href="#relogio"/></svg>
+          </button>
+          <svg class="peca p-chamada" viewBox="170.667 270.336 682.667 168.96" aria-hidden="true" overflow="visible"><use href="#chamada"/><g text-anchor="middle" font-family="Alegreya, Georgia, serif" font-size="37" font-weight="600" letter-spacing=".55" fill="#201309">
+              <text x="531" y="342" textLength="465" lengthAdjust="spacingAndGlyphs">VOCÊ ESTÁ CONVIDADO(A)</text>
+              <text x="531" y="382" textLength="528" lengthAdjust="spacingAndGlyphs">PARA UMA GRANDE AVENTURA!</text>
+            </g></svg>
+          <button type="button" class="objeto p-borboleta" data-objeto="borboleta" data-nome="Borboleta" data-quadro="834 392 268 235" aria-label="Examinar a borboleta" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="853.333 405.504 170.667 168.96" aria-hidden="true" overflow="visible"><use href="#borboleta"/></svg>
+          </button>
+          <button type="button" class="objeto p-ramo" data-objeto="ramo" data-nome="Ramo de folhas" data-quadro="-88 402 320 529" aria-label="Examinar o ramo de folhas" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="0 439.296 170.667 304.128" aria-hidden="true" overflow="visible"><use href="#ramo"/></svg>
+          </button>
+          <button type="button" class="objeto p-torre" data-objeto="torre" data-nome="Big Ben" data-quadro="808 546 269 478" aria-label="Examinar o Big Ben" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="853.333 574.464 170.667 371.712" aria-hidden="true" overflow="visible"><use href="#torre"/></svg>
+          </button>
+          <button type="button" class="objeto p-selo" data-objeto="selo" data-nome="Selo postal" data-quadro="46 751 186 206" aria-label="Examinar o selo postal" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="0 743.424 256 202.752" aria-hidden="true" overflow="visible"><use href="#selo"/></svg>
+          </button>
+          <button type="button" class="objeto p-emblema" data-objeto="emblema" data-nome="Sofia Holmes" data-quadro="160 394 738 428" aria-label="Examinar a moldura de Sofia Holmes" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="170.667 439.296 682.667 304.128" aria-hidden="true" overflow="visible"><use href="#emblema"/></svg>
+          </button>
+          <button type="button" class="objeto p-lupa" data-objeto="lupa" data-nome="Lupa" data-quadro="428 734 283 232" aria-label="Examinar a lupa" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="426.667 743.424 256 202.752" aria-hidden="true" overflow="visible"><use href="#lupa"/></svg>
+            <svg class="insignia" viewBox="0 0 38 43" aria-hidden="true">
+              <path d="M10 23 5 41l8-3 4 5 2-18 3 18 5-6 7 3-6-18Z" fill="url(#fita)" stroke="#48150e" stroke-width="1.2"/>
+              <path d="M19 1l4 4 5-1 1 5 6 2-2 5 4 4-4 4 1 5-6 1-2 5-5-2-4 3-4-4-5 1-1-6-5-1 2-6-3-4 4-4-1-5 6-1 2-5 5 2Z" fill="url(#latao)" stroke="#502809" stroke-linejoin="round" stroke-width="1.3"/>
+              <circle cx="19" cy="18" r="13" fill="url(#esmalte-verde)" stroke="#f5ca80" stroke-width="1.8"/>
+              <use href="#letra-s" transform="translate(14.6 9.6) scale(.18 .165)" fill="#fff0af"/>
+            </svg>
+          </button>
+        </div>
+        <div class="dedicatoria">
+          <p>Vamos celebrar juntos<br>mais um capítulo dessa história.</p>
+          <svg viewBox="320 396 410 44" aria-hidden="true"><use href="#chamada"/></svg>
+          <p>Será uma tarde cheia de mistério,<br>diversão e muitas surpresas!</p>
+        </div>
+      </div>
+      <section class="carta" aria-labelledby="titulo">
+        <h1 id="titulo">Aniversário da Sofia</h1>
+        <p id="recado" role="status">Para ver os detalhes da festa e confirmar presença, abra o link completo que recebeu da família da Sofia.</p>
+        <noscript><p>Ative o JavaScript no navegador para abrir o convite.</p></noscript>
+        <div id="detalhes" hidden>
+          <time id="data">
+            <span class="quando" aria-hidden="true">
+              <span id="semana"></span>
+              <strong id="dia"></strong>
+              <span id="hora"></span>
+            </span>
+            <span id="mes" aria-hidden="true"></span>
+          </time>
+          <div class="local">
+            <strong id="salao"></strong>
+            <span id="rua"></span>
+            <span id="cidade"></span>
+          </div>
+          <div class="acoes">
+            <a class="acao confirmar" id="whatsapp" rel="noreferrer" aria-label="Confirmar presença pelo WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.1 17.2a9.6 9.6 0 1 1 3.8 3.4L2.5 22Z"/>
+                <path fill="currentColor" stroke="none" d="M8.2 6.6q.5-.3 1.3-.1c.3 0 .4.3.6.7l.9 2c.2.4 0 .7-.3 1l-.7.9c-.1.2 0 .4.1.6.9 1.5 2 2.4 3.4 3 .3.1.5.1.7-.2l1-1.2c.2-.3.4-.3.8-.2l2.1 1c.4.2.4.4.4.7 0 .9-.6 1.7-1.1 2.1-1.1.8-2.3.8-4.1.1a12.3 12.3 0 0 1-6.2-5.5c-.6-1.1-1.1-3.2 1.1-4.9Z"/>
+              </svg>
+              Confirmar presença
+            </a>
+            <a class="acao mapa" id="mapa" rel="noreferrer" aria-label="Ver no mapa do Google">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/>
+                <circle cx="12" cy="10" r="2.9"/>
+              </svg>
+              Ver no mapa
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
+    <dialog id="exame" class="exame" aria-labelledby="nome-objeto" aria-describedby="etapa pista">
+      <form method="dialog">
+        <button type="submit" class="fechar" aria-label="Fechar e voltar ao convite" autofocus>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+        </button>
+        <svg class="ampliacao" aria-hidden="true"><use/></svg>
+        <div class="bilhete">
+          <h2 id="nome-objeto" tabindex="-1"></h2>
+          <p id="etapa" hidden></p>
+          <p id="pista" hidden></p>
+          <div id="investigar" hidden>
+            <button type="submit" class="continuar">Procurar no convite</button>
+            <button type="button" id="recomecar" hidden>Jogar de novo</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <svg class="gravuras" aria-hidden="true" width="0" height="0" focusable="false">
+      <defs>
+        <linearGradient id="papel-jornal" x1=".12" y1=".08" x2=".8" y2=".95">
+          <stop stop-color="#ba8144"/><stop offset=".21" stop-color="#e6bb81"/>
+          <stop offset=".44" stop-color="#f3d5a5"/><stop offset=".69" stop-color="#eac48e"/>
+          <stop offset=".93" stop-color="#d8a467"/><stop offset="1" stop-color="#a96931"/>
+        </linearGradient>
+        <radialGradient id="papel-claro" cx=".5" cy=".44" r=".76">
+          <stop stop-color="#fff0ce"/><stop offset=".66" stop-color="#f9dbac"/>
+          <stop offset=".87" stop-color="#e6b87e"/><stop offset="1" stop-color="#c2854a"/>
+        </radialGradient>
+        <linearGradient id="metal" x1="0" x2=".9" y1="0" y2="1">
+          <stop stop-color="#321508"/><stop offset=".11" stop-color="#c7833f"/>
+          <stop offset=".23" stop-color="#ffdf9e"/><stop offset=".34" stop-color="#80501d"/>
+          <stop offset=".48" stop-color="#421b0e"/><stop offset=".63" stop-color="#e9b467"/>
+          <stop offset=".75" stop-color="#ffedc1"/><stop offset=".83" stop-color="#915225"/>
+          <stop offset="1" stop-color="#371b0d"/>
+        </linearGradient>
+        <linearGradient id="aco" x1=".13" y1="0" x2=".84" y2="1">
+          <stop stop-color="#100d09"/><stop offset=".08" stop-color="#392d23"/>
+          <stop offset=".18" stop-color="#dfc6a0"/><stop offset=".27" stop-color="#191815"/>
+          <stop offset=".47" stop-color="#0c0b08"/><stop offset=".63" stop-color="#7c6f5f"/>
+          <stop offset=".82" stop-color="#19130f"/><stop offset="1" stop-color="#080604"/>
+        </linearGradient>
+        <linearGradient id="cereja" x1=".26" y1="0" x2=".56" y2="1">
+          <stop stop-color="#290904"/><stop offset=".08" stop-color="#991e17"/>
+          <stop offset=".20" stop-color="#f0a568"/><stop offset=".24" stop-color="#9e2a1e"/>
+          <stop offset=".41" stop-color="#49110b"/><stop offset=".65" stop-color="#831c15"/>
+          <stop offset=".8" stop-color="#e77140"/><stop offset=".87" stop-color="#79110c"/>
+          <stop offset="1" stop-color="#2f0903"/>
+        </linearGradient>
+        <linearGradient id="folha" x1=".15" y1="0" x2=".85" y2=".95">
+          <stop stop-color="#222714"/><stop offset=".34" stop-color="#61602f"/>
+          <stop offset=".47" stop-color="#898249"/><stop offset=".52" stop-color="#45471e"/>
+          <stop offset=".78" stop-color="#333918"/><stop offset="1" stop-color="#1d200d"/>
+        </linearGradient>
+        <radialGradient id="petala-marfim" cx=".42" cy=".19" r=".88">
+          <stop stop-color="#fff9df"/><stop offset=".45" stop-color="#f9ebc7"/>
+          <stop offset=".82" stop-color="#d1ac76"/><stop offset="1" stop-color="#8b5428"/>
+        </radialGradient>
+        <linearGradient id="petala-vinho" x1=".5" y1="0" x2=".3" y2="1">
+          <stop stop-color="#b94738"/><stop offset=".22" stop-color="#872119"/>
+          <stop offset=".58" stop-color="#651315"/><stop offset=".83" stop-color="#3c0e0b"/>
+          <stop offset="1" stop-color="#210a05"/>
+        </linearGradient>
+        <radialGradient id="ambar" cx=".4" cy=".3" r=".66">
+          <stop stop-color="#ffe4a9"/><stop offset=".5" stop-color="#eeb15c"/><stop offset="1" stop-color="#9c5018"/>
+        </radialGradient>
+        <linearGradient id="cabo" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#16100b"/><stop offset=".14" stop-color="#473626"/><stop offset=".21" stop-color="#98724e"/>
+          <stop offset=".32" stop-color="#271e16"/><stop offset=".59" stop-color="#0b0a08"/><stop offset=".87" stop-color="#100b08"/>
+          <stop offset="1" stop-color="#463829"/>
+        </linearGradient>
+        <pattern id="fibra" width="59" height="47" patternUnits="userSpaceOnUse">
+          <path stroke="#754521" stroke-width="1" opacity=".27" fill="none"
+            d="M2 3l1 2m26 3 3-2m8 5 3 2M7 21l2-3m12 21-2 2m32-11 4 1M41 37l3 3m-23-20 3 1M14 11l2 2M4 40l4-3m21-7 2 4m15-14h3"/>
+          <path stroke="#fff1c7" stroke-width="1.3" opacity=".4" fill="none"
+            d="M4 12l3-2m16-4 1 1m11 18 3-2m-24 8 3-1M3 28l1 2m32 11 3-1m16-25-4 3m-7-12 2 2m-19 8 1-2m-11 9-2 3m35 13 4-2"/>
+          <g fill="#522605" opacity=".22"><circle cx="10" cy="8" r=".7"/><circle cx="24" cy="32" r="1"/>
+            <circle cx="44" cy="27" r=".6"/><circle cx="55" cy="6" r="1.2"/><circle cx="12" cy="43" r=".8"/></g>
+        </pattern>
+        <pattern id="gravura" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <path stroke="#3e2414" opacity=".64" stroke-width="1.4" d="M1 0v5"/>
+        </pattern>
+        <pattern id="janelas" width="12" height="22" patternUnits="userSpaceOnUse">
+          <path fill="#271609" d="M2 19V5l4-4 4 4v14Z"/>
+          <path fill="#b98b52" d="M4 18V6l1-2v14Zm3 0V4l1 2v12Z"/>
+        </pattern>
+        <filter id="sombra-folha" x="-.2" y="-.24" width="1.45" height="1.55" color-interpolation-filters="sRGB">
+          <feDropShadow dx="1" dy="5" stdDeviation="5.5" flood-color="#562000" flood-opacity=".61"/>
+        </filter>
+        <filter id="sombra-objeto" x="-.5" y="-.55" width="2" height="2.2" color-interpolation-filters="sRGB">
+          <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#371a09" flood-opacity=".57"/>
+        </filter>
+        <filter id="relevo" x="-.2" y="-.34" width="1.5" height="1.75" color-interpolation-filters="sRGB">
+          <feDropShadow dx=".7" dy="1.4" stdDeviation="1.2" flood-color="#3c1b08" flood-opacity=".7"/>
+        </filter>
+        <!-- Selo bicolor em talho-doce. O contorno, o camafeu e a inscrição são independentes. -->
+        <mask id="picote" maskUnits="userSpaceOnUse" x="-60" y="-72" width="120" height="144">
+          <rect x="-58" y="-70" width="116" height="140" rx="1" fill="white" stroke="black" stroke-width="5.3" stroke-linecap="round" stroke-dasharray=".05 7.95"/>
+        </mask>
+        <linearGradient id="carmim" x1=".09" y1=".12" x2=".78" y2="1">
+          <stop stop-color="#6c1c18"/><stop offset=".46" stop-color="#983322"/><stop offset="1" stop-color="#741b14"/>
+        </linearGradient>
+        <pattern id="trama-selo" patternUnits="userSpaceOnUse" width="10" height="4">
+          <path d="M0 2Q2.5-1 5 2T10 2M0 2Q2.5 5 5 2T10 2" fill="none" stroke="#edbb80" stroke-width=".4"/>
+        </pattern>
+        <pattern id="buril" patternUnits="userSpaceOnUse" width="4" height="1.7" patternTransform="rotate(-18)">
+          <path d="M0 .45H4" stroke="#772315" stroke-width=".6"/>
+        </pattern>
+        <g id="canto-selo" stroke="#f3c691" stroke-linejoin="round">
+          <path fill="none" stroke-width=".8" d="M-41-37V-54H-25M-40-41Q-31-38-29-48C-27-55-21-49-23-47S-26-47-25-48M-36-40Q-32-34-36-31T-40-34Q-39-36-37-34M-30-49Q-35-53-38-50T-35-44Q-32-44-34-47M-16-53L-39-26"/>
+          <path fill="#edb77e" stroke="none" d="M-39-52Q-31-56-29-50Q-35-53-39-52ZM-35-43Q-42-40-39-48Q-39-43-35-43ZM-28-43Q-34-42-31-38Z"/>
+          <circle cx="-36" cy="-47" r="1" fill="#efc992"/>
+          <path stroke="none" fill="#f9d8aa" d="M-14-55l1 1-1 1-1-1Zm-27 28 1 1-1 1-1-1Z"/>
+        </g>
+        <g id="camafeu">
+          <path fill="#ecc18f" d="M-16-34C-13-41 1-42 8-39Q22-37 22-23Q31-11 19-7C15-6 9-6 10 2Q11 11 23 18L21 22Q4 22-16 31L-19 28C-12 21-9 18-9 11Q-8 7-12 7L-19 7Q-23 6-22 3L-21 1Q-25-.6-22-2Q-25-4-23-5L-22-8Q-28-8-27-10L-21-18Q-24-21-22-24L-19-31Z"/>
+          <path fill="#af6044" d="M-17-29Q-11-33-6-29C0-25-6-19-1-15Q-1-9 3-9C0-13 3-18 6-16S5-6 3-5Q5-2 7 0L10 4Q9-5 17-6C26-6 30-18 21-24Q23-40 5-39L-12-36Z"/>
+          <path stroke="#f8d3a1" fill="none" stroke-width=".82" d="M-17-30C-4-37-1-25 8-24Q20-22 17-15T12-12C10-15 15-17 15-14M-9-30C1-29-2-19 7-20Q13-20 10-15Q7-8 12-7M-9-32Q-4-36 3-30T16-24Q25-22 24-15T18-10Q14-12 18-14M2-35C3-31 16-29 19-24M8-36Q17-35 19-28M-6-28Q1-27 2-21M-5-25Q-1-16 1-17M5-8Q7-9 7-13C8-20 1-18 2-13Q4-14 4-12L3-11"/>
+          <path fill="#823021" d="M-21-22Q-14-26-10-21Q-15-23-21-21ZM-20-19Q-17-20-13-18L-17-17Q-19-16-19-18ZM-23-4Q-21-4-17-3.3L-22-2.8ZM-26-9Q-22-9-21-10L-22-8.5ZM-18 6Q-10 5-4 1Q-6 6-9 10Q-8 6-18 6Z"/>
+          <path d="M-20-16Q-17-14-14-16M-20-.7Q-18-.4-18-2M-5-17Q-7-13-4-11M-9 10Q-5 8-2 4M-9 14Q-3 11 3 6M-10 17Q-1 11 5 9" stroke="#9a442a" stroke-width=".64" fill="none"/>
+          <path fill="url(#buril)" d="M-24-10-20-15-21-10ZM-10-23Q-4-22-5-16C-7-4-12-6-19-3Q-12 3-19 6Q-6 5 0-4Q2-15-10-23ZM7-7Q6 3-8 10L-10 18 14 12Q9 6 10-3ZM-17 28Q-4 17 17 15L22 22Q4 22-16 31Z"/>
+          <g stroke="#8a3523" stroke-width=".7" fill="none">
+            <path d="M-15 24Q-4 14 14 12M-11 20Q1 24 18 14" stroke-width="1.3" stroke-linecap="round" stroke-dasharray=".3 2.1"/>
+            <path d="M-12 19Q2 22 17 12M-17 26Q-3 19 22 18M-13 27Q0 21 22 20"/>
+          </g>
+          <circle cx="4.2" cy="-7" r="1.8" fill="#fce1b1" stroke="#a45130" stroke-width=".85"/>
+          <path d="M-21-33Q-3-42 14-28L11-35 6-34 4-41-1-37-7-45-10-38-15-42-16-36-22-39Z" fill="#8b2e1c" stroke="#f6ca92" stroke-width="1.1"/>
+          <path d="M-20-31Q-6-39 12-28" fill="none" stroke="#ffd9a8" stroke-width="1.8"/>
+          <path d="M-18-35Q-6-42 10-32" fill="none" stroke="#f6c793" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".1 3"/>
+          <path d="M-6-42l2.2 3-1.8 2-2.1-2Z" fill="#ffdda7"/>
+        </g>
+        <g id="estampilha">
+          <rect x="-59" y="-71" width="118" height="142" mask="url(#picote)" fill="url(#papel-jornal)"/>
+          <rect x="-57" y="-69" width="114" height="138" mask="url(#picote)" fill="#ffe5b5" opacity=".66"/>
+          <rect x="-49" y="-61" width="98" height="122" rx="1" fill="url(#carmim)"/>
+          <rect x="-47" y="-59" width="94" height="118" stroke="#e5ae79" stroke-width=".9" fill="url(#trama-selo)"/>
+          <rect x="-44" y="-56" width="88" height="112" stroke="#f6d29e" stroke-width="1.5" fill="url(#carmim)"/>
+          <use href="#canto-selo"/><use href="#canto-selo" transform="scale(-1 1)"/>
+          <use href="#canto-selo" transform="translate(0 -19) scale(1 -1)"/><use href="#canto-selo" transform="translate(0 -19) scale(-1)"/>
+          <ellipse cy="-9" rx="35" ry="43" fill="url(#trama-selo)" stroke="#e3ac75" stroke-width=".7"/>
+          <ellipse cy="-9" rx="32.5" ry="40.4" fill="url(#carmim)" stroke="#f5ce9a" stroke-width=".85"/>
+          <ellipse cy="-9" rx="30.6" ry="38.5" fill="none" stroke="#d79666" stroke-width=".85" stroke-dasharray="1.4 1.7"/>
+          <use href="#camafeu" transform="translate(1 -1) scale(.97)"/>
+          <path d="M-41 36H41M-42 54H42" stroke="#eec393" fill="none" stroke-width="1.2"/>
+          <text x="0" y="51" font-family="Alegreya,Georgia,serif" font-size="15" font-weight="700" fill="#ffdcaa" text-anchor="middle" letter-spacing="1.35">POSTAGE</text>
+          <rect x="-49" y="-61" width="98" height="122" fill="url(#fibra)" opacity=".57"/>
+        </g>
+        <!-- Ramos, flores de marfim e dália. -->
+        <g id="folha-longa">
+          <path fill="url(#folha)" stroke="#32240f" stroke-width=".95" d="M0 0C-15-7-13-27-5-34Q1-42 1-50C13-35 19-15 0 0Z"/>
+          <path fill="none" stroke="#a69456" stroke-width=".95" d="M0 0Q-3-19 2-44M-1-8l-8-10m8 4 9-12m-8 4-6-9m7 1 5-6"/>
+          <path fill="none" stroke="#252712" stroke-width=".7" d="M1-3Q-1-26 2-40m-1 16 7-10m-9 15-7-9m9 17 7-10"/>
+        </g>
+        <g id="folha-curta">
+          <path fill="url(#folha)" stroke="#261f0e" stroke-width=".9" d="M0 0C-4-9-13-15-7-24c4-6 11-10 14-14C10-24 15-9 0 0Z"/>
+          <path fill="none" stroke="#b59756" stroke-width=".85" d="M0-1 6-34M2-13l-6-7m7 3 5-9"/>
+        </g>
+        <g id="haste">
+          <path fill="none" stroke="#443518" stroke-width="3.3" d="M0 0Q-6-67 11-122"/>
+          <path fill="none" stroke="#a88748" stroke-width="1" d="M1 0Q-5-67 12-122"/>
+          <use href="#folha-longa" transform="translate(9 -103) rotate(15) scale(.78)"/>
+          <use href="#folha-longa" transform="translate(5 -83) rotate(-25) scale(.78)"/>
+          <use href="#folha-longa" transform="translate(2 -68) rotate(51) scale(.87)"/>
+          <use href="#folha-longa" transform="translate(1 -52) rotate(-49) scale(-.91 .92)"/>
+          <use href="#folha-longa" transform="translate(0 -37) rotate(58)"/>
+          <use href="#folha-longa" transform="translate(-1 -24) rotate(-53) scale(-.83 .93)"/>
+          <use href="#folha-curta" transform="translate(0 -8) rotate(53) scale(.87)"/>
+        </g>
+        <g id="samambaia">
+          <path fill="none" stroke="#372c10" stroke-width="3.2" d="M0 0Q-5-90 0-172"/>
+          <path fill="none" stroke="#b09158" stroke-width=".8" d="M1 0Q-4-90 1-172"/>
+          <use href="#folha-curta" transform="translate(-2 -20) rotate(56) scale(0.46)"/><use href="#folha-curta" transform="translate(-2 -26) rotate(-56) scale(-0.46 0.46)"/>
+          <use href="#folha-curta" transform="translate(-2 -35) rotate(54.1) scale(0.58)"/><use href="#folha-curta" transform="translate(-2 -41) rotate(-54.1) scale(-0.58 0.58)"/>
+          <use href="#folha-curta" transform="translate(-2 -50) rotate(52.2) scale(0.69)"/><use href="#folha-curta" transform="translate(-2 -56) rotate(-52.2) scale(-0.69 0.69)"/>
+          <use href="#folha-curta" transform="translate(-2 -65) rotate(50.3) scale(0.77)"/><use href="#folha-curta" transform="translate(-2 -71) rotate(-50.3) scale(-0.77 0.77)"/>
+          <use href="#folha-curta" transform="translate(-2 -80) rotate(48.4) scale(0.81)"/><use href="#folha-curta" transform="translate(-2 -86) rotate(-48.4) scale(-0.81 0.81)"/>
+          <use href="#folha-curta" transform="translate(-2 -95) rotate(46.5) scale(0.81)"/><use href="#folha-curta" transform="translate(-2 -101) rotate(-46.5) scale(-0.81 0.81)"/>
+          <use href="#folha-curta" transform="translate(-2 -110) rotate(44.6) scale(0.77)"/><use href="#folha-curta" transform="translate(-2 -116) rotate(-44.6) scale(-0.77 0.77)"/>
+          <use href="#folha-curta" transform="translate(-2 -125) rotate(42.7) scale(0.69)"/><use href="#folha-curta" transform="translate(-2 -131) rotate(-42.7) scale(-0.69 0.69)"/>
+          <use href="#folha-curta" transform="translate(-2 -140) rotate(40.8) scale(0.58)"/><use href="#folha-curta" transform="translate(-2 -146) rotate(-40.8) scale(-0.58 0.58)"/>
+          <use href="#folha-curta" transform="translate(-2 -155) rotate(38.900000000000006) scale(0.46)"/><use href="#folha-curta" transform="translate(-2 -161) rotate(-38.900000000000006) scale(-0.46 0.46)"/>
+          <use href="#folha-longa" transform="translate(0 -156) scale(.51)"/>
+        </g>
+        <g id="botao">
+          <path fill="#b89a54" stroke="#572e0e" stroke-width="1.4" d="M0 8C-11 4-8-9 1-9 12-6 9 6 0 8Z"/>
+          <path fill="#f1d288" d="M-4-2Q-3-8 3-6L0 0Z"/>
+          <path fill="#6e591d" d="M0 8Q-6 6-7-1L0 5 7-2Q7 6 0 8"/>
+        </g>
+        <g id="botoes" stroke="#65552d" stroke-width="1.7">
+          <path fill="none" d="M0 0Q-12-46 4-82M-4-28l-16-15M-3-48l15-18M-1-57l-12-15"/>
+          <use href="#botao" transform="translate(6 -84) rotate(19) scale(.88)"/>
+          <use href="#botao" transform="translate(-21 -46) rotate(-36) scale(.68)"/>
+          <use href="#botao" transform="translate(14 -68) rotate(39) scale(.54)"/>
+          <use href="#botao" transform="translate(-15 -73) rotate(-29) scale(.58)"/>
+        </g>
+        <g id="petala">
+          <path fill="url(#petala-marfim)" stroke="#966236" stroke-width=".86" d="M0 1C-6-5-18-17-10-28c3-4 6-5 10-4 5-3 11 0 13 7C16-14 6-5 0 1Z"/>
+          <path stroke="#b58e55" stroke-width=".74" fill="none" d="M-1-3Q-8-14-6-23M1-4Q5-13 3-26M3-5l5-13"/>
+          <path fill="#fff7e1" opacity=".88" d="M-10-19q-1-12 9-11Q-7-27-10-19Z"/>
+        </g>
+        <g id="miolo">
+          <circle r="9" fill="#693e12"/>
+          <circle r="7" fill="url(#ambar)"/>
+          <circle r="6.5" stroke="#56310f" stroke-width="2.3" stroke-dasharray="1.8 2" fill="none"/>
+          <circle r="4.5" stroke="#f5db86" stroke-width="3" stroke-dasharray="2.4 2.3" fill="none"/>
+          <circle r="2.9" stroke="#884c14" stroke-width="1.7" stroke-dasharray="1 2" fill="none"/>
+        </g>
+        <g id="flor">
+          <use href="#petala" transform="rotate(0)"/>
+          <use href="#petala" transform="rotate(72)"/>
+          <use href="#petala" transform="rotate(144)"/>
+          <use href="#petala" transform="rotate(216)"/>
+          <use href="#petala" transform="rotate(288)"/>
+          <use href="#miolo"/>
+        </g>
+        <g id="corola">
+          <path fill="url(#petala-vinho)" stroke="#461310" stroke-width="1.1" d="M-1 1C-15-24-26-45-14-59q7-11 13-7 10-6 17 3C33-48 15-19 2 0Z"/>
+          <g fill="none" stroke-linecap="round">
+            <path stroke="#59120d" stroke-width="1.2" d="M-1-8Q-20-48-11-58M2-7Q19-44 12-59M-2-6Q-9-47-3-61"/>
+            <path stroke="#e09870" opacity=".73" stroke-width="1.4" d="M-10-34Q-16-58-5-63M6-22Q18-59 5-64M-1-17Q-3-52 1-56"/>
+          </g>
+        </g>
+        <g id="dalia">
+          <use href="#corola" transform="rotate(0)"/>
+          <use href="#corola" transform="rotate(27.69)"/>
+          <use href="#corola" transform="rotate(55.38)"/>
+          <use href="#corola" transform="rotate(83.08)"/>
+          <use href="#corola" transform="rotate(110.77)"/>
+          <use href="#corola" transform="rotate(138.46)"/>
+          <use href="#corola" transform="rotate(166.15)"/>
+          <use href="#corola" transform="rotate(193.85)"/>
+          <use href="#corola" transform="rotate(221.54)"/>
+          <use href="#corola" transform="rotate(249.23)"/>
+          <use href="#corola" transform="rotate(276.92)"/>
+          <use href="#corola" transform="rotate(304.62)"/>
+          <use href="#corola" transform="rotate(332.31)"/>
+          <use href="#corola" transform="rotate(10) scale(0.78)"/>
+          <use href="#corola" transform="rotate(42.73) scale(0.78)"/>
+          <use href="#corola" transform="rotate(75.45) scale(0.78)"/>
+          <use href="#corola" transform="rotate(108.18) scale(0.78)"/>
+          <use href="#corola" transform="rotate(140.91) scale(0.78)"/>
+          <use href="#corola" transform="rotate(173.64) scale(0.78)"/>
+          <use href="#corola" transform="rotate(206.36) scale(0.78)"/>
+          <use href="#corola" transform="rotate(239.09) scale(0.78)"/>
+          <use href="#corola" transform="rotate(271.82) scale(0.78)"/>
+          <use href="#corola" transform="rotate(304.55) scale(0.78)"/>
+          <use href="#corola" transform="rotate(337.27) scale(0.78)"/>
+          <use href="#corola" transform="rotate(22) scale(0.52)"/>
+          <use href="#corola" transform="rotate(62) scale(0.52)"/>
+          <use href="#corola" transform="rotate(102) scale(0.52)"/>
+          <use href="#corola" transform="rotate(142) scale(0.52)"/>
+          <use href="#corola" transform="rotate(182) scale(0.52)"/>
+          <use href="#corola" transform="rotate(222) scale(0.52)"/>
+          <use href="#corola" transform="rotate(262) scale(0.52)"/>
+          <use href="#corola" transform="rotate(302) scale(0.52)"/>
+          <use href="#corola" transform="rotate(342) scale(0.52)"/>
+          <circle r="17" fill="#331008"/>
+          <circle r="14" fill="#25110a" stroke="#832215" stroke-width="5" stroke-dasharray="4 2"/>
+          <circle r="10" stroke="#edb967" stroke-width="3" stroke-dasharray="1.6 3.8" fill="none"/>
+          <circle r="5" stroke="#d58b37" stroke-width="2" stroke-dasharray="1 4" fill="none"/>
+        </g>
+        <!-- Contrastes e remates próprios das letras do nome. -->
+        <path id="letra-s" d="M45 5 47 28Q35 39 34 26C33 19 35 8 27 7 17 6 13 14 16 25c3 9 17 21 24 31 15 19 10 46-14 47C6 105-3 90 1 76q5-13 14-6c-3 13 0 26 10 25 10 0 12-14 5-26C23 57 9 47 4 35-7 8 17-8 45 5Z"/>
+        <path id="letra-o" fill-rule="evenodd" d="M0 23Q0 0 21 0T42 23V61Q42 85 21 85T0 61ZM14 19V66Q14 77 21 77T28 66V19Q28 8 21 8T14 19Z"/>
+        <path id="letra-f" d="M0 1H38L36 25H32Q30 8 19 8V39Q28 38 29 30H33V54H29Q27 46 19 46V73Q19 82 24 83V85H0V83Q5 81 5 73V12Q5 4 0 3Z"/>
+        <path id="letra-i" d="M0 1H24V3Q19 5 19 12V73Q19 81 24 83V85H0V83Q5 80 5 73V12Q5 4 0 3Z"/>
+        <path id="letra-a" fill-rule="evenodd" d="M3 82Q8 79 10 70L25 9 22 2H43L58 71Q60 81 65 83V85H38V83Q43 80 42 74L39 60H21L18 74Q17 81 22 83V85H3ZM22 52H37L30 18Z"/>
+        <path id="letra-h" d="M0 0H30V2Q24 4 24 13V47H40V13Q40 4 34 2V0H64V2Q57 5 57 13V88Q57 99 64 101V103H34V101Q40 98 40 89V54H24V89Q24 98 30 101V103H0V101Q7 98 7 89V13Q7 5 0 2Z"/>
+        <path id="letra-l" d="M0 1H25V3Q19 6 19 13V77Q34 77 37 59H40L39 85H0V83Q5 80 5 72V12Q5 5 0 3Z"/>
+        <path id="letra-m" d="M0 1H22L34 45 47 1H66V3Q61 6 61 12V73Q61 80 66 83V85H42V83Q47 81 47 73V26L32 75H29L14 26V73Q14 80 20 83V85H0V83Q5 80 5 73V12Q5 5 0 3Z"/>
+        <path id="letra-e" d="M0 1H40L39 25H36Q34 8 19 8V37Q29 37 30 28H34V54H30Q28 45 19 45V77Q35 77 38 60H41L40 85H0V83Q5 81 5 73V12Q5 5 0 3Z"/>
+        <g id="assinatura" fill="#0d0806" stroke="#f3d4a2" stroke-width="1.5" paint-order="stroke fill" stroke-linejoin="round">
+          <use href="#letra-s" transform="translate(257 582)"/>
+          <use href="#letra-o" transform="translate(308 592)"/>
+          <use href="#letra-f" transform="translate(352 591)"/>
+          <use href="#letra-i" transform="translate(392 591)"/>
+          <use href="#letra-a" transform="translate(414 591)"/>
+          <use href="#letra-h" transform="translate(504 581) scale(.96 1)"/>
+          <use href="#letra-o" transform="translate(566 592)"/>
+          <use href="#letra-l" transform="translate(610 591)"/>
+          <use href="#letra-m" transform="translate(653 591) scale(.96 1)"/>
+          <use href="#letra-e" transform="translate(719 591)"/>
+          <use href="#letra-s" transform="translate(762 592) scale(.99 .855)"/>
+        </g>
+        <path id="moldura" d="M526 482C499 449 446 466 432 521Q402 510 379 542C339 504 263 505 247 558Q222 552 227 577C177 607 180 668 224 694Q216 719 242 715C272 764 327 756 359 728Q385 756 450 745Q503 743 526 754Q554 742 604 745Q666 757 697 728C734 755 789 763 814 716Q840 721 832 695C877 667 878 608 832 578Q837 554 811 558C790 506 719 508 674 542Q657 511 620 521C606 465 552 450 526 482Z"/>
+        <path id="filete" d="M515 496Q473 455 446 534Q409 526 382 554C339 518 269 526 261 572Q235 567 241 589C197 614 197 660 238 682Q232 703 253 699C275 744 322 741 358 712Q391 737 451 728L513 731M537 496Q585 454 607 534Q647 526 673 554C718 516 783 527 799 572Q822 568 818 590C859 612 863 655 819 682Q826 703 803 699C782 740 731 743 698 712Q671 735 605 728L540 731"/>
+        <g id="floreio" fill="#8d4e18">
+          <path d="M0-20Q-10-13-4-6L0-2 4-6Q10-13 0-20M0 20Q-10 13-4 6L0 2 4 6Q10 13 0 20"/>
+          <path d="M-3 1Q-14-18-21-9C-25-3-17 3-15-4Q-13-8-7 0Q-17 1-17 8Q-11 7-6 4L0 1Z"/>
+          <path d="M3 1Q14-18 21-9C25-3 17 3 15-4Q13-8 7 0Q17 1 17 8Q11 7 6 4L0 1Z"/>
+          <circle r="4.6" fill="#e2ab60" stroke="#68370e" stroke-width="2"/>
+        </g>
+        <g id="arabesco" fill="none" stroke="#90531e" stroke-width="3.5" stroke-linecap="round">
+          <path d="M0 0Q-14-18-40-10C-60-2-69 4-75-2c-8-9 8-14 6-4m4 5q-6-11 8-16-2 8-8 16M-81-6q-7 2-3 8t11 3"/>
+          <path fill="#9d5e21" stroke="none" d="M-35-7q-9-17-15-8-5 7 7 8m11-3q-4-10 7-10 0 6-7 10"/>
+        </g>
+        <g id="ramalhete">
+          <use href="#haste" transform="translate(514 620) rotate(-25) scale(.92)"/>
+          <use href="#haste" transform="translate(533 622) rotate(17) scale(.96)"/>
+          <use href="#haste" transform="translate(497 628) rotate(-17) scale(-.7 .92)"/>
+          <use href="#haste" transform="translate(533 600) rotate(61) scale(.56)"/>
+          <use href="#botoes" transform="translate(522 563) rotate(52) scale(.77)"/>
+          <use href="#botoes" transform="translate(492 592) rotate(-39) scale(.9)"/>
+          <use href="#haste" transform="translate(505 624) rotate(225) scale(.98 .9)"/>
+          <use href="#haste" transform="translate(508 614) rotate(197) scale(-.8 .78)"/>
+          <use href="#haste" transform="translate(515 626) rotate(128) scale(.95 .99)"/>
+          <use href="#haste" transform="translate(532 631) rotate(156) scale(-.8 .68)"/>
+          <use href="#botoes" transform="translate(506 636) rotate(253) scale(.82)"/>
+          <use href="#flor" transform="translate(520 553) rotate(14) scale(1.15)"/>
+          <use href="#flor" transform="translate(486 584) rotate(-10) scale(1.09)"/>
+          <use href="#flor" transform="translate(493 639) rotate(32) scale(1.21)"/>
+          <use href="#flor" transform="translate(533 660) rotate(-16) scale(.94)"/>
+          <use href="#flor" transform="translate(555 590) rotate(-6) scale(.58)"/>
+          <use href="#flor" transform="translate(477 612) rotate(7) scale(.46)"/>
+        </g>
+        <!-- A condecoração encontrada no fim da investigação. -->
+        <linearGradient id="latao" x1=".2" y1=".05" x2=".76" y2=".92">
+          <stop stop-color="#7c4217"/><stop offset=".11" stop-color="#eab562"/>
+          <stop offset=".24" stop-color="#fff0ad"/><stop offset=".42" stop-color="#c48a36"/>
+          <stop offset=".65" stop-color="#8b4d14"/><stop offset=".81" stop-color="#ffd075"/>
+          <stop offset=".94" stop-color="#fff4bf"/><stop offset="1" stop-color="#b57827"/>
+        </linearGradient>
+        <linearGradient id="fita" x1="0" x2="1" y1="0" y2=".04">
+          <stop stop-color="#440c0b"/><stop offset=".17" stop-color="#9e2920"/>
+          <stop offset=".31" stop-color="#661614"/><stop offset=".62" stop-color="#a63223"/>
+          <stop offset=".93" stop-color="#64100d"/><stop offset="1" stop-color="#340d08"/>
+        </linearGradient>
+        <radialGradient id="esmalte-verde" cx=".39" cy=".3" r=".69">
+          <stop stop-color="#53704c"/><stop offset=".47" stop-color="#214a35"/>
+          <stop offset=".92" stop-color="#0d2f24"/><stop offset="1" stop-color="#031911"/>
+        </radialGradient>
+        <pattern id="cetim" width="3.4" height="10" patternUnits="userSpaceOnUse">
+          <path stroke="#f0a36e" stroke-width=".75" opacity=".45" d="M1 0V10"/>
+        </pattern>
+        <g id="raio-medalha" stroke-linejoin="round">
+          <path d="M-14-83-9-108-6-102 0-121 6-102 9-108 14-83Z" fill="url(#latao)" stroke="#502809" stroke-width="1.4"/>
+          <path d="M0-120 0-83-5-100ZM9-106 11-81 6-83Z" fill="#794415"/>
+          <path d="M0-118 5-100 1-85ZM-9-105-10-84-12-83Z" fill="#ffdc8c"/>
+          <path d="M-5-91 0-114 5-91M-8-89-8-103M8-89 8-103" stroke="#74410d" stroke-width="1" fill="none"/>
+          <circle cy="-95" r="3.35" stroke="#602d05" stroke-width=".8" fill="url(#latao)"/>
+        </g>
+        <g id="quarto-medalha">
+          <use href="#raio-medalha"/><use href="#raio-medalha" transform="rotate(15)"/>
+          <use href="#raio-medalha" transform="rotate(30)"/><use href="#raio-medalha" transform="rotate(45)"/>
+          <use href="#raio-medalha" transform="rotate(60)"/><use href="#raio-medalha" transform="rotate(75)"/>
+        </g>
+        <path id="arco-nome" d="M-70 0A70 70 0 0 1 70 0" fill="none"/>
+        <g id="louro" fill="#f6cd7d" stroke="#764615" stroke-width=".65">
+          <path d="M-35 45C-64 26-68-5-52-32M-57-15Q-33-27-50-15L-58-9Q-61-10-57-15ZM-61-3Q-55-13-46-12Q-48-5-61 2ZM-59 11Q-56 0-48-3Q-48 7-58 14ZM-54 24Q-55 13-47 8Q-44 16-52 26ZM-47 34Q-49 26-43 21Q-39 28-44 37Z"/>
+          <path d="M-55-21Q-56-35-48-40Q-46-29-55-21ZM-60-11Q-72-26-65-34Q-58-26-60-11ZM-61 4Q-75-7-71-18Q-60-12-61 4ZM-58 17Q-73 13-74 1Q-64 2-58 17ZM-50 30Q-66 29-69 17Q-59 19-50 30ZM-39 43Q-56 41-62 32Q-51 31-39 43Z"/>
+          <path d="M-35 46Q-72 16-53-29" stroke="#ffdc94" fill="none" stroke-width="1.9"/>
+        </g>
+        <g id="distintivo" filter="url(#sombra-objeto)">
+          <path fill="url(#fita)" stroke="#4f1d0e" stroke-width="1.8" d="M-55-127H55V-77L0-36-55-77Z"/>
+          <path fill="url(#cetim)" d="M-54-126H54V-77L0-36-54-77Z"/>
+          <path d="M-45-125V-73M-39-125V-69M39-125V-69M45-125V-73" fill="none" stroke="#edb460" stroke-width="3.6"/>
+          <rect x="-64" y="-131" width="128" height="12" rx="4" fill="url(#latao)" stroke="#492605" stroke-width="2"/>
+          <path d="M-60-128H60M-57-122H55" stroke="#ffe8af" stroke-width="1.5"/>
+          <path d="M-58-125H58" stroke="#88470e" stroke-width="2" stroke-dasharray="1 3" stroke-linecap="round"/>
+          <g transform="translate(0 13)">
+            <use href="#quarto-medalha"/><use href="#quarto-medalha" transform="rotate(90)"/>
+            <use href="#quarto-medalha" transform="rotate(180)"/><use href="#quarto-medalha" transform="rotate(270)"/>
+            <circle r="93" fill="url(#latao)" stroke="#482008" stroke-width="2"/>
+            <circle r="90" fill="none" stroke="#fff1b0" stroke-width="1.8"/>
+            <circle r="87" fill="#60390e" stroke="#f9d48d" stroke-dasharray="1 4.02" stroke-linecap="round" stroke-width="3.2"/>
+            <circle r="83" fill="url(#esmalte-verde)" stroke="#cca25a" stroke-width="2.6"/>
+            <circle r="63" fill="none" stroke="#e5be70" stroke-width="1.25"/>
+            <circle r="60" fill="none" stroke="#ffd489" stroke-width="1.2" stroke-dasharray="1 3"/>
+            <text fill="#ffe5a3" font-size="16.2" letter-spacing="3.25" font-weight="700" font-family="Alegreya,Georgia,serif" text-anchor="middle">
+              <textPath href="#arco-nome" startOffset="50%">SOFIA HOLMES</textPath>
+            </text>
+            <use href="#louro" transform="translate(0 7) scale(1.05 .92)"/>
+            <use href="#louro" transform="translate(0 7) scale(-1.05 .92)"/>
+            <g transform="translate(-9 -13) rotate(47)" filter="url(#relevo)">
+              <path d="M26-5H42V5H26Z" fill="url(#latao)" stroke="#331806" stroke-width="1.5"/>
+              <rect x="38" y="-7" width="37" height="14" rx="4" fill="url(#metal)" stroke="#311704" stroke-width="2"/>
+              <path fill="none" stroke="#f9d582" stroke-width="2.4" d="M40-6V6M44-6V6M69-6V6M73-6V6"/>
+              <circle r="33" fill="url(#latao)" stroke="#1a1009" stroke-width="2"/>
+              <circle r="29.5" fill="url(#papel-claro)" stroke="#78420d" stroke-width="1.7"/>
+              <circle r="26.3" stroke="#9c6d2f" stroke-width="1.15" stroke-dasharray="1.2 3.4" fill="none"/>
+              <use href="#letra-s" transform="rotate(-47) translate(-10 -20) scale(.41 .395)" fill="#6d1513"/>
+              <path d="M-26-18Q-15-32 4-31M15 27Q21 25 26 17" stroke="#fff2be" fill="none" stroke-width="2"/>
+            </g>
+            <g stroke-linejoin="round" stroke-width="1.5" stroke="#502604">
+              <path fill="url(#fita)" d="M-72 46-114 55-101 69-109 89-71 76ZM72 46 114 55 101 69 109 89 71 76Z"/>
+              <path d="M-91 35-72 48V76L-91 66ZM91 35 72 48V76L91 66Z" fill="#461912"/>
+              <path d="M-91 35Q0 54 91 35V66Q0 85-91 66Z" fill="url(#latao)"/>
+              <path d="M-90 39Q0 58 90 39M-90 62Q0 81 90 62" stroke="#82491a" fill="none"/>
+            </g>
+            <path id="arco-cargo" d="M-84 61Q0 77 84 61" fill="none"/>
+            <text fill="#381b08" font-size="21.5" font-weight="700" letter-spacing="3" font-family="Alegreya,Georgia,serif" text-anchor="middle">
+              <textPath href="#arco-cargo" startOffset="50%">DETETIVE</textPath>
+            </text>
+          </g>
+        </g>
+        <!-- Gravuras e ornamentos da cidade. -->
+        <!-- Gravura da torre de Westminster. A mesma matriz aparece no jornal e na borda direita. -->
+        <linearGradient id="cantaria">
+          <stop stop-color="#88552e"/><stop offset=".16" stop-color="#e2be7d"/>
+          <stop offset=".5" stop-color="#ce9e59"/><stop offset=".93" stop-color="#af7436"/><stop offset="1" stop-color="#66401d"/>
+        </linearGradient>
+        <pattern id="ardosia" width="7" height="4" patternUnits="userSpaceOnUse">
+          <rect width="7" height="4" fill="#342416"/>
+          <path stroke="#976231" fill="none" stroke-width=".65" d="M0 1.7H7M1 0V2M4 2V4M0 3.8H7"/>
+        </pattern>
+        <pattern id="rendilhado" width="7" height="8" patternUnits="userSpaceOnUse">
+          <path fill="#e2bc77" d="M.8 7V3.5Q1 1 3.5 0Q6 1 6.2 3.5V7L3.5 4Z"/>
+          <circle cx="3.5" cy="3" r="1.1" fill="#311c0d"/>
+        </pattern>
+        <g id="lanceta">
+          <path d="M-4 57V9Q-4 4 0 1Q4 4 4 9V57Z" fill="#23180f" stroke="#e4b86d" stroke-width=".82"/>
+          <path d="M-2.7 55V10L0 5 2.7 10V55M0 10V55M-3 25H3M-3 27H3M-3 44H3" fill="none" stroke="#b4894f" stroke-width=".8"/>
+          <path d="M-4.5 9V55M-2 12V22M-2 30V42" fill="none" stroke="#fff1bc" stroke-width=".9"/>
+        </g>
+        <g id="piso-torre">
+          <rect x="-33" width="66" height="62" fill="url(#cantaria)" stroke="#241608" stroke-width="1.5"/>
+          <use href="#lanceta" x="-23"/><use href="#lanceta" x="-14"/><use href="#lanceta" x="-5"/>
+          <use href="#lanceta" x="5"/><use href="#lanceta" x="14"/><use href="#lanceta" x="23"/>
+          <path d="M-31 1V58M31 1V58M-35 59H35" stroke="#281608" fill="none" stroke-width="3.2"/>
+          <path d="M-32 1V57M30 1V57M-35 58.5H35M-34 61H34" stroke="#eaca92" fill="none" stroke-width="1.3"/>
+        </g>
+        <g id="pinnaculo">
+          <path fill="#422810" stroke="#211306" stroke-width="1.4" d="M0 0V13L-4 31H-5V69H5V31H4L0 13Z"/>
+          <circle cy="11" r="2" fill="#201507"/>
+          <path d="M-2 29 0 16M-5 33H5M-5 36H5M-3 39V64M0 41V63M3 39V64M-5 66H5" fill="none" stroke="#efca84" stroke-width="1.1"/>
+          <path d="M-5 31H5M-6 38H6M-6 59H6M-6 68H6" stroke="#160e08" stroke-width="1.4"/>
+        </g>
+        <g id="mostrador-ben">
+          <rect x="-29" y="-29" width="58" height="58" fill="#2a1b0f" stroke="#f8d491"/>
+          <path fill="#f6d291" d="M-27-27h16l-8 4-8 12ZM27-27H11l8 4 8 12ZM27 27H11l8-4 8-12ZM-27 27h16l-8-4-8-12Z"/>
+          <path d="M-27-27l8 7M27-27l-8 7M27 27l-8-7M-27 27l8-7" stroke="#513715" stroke-width="2"/>
+          <circle r="26" fill="#f7dca2" stroke="#24190b" stroke-width="2.2"/>
+          <circle r="24.8" stroke="#592f0e" stroke-width="1.3" stroke-dasharray=".4 2.197" fill="none"/>
+          <g fill="#201405" stroke="#201405" stroke-width=".13" font-family="Georgia,serif" font-size="6.1" text-anchor="middle">
+            <text y="-17.6">XII</text><text transform="rotate(30)" y="-17.6">I</text>
+            <text transform="rotate(60)" y="-17.6">II</text><text transform="rotate(90)" y="-17.6">III</text>
+            <text transform="rotate(120)" y="-17.6">IV</text><text transform="rotate(150)" y="-17.6">V</text>
+            <text transform="rotate(180)" y="-17.6">VI</text><text transform="rotate(210)" y="-17.6">VII</text>
+            <text transform="rotate(240)" y="-17.6">VIII</text><text transform="rotate(270)" y="-17.6">IX</text>
+            <text transform="rotate(300)" y="-17.6">X</text><text transform="rotate(330)" y="-17.6">XI</text>
+          </g>
+          <g stroke="#452617" fill="none" stroke-width=".7">
+            <circle r="16.7"/><circle r="14.6"/><circle r="6.8"/>
+            <path d="M-14 0H14M0-14V14M-12-7 12 7M-12 7 12-7M-7-12 7 12M7-12-7 12"/>
+          </g>
+          <path d="M-1 5-1-13-2-16 0-22 2-16 1-13 1 5 0 8ZM4 4-4-5-5-9-14-13-10-6-6-4Z" fill="#171006"/>
+          <circle r="2.7" fill="#2e1707"/><circle r="1.15" fill="#edc576"/>
+        </g>
+        <g id="torre-do-relogio" stroke-linejoin="round">
+          <!-- Escritura em perspectiva, telhado, lanterna e agulhas. -->
+          <path d="M31 365 48 356V157L17 93V62L3 24V55L10 96 31 160Z" fill="#2f1e10" stroke="#231509" stroke-width="1.8"/>
+          <path d="M35 363V157L14 94 12 63M40 360V155L15 95M45 356V156L17 96M33 246 49 242M33 303 49 297M33 163 48 158M34 230 49 226" fill="none" stroke="#b48a52" stroke-width="1.25"/>
+          <path d="M3 0V31M-12 65 2 17 13 65Z" fill="url(#ardosia)" stroke="#241405" stroke-width="1.8"/>
+          <path d="M-8 63 2 25M-3 65 2 27M2 65V25M8 63 3 28M-9 58H10M-7 50H8M-3 32H6" stroke="#deb770" stroke-width="1.05" fill="none"/>
+          <circle cx="3" cy="12" r="2.2" stroke="#201406" fill="#a97735"/>
+          <path d="M-14 65H14V94H-14Z" stroke="#1e1308" fill="#42250e" stroke-width="2"/>
+          <path d="M-15 66H15M-14 70H14M-14 92H14M-11 90V74L-8 71-5 74V90M-3 90V74L0 71 3 74V90M5 90V74L8 71 11 74V90" fill="none" stroke="#eac081" stroke-width="1.5"/>
+          <path d="M-13 94H13L36 159H-36Z" fill="url(#ardosia)" stroke="#211406" stroke-width="2"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M-12 97-33 154M-8 97-22 154M-4 97-11 154M0 96V156M4 97 11 154M8 97 22 154M12 97 33 154" stroke="#211504" stroke-width="3.2"/>
+            <path d="M-12 97-33 154M-8 97-22 154M-4 97-11 154M0 96V156M4 97 11 154M8 97 22 154M12 97 33 154M-15 100H15M-25 137H25" stroke="#d5a864" stroke-width="1.25"/>
+          </g>
+          <path d="M-34 151H34V245H-34Z" fill="#2e1a0d" stroke="#1e1107" stroke-width="2"/>
+          <path d="M-35 151H35V166H-35ZM-34 227H34V242H-34Z" fill="url(#rendilhado)"/>
+          <path d="M-36 151H36M-36 164H36M-35 167H35M-35 227H35M-35 240H35M-31 167V230M32 167V230" fill="none" stroke="#e2b462" stroke-width="1.8"/>
+          <use href="#pinnaculo" transform="translate(45 117) scale(.66 .61)"/>
+          <use href="#pinnaculo" transform="translate(-31 98) scale(.95)"/>
+          <use href="#pinnaculo" transform="translate(31 98) scale(.95)"/>
+          <use href="#mostrador-ben" transform="translate(0 197)"/>
+          <use href="#mostrador-ben" transform="translate(41 194) skewY(-14) scale(.218 .98)" opacity=".62"/>
+          <use href="#piso-torre" y="243"/><use href="#piso-torre" y="305"/>
+          <path d="M-37 244H36L49 240M-37 305H36L49 300M-37 367H36L49 358" fill="none" stroke="#291608" stroke-width="2.5"/>
+          <path d="M-35 242H35L47 238M-34 303H35L47 298M-34 365H35L47 356" fill="none" stroke="#edbf75" stroke-width="1"/>
+        </g>
+        <g id="agulha">
+          <path d="M-4 30 0 0 4 30 7 32V66H-7V32Z" fill="#261a10"/>
+          <path d="M-2 32H4M-3 39V61M2 35V61" stroke="#d1aa6e" stroke-width="2"/>
+        </g>
+        <g id="palacio">
+          <path d="M0 100V39L6 27H26L31 37H90L98 28H112L119 39V100Z" fill="#2c1d11"/>
+          <path d="M0 54H119V96H0Z" fill="url(#janelas)"/>
+          <path fill="none" stroke="#dabc83" stroke-width="2" d="M-2 50H120M0 81H120M1 97H118"/>
+          <use href="#agulha" transform="translate(5 -13) scale(.58 .91)"/>
+          <use href="#agulha" transform="translate(24 -17) scale(.56 1)"/>
+          <use href="#agulha" transform="translate(38 0) scale(.38 .79)"/>
+          <use href="#agulha" transform="translate(58 -6) scale(.38 .85)"/>
+          <use href="#agulha" transform="translate(78 0) scale(.38 .79)"/>
+          <use href="#agulha" transform="translate(99 -21) scale(.54 1.07)"/>
+          <use href="#agulha" transform="translate(113 -10) scale(.59 .96)"/>
+        </g>
+        <g id="detetive" fill="#21170e">
+          <path d="M-17-19C-15-41 20-44 23-15L36-6 14-7 16 0 10 6Q9 16 23 20L35 39Q0 41-20 39L-18 28-10 17-7 10-16 10Q-19 9-17 1L-23-1-17-11-22-13-33-11Z"/>
+          <path d="M-7 24Q-21 32-24 43L31 43Q24 29 10 26L3 18Z"/>
+          <path d="M-17 8Q-36 23-39 12" stroke="#21170e" fill="none" stroke-width="2.3"/>
+          <path d="M-45 5H-35V16Q-45 19-45 5Z"/>
+          <circle cx="1" cy="-37" r="3.6"/>
+          <path d="M-13-19Q3-22 24-14M-9-21Q-3-34 5-34M2-22Q5-28 4-35M13-18Q15-27 8-32M-30-12-11-16M-11 26 9 10M-9 34 14 16M-2 37Q14 19 28 28M-16 40 7 21" stroke="#ddb777" stroke-width="1.5" fill="none"/>
+          <path d="M-35-29Q-27-18-36-10T-40 4" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".7"/>
+        </g>
+        <g id="brasao" fill="#20150c">
+          <path d="M-16-14-20-25-10-20-6-28 0-20 7-29 12-19 20-24 16-14ZM-15-11Q1-16 15-11L13 8Q10 16 0 20-12 18-14 8Z"/>
+          <path d="M-14-7Q0-11 13-7L11 7Q10 14 0 17-10 13-11 7Z" fill="none" stroke="#ecc895" stroke-width="1.2"/>
+          <path fill="#f4dbab" d="M-5-3H5L3 2 7 6H-6L-2 1Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.8" d="M-7 19Q-31 16-23-3T-30-9Q-38-3-28 7L-34 14M7 19Q31 16 23-3T30-9Q38-3 28 7L34 14M-29 22Q-19 19 0 25 17 19 29 22"/>
+          <circle cy="-31" r="2.4"/><circle cx="-23" cy="-3" r="4"/><circle cx="23" cy="-3" r="4"/>
+        </g>
+        <path id="recorte-jornal" d="M-9-20H518L525 35 521 55 528 60 526 73 534 99 530 107 542 154 539 166 547 187 536 195 542 197 518 200 513 207 495 201 481 213 470 213 458 219 451 217 440 224 431 220 416 231 403 231 384 242 372 239 365 246 349 249 340 261 330 260 319 271 310 269 298 273 291 282 282 280 266 291 257 289 236 303 221 303 209 313 201 315 191 324 175 326 166 338 151 341 148 350 124 349 111 360 88 361 80 371 60 369 52 379 34 377 23 390 3 388-9 398Z"/>
+        <clipPath id="limite-jornal"><use href="#recorte-jornal"/></clipPath>
+        <pattern id="ruas" width="171" height="135" patternUnits="userSpaceOnUse" patternTransform="rotate(-17) scale(.38)">
+          <rect width="171" height="135" fill="#f0cea0"/>
+          <g stroke="#664121" stroke-width="1.9" fill="#dab27b">
+            <path d="M3 4H44L40 31H3ZM51 4H103V17H98L93 30H49ZM111 4H167V28L156 33H113ZM4 38H35L30 55 4 63Z"/>
+            <path d="M46 39H90L77 63H40ZM99 38H115V72H92L88 64ZM122 38H143V55L123 69ZM152 39 168 35V71H128L151 56Z"/>
+            <path d="M2 72 29 62 21 96 3 100ZM37 73H74L71 93H32ZM79 76H95V110H72ZM102 81H129L105 106ZM136 84H166V104H117Z"/>
+            <path d="M5 108 24 104 42 132H5ZM31 101H62V132H50ZM71 117H104L113 132H68ZM113 112H166V132H122Z"/>
+          </g>
+          <g stroke="#f7dab0" stroke-width="4.5" fill="none">
+            <path d="M7 8H36V14H13V25H30M55 10H90M54 24H86M119 14H161M119 20H154M8 45H28M49 46H82L78 55H48M107 43 99 65M130 43V58M161 46V64H151"/>
+            <path d="M10 77V89H18L22 71M39 80H64M40 87H57M87 81 81 103M108 95V85H119M142 88H162V99H134M10 114H22L28 127H11M43 107H54V127M79 123H94M125 118H160V126H134"/>
+          </g>
+          <path fill="none" stroke="#714825" stroke-width=".92" d="M0 66 32 57 46 0M17 135 30 104 100 0M48 135 28 97 65 99 75 67H100L114 76H171M0 35H103Q116 35 116 18V0M170 29 147 34 125 22M89 135 79 98M0 102 30 97M107 135 100 107H171"/>
+          <path fill="none" stroke="#875735" stroke-width=".94" stroke-dasharray="2 3" d="M4 14H36M50 20H93M118 26H155M5 51H30M49 51H79M39 83H54M122 122H159"/>
+        </pattern>
+        <path id="recorte-mapa" d="M508-5H1035V344L1014 335 1000 345 970 334 948 315 933 317 918 296 892 300 876 285 858 285 845 273 821 271 815 262 787 251 775 257 755 244 741 246 731 240 715 232 691 227 679 233 672 224 663 229 650 225 642 218 631 226 619 219 604 220 593 212 582 217 565 211 559 201 547 204 537 193 543 181 535 173 537 159 529 143 533 121 522 113 524 98 518 84 521 67 514 43 518 34Z"/>
+        <clipPath id="limite-mapa"><use href="#recorte-mapa"/></clipPath>
+        <pattern id="quarteiroes" width="136" height="83" patternUnits="userSpaceOnUse" patternTransform="rotate(16) scale(.62)">
+          <rect width="136" height="83" fill="#f4d6a7"/>
+          <g fill="#d8ad73" stroke="#694122" stroke-width="1.05" stroke-linejoin="round">
+            <path d="M2 3H45V34H2ZM50 3H79V21H65V34H50ZM85 1H132V31L110 27H102V33H85Z"/>
+            <path d="M3 42H28V79H3ZM35 42H47V54H73V79H35ZM79 44 105 39V79H79ZM112 35 134 43V78H112Z"/>
+          </g>
+          <path fill="none" stroke="#eecb93" stroke-width="6" d="M9 10H38V26H9V18H26M56 26V10H74M94 25V9H127V21H103M10 48V73H21V48M42 61H66V72H43M88 50V74H97V47M117 47H128V71H118Z"/>
+          <path fill="none" stroke="#7d4b28" stroke-width="3.4" stroke-dasharray=".6 3" d="M7 5H42V31H5V10M52 32V5H76M88 30V4H129V26M5 45V77H25V46M37 52V77H70V57M82 48V77H102V43M114 38V76H131V50"/>
+          <path fill="none" stroke="#92633a" stroke-width=".95" d="M0 38H60L82 37 104 33 118 34 136 40M32 83V36M77 83V43M110 83V33M48 0V35M79 25H71V33M0 81H136"/>
+        </pattern>
+        <pattern id="passagens" href="#ruas" patternTransform="rotate(37) scale(.32)"/>
+        <pattern id="travessas" href="#quarteiroes" patternTransform="rotate(-32) scale(.53)"/>
+        <pattern id="arvoredo" width="21" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+          <path d="M3 2l3 1-1 3-3-1ZM10 11q3-4 5 1l-2 3Z" fill="#795a2e"/>
+          <path d="M1 7l2 1M13 6l3-1M19 1l1 2M16 11l2 1M5 11l1 4" stroke="#8c733a" fill="none"/>
+        </pattern>
+        <g id="bairros">
+          <path fill="url(#quarteiroes)" d="M508-10H658L666 48 594 81 514 104ZM708 106 766 77 873 67 901 130 853 184 787 180Z"/>
+          <path fill="url(#passagens)" d="M514 118 594 77 654 181 622 235 524 239ZM882-7H1052V155L950 144 894 105Z"/>
+          <path fill="url(#travessas)" d="M683 185 820 151 827 219 811 291 735 270ZM906 125 1054 159 1055 277 940 271 877 201Z"/>
+          <path d="M640-9 655 36 672 71 823 55 849 36 866-14 859-18" fill="#e7c799" stroke="#82572a" stroke-width="1.3"/>
+          <path d="M647-11 661 31 677 66 820 48 843 34 859-14Z" fill="#edcf9c" stroke="#83552b" stroke-width="1.1"/>
+          <path d="M647-10 656 17 698 12 704 22 798 8 830 12 851-9ZM811 40l21-22 6 6-8 10-17 11ZM663 25l14 29 4-29Z" fill="url(#arvoredo)"/>
+          <path d="M688-6C705 3 705 1 720 5S738 16 754 4L785-10M818-4Q801 11 823 14T861 1M676 15Q739-7 764 4M773-9 810 37" stroke="#7a5227" fill="none" stroke-width="1.25"/>
+          <path d="M661 33Q673 69 685 60L814 45Q850 39 849-5" fill="none" stroke="#63401d" stroke-width="2.6" stroke-dasharray="1 4.3" stroke-linecap="round"/>
+        </g>
+        <path id="tracado" stroke-linejoin="round" fill="none" d="M503 123 582 78 634 63 680 62 819 50Q854 46 870 62C890 81 872 113 896 126L943 143 1039 121M523 179 590 141 651 124 751 101 809 86Q869 67 889 73L1041 72M530 195 586 183 660 170 705 162Q741 154 765 151T821 151L964 132M589 236 650 183 675 159 701 141M666 238 706 212 731 183 801 156M712 255 749 229 817 199 880 177 950 182 1038 157M780 286 829 231 933 200 960 186 1042 181M517 25 567 42Q604 54 617 85L641 139 661 193 679 229M565-20 611 21 636 59 669 123 706 213 724 257M627-20 651 34 670 72 680 106M547 4 561 88 586 182 595 207 640 233M676 61 718 139 738 172 748 206 765 238M780 272 792 216 816 146 805 86 824 54 866-16M815 96 851 164 877 198 891 236 892 314M884-24 904 37 913 110 922 162 960 225 975 267 985 355M975-33 933 56 946 144 1011 216 1052 246M1060 1 988 50 981 108 1021 135 1027 179 995 236 932 261 904 283"/>
+        <g id="detalhes-mapa" stroke="#815b32" fill="none">
+          <path stroke-width=".93" d="M550 22 611 21M536 172 568 140 612 89 664 76M686 218 660 183M573 177 567 140 588 126M700 106 692 81 802 64M797 226 779 198 755 208 740 173M765 152 777 186 757 227M828 150 840 188 877 181 912 239 898 246 906 287M861 217 869 278M851 197 861 174 829 119 818 125M939 134 926 169 913 173 932 208M879 35 914 14 931 60M861 71 858 81 889 96 890 117 976 109M945 221 909 238 920 270M965 302 1016 271 1033 299M976 227 983 204 1024 172"/>
+          <path d="M510 18Q551 41 551 62T588 151L626 216 650 245M682 252 767 179Q795 156 830 156T904 143L1027 117M859-25 849 32 861 69Q854 121 879 170L901 215 953 319" stroke-width="2.1" stroke-dasharray="1 4" stroke-linecap="round"/>
+          <path d="M583 231Q644 195 741 179Q768 175 804 195L887 255M589 236Q644 202 741 185Q764 181 801 201L885 261" stroke-width="1.7"/>
+          <path d="M586 234Q644 198 741 182Q766 178 803 198L886 258" stroke-width="5.4" stroke-dasharray="1.7 5.2"/>
+          <g fill="#d2a971" stroke="#553619" stroke-width="1.2">
+            <path d="M535 71 553 67 557 84 540 92ZM584 171 607 157 614 171 593 178ZM706 198 728 193 722 204 711 207ZM798 111 819 107 829 132 814 144ZM905 87 924 84 931 104 912 109ZM918 235 941 226 953 246 930 254Z"/>
+            <circle cx="818" cy="150" r="7.5"/><circle cx="818" cy="150" r="3.5" fill="#fbdcae"/>
+          </g>
+          <path fill="url(#gravura)" d="M536 72 552 68 556 84 541 91ZM799 112 818 108 828 132 814 143ZM919 236 941 227 952 245 931 253Z" stroke="none"/>
+          <g fill="#452312" stroke="#f5d6a5" stroke-width="2.8" paint-order="stroke fill" font-family="Georgia,serif" font-size="9.2" letter-spacing="1.2" font-weight="600">
+            <text transform="translate(587 182) rotate(-20)">BAKER ST.</text>
+            <text transform="translate(718 219) rotate(-25)">MARYLEBONE</text>
+            <text transform="translate(863 208) rotate(51)">PORTLAND PL.</text>
+            <text transform="translate(896 68) rotate(-4)">CAMDEN</text>
+            <text transform="translate(925 139) rotate(-12)">EUSTON RD.</text>
+          </g>
+        </g>
+        <!-- O esmalte, a caixa e os ponteiros continuam independentes no mostrador ampliado. -->
+        <radialGradient id="esmalte" cx=".48" cy=".46" r=".55">
+          <stop stop-color="#f3e7d5"/><stop offset=".7" stop-color="#f7ebdd"/><stop offset=".86" stop-color="#ecdbc5"/>
+          <stop offset=".92" stop-color="#cfb397"/><stop offset=".965" stop-color="#91664a"/><stop offset="1" stop-color="#4c2d19"/>
+        </radialGradient>
+        <radialGradient id="borda-rubi" r=".5">
+          <stop offset=".78" stop-color="#240e09"/><stop offset=".818" stop-color="#542116"/>
+          <stop offset=".834" stop-color="#ad6641"/><stop offset=".852" stop-color="#330f09"/>
+          <stop offset=".875" stop-color="#631511"/><stop offset=".909" stop-color="#a92f24"/>
+          <stop offset=".956" stop-color="#781611"/><stop offset=".98" stop-color="#45100d"/><stop offset="1" stop-color="#220806"/>
+        </radialGradient>
+        <linearGradient id="reflexo-relogio" x1=".09" y1=".22" x2=".95" y2=".7">
+          <stop stop-color="#ffdfb8"/><stop offset=".073" stop-color="#fff1d8"/><stop offset=".135" stop-color="#5d201b"/>
+          <stop offset=".31" stop-color="#220805"/><stop offset=".48" stop-color="#b9533a"/><stop offset=".54" stop-color="#ffdab4"/>
+          <stop offset=".69" stop-color="#802119"/><stop offset=".91" stop-color="#480604"/><stop offset=".978" stop-color="#f8a570"/><stop offset="1" stop-color="#340a06"/>
+        </linearGradient>
+        <linearGradient id="bronze-vermelho" x1=".08" y1=".17" x2=".85" y2=".71">
+          <stop stop-color="#330e09"/><stop offset=".16" stop-color="#941e14"/><stop offset=".24" stop-color="#ffe0b8"/>
+          <stop offset=".3" stop-color="#c26342"/><stop offset=".45" stop-color="#660d0a"/><stop offset=".62" stop-color="#2d0806"/>
+          <stop offset=".76" stop-color="#77241a"/><stop offset=".89" stop-color="#f7b48a"/><stop offset="1" stop-color="#57110e"/>
+        </linearGradient>
+        <radialGradient id="granada" cx=".34" cy=".28" r=".7">
+          <stop stop-color="#ffbd91"/><stop offset=".22" stop-color="#bb4630"/><stop offset=".72" stop-color="#680d0b"/><stop offset="1" stop-color="#310806"/>
+        </radialGradient>
+        <radialGradient id="reflexo-cristal" cx=".34" cy=".18" r=".71">
+          <stop stop-color="#fff9ee" stop-opacity=".38"/><stop offset=".5" stop-color="#fff2df" stop-opacity=".12"/>
+          <stop offset=".77" stop-color="#ffefd8" stop-opacity="0"/><stop offset="1" stop-color="#c37949" stop-opacity=".12"/>
+        </radialGradient>
+        <pattern id="marmore" width="34" height="33" patternUnits="userSpaceOnUse">
+          <path stroke="#8c5b41" fill="none" stroke-width=".45" opacity=".24" d="M4-3 10 4 8 8 14 14 11 18 17 19 22 27 21 32 29 36M11 16 5 12-2 17M28-1 26 3 28 6 19 10 25 16 31 11 38 16M19 10 12 11M27 31 29 28 26 22M-3 29 3 26 1 24 6 22 8 25 13 23"/>
+        </pattern>
+        <g id="minuteria" stroke="#30180d" fill="none">
+          <path d="M0-64.9V-70" stroke-width="1.05"/>
+          <path d="M0-65.6V-69M0-71V-72" transform="rotate(6)" stroke-width=".7"/>
+          <path d="M0-65.6V-69" transform="rotate(12)" stroke-width=".7"/>
+          <path d="M0-65.6V-69" transform="rotate(18)" stroke-width=".7"/>
+          <path d="M0-65.6V-69" transform="rotate(24)" stroke-width=".7"/>
+        </g>
+        <g id="mecanismo">
+          <path fill="none" stroke-linecap="round" stroke="#2b0906" stroke-width="8.2" d="M-14-103C-44-107-33-141-4-141H4C36-141 42-106 14-103"/>
+          <path fill="none" stroke="url(#bronze-vermelho)" stroke-width="6.2" d="M-14-103C-44-107-33-141-4-141H4C36-141 42-106 14-103"/>
+          <path fill="none" stroke="#ffe5c9" stroke-width=".92" stroke-linecap="round" d="M-29-130Q-19-144 1-142M17-139Q26-135 29-128M-29-118Q-26-109-18-107"/>
+          <rect x="-10" y="-110" width="20" height="23" rx="6" fill="url(#bronze-vermelho)" stroke="#2c0d08" stroke-width="1.7"/>
+          <path d="M-16-110C-19-128 18-128 16-111Z" fill="url(#granada)" stroke="#330d08" stroke-width="1.9"/>
+          <path d="M-12-116Q-8-122 2-121" fill="none" stroke="#fff1dc" stroke-linecap="round" stroke-width="1.8"/>
+          <rect x="-16" y="-111" width="32" height="7" rx="3.5" fill="#230906" stroke="#6f2917" stroke-width=".8"/>
+          <rect x="-22" y="-105" width="44" height="10" rx="5" fill="url(#cereja)" stroke="#260d05" stroke-width="2"/>
+          <path fill="none" d="M-16-94Q0-90 16-94M-12-102H4" stroke="#f1b399" stroke-width="1.4"/>
+        </g>
+        <g id="caixa">
+          <circle r="93" fill="url(#borda-rubi)" stroke="#2e0a04" stroke-width="1.8"/>
+          <circle r="89.1" fill="none" stroke="url(#reflexo-relogio)" stroke-width="2.6"/>
+          <circle r="84.3" fill="none" stroke="#3b0a05" stroke-width=".9"/>
+          <circle r="81.4" fill="none" stroke="url(#metal)" stroke-width="1.55"/>
+          <circle r="79.4" fill="url(#esmalte)" stroke="#350d06" stroke-width="2"/>
+          <circle r="77" fill="url(#marmore)" opacity=".6"/>
+          <circle r="77" fill="url(#fibra)" opacity=".6"/>
+          <path d="M-85-24Q-77-69-26-85M-14-88-9-89M18-87Q45-82 64-62M70 55Q46 84 18 87" stroke="#ffd5ae" stroke-width="1.3" opacity=".8" stroke-linecap="round" fill="none"/>
+          <path d="M-63-61-59-65M-48-75-41-79M-28-84-21-86M28-85 34-82M60-66 70-54M88-9 88-3M-51 73-46 76" stroke="#fff4dc" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+          <path d="M-72-50Q-39-99 20-86M16 88Q51 82 73 51" stroke="#f69770" stroke-width=".72" fill="none"/>
+          <circle r="76.2" fill="none" stroke="#7d563c" stroke-width=".72"/>
+          <circle r="73" fill="none" stroke="#b8926f" stroke-width=".65" stroke-dasharray=".7 2"/>
+          <circle r="69.7" fill="none" stroke="#33190b" stroke-width=".82"/>
+          <circle r="65.6" fill="none" stroke="#583420" stroke-width=".8"/>
+          <circle r="64.1" fill="none" stroke="#946955" stroke-width=".46"/>
+          <use href="#minuteria" transform="rotate(0)"/>
+          <use href="#minuteria" transform="rotate(30)"/>
+          <use href="#minuteria" transform="rotate(60)"/>
+          <use href="#minuteria" transform="rotate(90)"/>
+          <use href="#minuteria" transform="rotate(120)"/>
+          <use href="#minuteria" transform="rotate(150)"/>
+          <use href="#minuteria" transform="rotate(180)"/>
+          <use href="#minuteria" transform="rotate(210)"/>
+          <use href="#minuteria" transform="rotate(240)"/>
+          <use href="#minuteria" transform="rotate(270)"/>
+          <use href="#minuteria" transform="rotate(300)"/>
+          <use href="#minuteria" transform="rotate(330)"/>
+          <g font-family="Georgia, 'Times New Roman', serif" font-size="21.5" text-anchor="middle" fill="#201008" stroke="#1e120b" stroke-width=".26" letter-spacing="-1.25">
+            <text transform="rotate(0) scale(.8 1)" y="-49.6">XII</text>
+            <text transform="rotate(30) scale(.8 1)" y="-49.6">I</text>
+            <text transform="rotate(60) scale(.8 1)" y="-49.6">II</text>
+            <text transform="rotate(90) scale(.8 1)" y="-49.6">III</text>
+            <text transform="rotate(120) scale(.8 1)" y="-49.6">IV</text>
+            <text transform="rotate(150) scale(.8 1)" y="-49.6">V</text>
+            <text transform="rotate(180) scale(.8 1)" y="-49.6">VI</text>
+            <text transform="rotate(210) scale(.8 1)" y="-49.6">VII</text>
+            <text transform="rotate(240) scale(.8 1)" y="-49.6">VIII</text>
+            <text transform="rotate(270) scale(.8 1)" y="-49.6">IX</text>
+            <text transform="rotate(300) scale(.8 1)" y="-49.6">X</text>
+            <text transform="rotate(330) scale(.8 1)" y="-49.6">XI</text>
+          </g>
+          <circle r="46" stroke="#b49375" fill="none" stroke-width=".6" stroke-dasharray=".75 1.75"/>
+          <circle r="37" stroke="#a88772" fill="none" stroke-width=".54" opacity=".55"/>
+          <circle r="34" stroke="#b99e86" fill="none" stroke-width="1.5" opacity=".56" stroke-dasharray=".4 1.45"/>
+          <circle r="75" fill="url(#reflexo-cristal)" opacity=".63"/>
+        </g>
+        <g id="ponteiros" fill="#5e1611" stroke="#330c08" stroke-width=".95">
+          <g id="minutos" transform="rotate(-4)">
+            <path d="M-1 1Q0-8-6-14Q-12-25 0-22Q12-25 6-14Q0-8 1 1ZM-1-22-2-25 0-28-2-32 0-35-2-38 0-45 2-38 0-35 2-32 0-28 2-25 1-22Z" fill-rule="evenodd"/>
+            <path fill="#f8e3d0" d="M0-8Q-11-23 0-20 11-23 0-8Z"/>
+            <path d="M0-49V-6M0-42H2" fill="none" stroke-width="1.08"/>
+          </g>
+          <g id="horas" transform="rotate(-44)">
+            <path d="M-1 0V-21Q-7-27 0-33 7-27 1-21V0ZM0-30 1-37 0-46-1-37Z"/>
+            <path d="M0-34-1-23" fill="none" stroke="#bd6650" stroke-width=".8"/>
+          </g>
+          <path fill="#6a2316" d="M2 1Q4 13 8 16L9 24Q11 28 14 29L20 53 12 30Q8 26 8 25L4 20 2 10Z"/>
+          <circle r="7.2" fill="url(#bronze-vermelho)" stroke-width="1.6"/>
+          <circle r="5.2" fill="url(#granada)" stroke="#c48652" stroke-width=".7"/>
+          <circle r="2.7" fill="#30130b"/><circle cx="-1.2" cy="-1.3" r="1" fill="#efcf98" stroke="none"/>
+        </g>
+        <!-- Ocelos e nervuras, em duas asas separadas para a inspeção. -->
+        <radialGradient id="asa-superior" cx=".6" cy=".58" r=".69">
+          <stop stop-color="#a05629"/><stop offset=".33" stop-color="#c07a3b"/>
+          <stop offset=".65" stop-color="#ecae66"/><stop offset=".86" stop-color="#ae6130"/>
+          <stop offset="1" stop-color="#603119"/>
+        </radialGradient>
+        <linearGradient id="asa-inferior" x1=".9" y1="0" x2=".15" y2=".87">
+          <stop stop-color="#43200c"/><stop offset=".14" stop-color="#99562a"/><stop offset=".43" stop-color="#df9950"/>
+          <stop offset=".72" stop-color="#f5c581"/><stop offset="1" stop-color="#b46a32"/>
+        </linearGradient>
+        <radialGradient id="ocre" cx=".3" cy=".3" r=".7">
+          <stop stop-color="#835736"/><stop offset=".3" stop-color="#442511"/><stop offset=".82" stop-color="#1e120b"/><stop offset="1" stop-color="#120c06"/>
+        </radialGradient>
+        <linearGradient id="torax" x1="0" y1="0" x2="1" y2=".1">
+          <stop stop-color="#241208"/><stop offset=".13" stop-color="#72401c"/><stop offset=".24" stop-color="#d9b777"/>
+          <stop offset=".39" stop-color="#402516"/><stop offset=".63" stop-color="#1d1209"/><stop offset=".84" stop-color="#75401b"/>
+          <stop offset="1" stop-color="#251508"/>
+        </linearGradient>
+        <path id="lobulo-alto" d="M-2 1Q-12-29-42-41C-61-50-85-54-96-53Q-111-54-109-38C-107-25-99-17-94-7Q-87 7-76 8C-57 8-31 4-2 1Z"/>
+        <path id="lobulo-baixo" d="M-3 0C-13 6-38-1-59 5S-81 28-71 41Q-61 54-49 56C-38 65-23 62-17 49-9 34-10 19-3 0Z"/>
+        <clipPath id="asa-grande"><use href="#lobulo-alto"/></clipPath>
+        <clipPath id="asa-pequena"><use href="#lobulo-baixo"/></clipPath>
+        <g id="nervuras" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-2 2Q-15-10-55-29L-77-44M-6-2Q-42-17-60-20L-94-39M-6-1Q-49-13-68-12L-95-25M-5-2Q-58-6-80-1L-92-10M-2 0Q-49 0-77 7M-55-29C-55-34-50-34-50-39L-60-47M-60-20-58-29M-68-12-62-22M-80-1-73-13M-56-30Q-26-22-6-5"/>
+          <path d="M0 4Q-48 9-75 20M-6 4Q-53 14-71 43M-6 6Q-51 27-51 55M-6 9Q-25 27-31 60M-6 6Q-15 18-18 43M-48 13-53 6M-43 19-37 25M-32 28-24 34M-23 36-16 38"/>
+        </g>
+        <g id="ocelo">
+          <circle r="13" fill="#e5ad63" stroke="#542c17" stroke-width=".95"/>
+          <circle r="11.2" fill="#472513" stroke="#ffdf99" stroke-width="1.35"/>
+          <circle r="9.6" fill="#fbd599"/>
+          <circle r="7.8" fill="url(#ocre)"/>
+          <circle cx="-2.2" cy="-2" r="1.6" fill="#faf0c6"/>
+          <circle cx=".7" cy="-.7" r=".62" fill="#fdf7d3"/>
+        </g>
+        <g id="asa">
+          <use href="#lobulo-baixo" fill="url(#asa-inferior)" stroke="#42210d" stroke-width="2.6"/>
+          <g clip-path="url(#asa-pequena)">
+            <path d="M-42 3Q-62 5-69 21L-69 33Q-53 51-42 51L-35 55Q-17 57-11 30" stroke="#fff1bc" stroke-width="5.4" opacity=".6" fill="none"/>
+            <path d="M-54 6C-94 28-50 58-29 56Q-20 56-14 37" stroke="#3f2414" stroke-width="2" fill="none"/>
+            <path d="M-71 10C-89 38-57 55-32 59Q-22 59-13 42" stroke="#fff1cc" stroke-width="2.6" stroke-dasharray="7 2.2" fill="none"/>
+            <path d="M-59 6Q-82 26-60 41T-29 53C-18 52-16 40-13 25" stroke="#6e3d1c" stroke-width="1" fill="none"/>
+            <path d="M-72 38Q-46 5-10 6M-55 51Q-40 29-7 6M-34 55Q-25 23-8 7M-66 24-7 6" fill="none" stroke="#fde7b5" stroke-width="1.8" opacity=".73"/>
+            <path d="M-67 32Q-36 9-15 6M-62 42Q-33 19-6 5M-41 48Q-26 19-10 8M-33 44Q-19 18-10 12M-25 47Q-15 20-12 10" fill="none" stroke="#793b19" stroke-width=".65"/>
+            <use href="#nervuras" stroke="#fef6cc" stroke-width="2.6" opacity=".35"/>
+            <use href="#nervuras" stroke="#4b2912" stroke-width=".84"/>
+            <use href="#lobulo-baixo" fill="url(#fibra)" opacity=".67"/>
+            <use href="#lobulo-baixo" fill="url(#gravura)" opacity=".14"/>
+          </g>
+          <use href="#lobulo-alto" stroke="#391d0c" stroke-width="2.5" fill="url(#asa-superior)"/>
+          <g clip-path="url(#asa-grande)">
+            <path d="M-2 2Q-42-51-103-47L-101-38Q-87-35-80-28L-94-29Q-96-21-82-14L-87-2Q-70 9-45 3L-30 5-65 17-99 6-120-54-94-60-43-44-19-45Z" fill="#41200e"/>
+            <path d="M-18-16Q-56-50-95-46L-88-39-72-37-82-30-59-24-66-19-53-14-55-8-76-4-47-2-19-1-6-2Z" fill="url(#asa-superior)"/>
+            <path d="M-101-39Q-91-42-86-34M-96-25Q-82-26-76-19M-84-5Q-68-10-26-1" stroke="#efb970" stroke-width="5" opacity=".8" fill="none"/>
+            <path d="M-106-49C-113-44-99-23-95-12S-86 7-74 6L-50 3M-97-50Q-66-51-43-39" stroke="#fadc96" stroke-width="1.6" fill="none"/>
+            <use href="#lobulo-alto" fill="url(#fibra)"/>
+            <path d="M-99-45Q-50-24-5-3M-95-34Q-58-21-11-5M-83-15Q-44-13-8-2M-82-2Q-50-8-5-1M-62-41Q-34-22-5-4" fill="none" stroke="#ffe4ad" stroke-width=".94" opacity=".8"/>
+            <use href="#nervuras" stroke="#ffd07e" stroke-width="2.3" opacity=".58"/>
+            <use href="#nervuras" stroke="#4b2710" stroke-width="1.1"/>
+            <use href="#lobulo-alto" fill="url(#gravura)" opacity=".08"/>
+          </g>
+          <g fill="url(#ocre)">
+            <path d="M-58-41Q-68-40-66-33L-62-30-52-36-47-34Q-44-29-39-32L-33-34-41-40Z"/>
+            <path d="M-52-23Q-51-31-45-31L-43-25-48-20Z"/>
+            <path d="M-43-15Q-47-21-40-19L-36-15-42-10Z"/>
+            <ellipse cx="-79" cy="-25" rx="4" ry="3.8"/><ellipse cx="-67" cy="-8" rx="3.1" ry="4.2"/>
+            <path d="M-55-8Q-47-12-48-5L-50-3-55-4ZM-79-2Q-76-4-74-2L-76 1Z"/>
+            <ellipse cx="-91" cy="-16" rx="2.8" ry="2.1"/>
+            <ellipse cx="-60" cy="-19" rx="1.3" ry="1.4"/>
+            <ellipse cx="-39" cy="9" rx="2" ry="2.7"/>
+            <ellipse cx="-26" cy="29" rx="1.5" ry="2.4"/>
+            <ellipse cx="-51" cy="49" rx="1.8" ry="1.2"/>
+            <circle cx="-21" cy="38" r="1.9"/><circle cx="-24" cy="46" r="2"/>
+            <circle cx="-29" cy="50" r="1.6"/><circle cx="-36" cy="49" r="1.3"/>
+          </g>
+          <g fill="#fff4d2">
+            <ellipse cx="-100" cy="-49" rx="2.4" ry="1.5"/>
+            <circle cx="-103" cy="-44" r="2.2"/><circle cx="-100" cy="-36" r="1.95"/><circle cx="-93" cy="-31" r="1.8"/>
+            <circle cx="-97" cy="-26" r="1.3"/><circle cx="-92" cy="-14" r="1.8"/><circle cx="-89" cy="-6" r="1.3"/>
+            <circle cx="-87" cy="-45" r="2.3"/><circle cx="-81" cy="-47" r="1.5"/><circle cx="-73" cy="-43" r="1.6"/>
+            <circle cx="-85" cy="1" r="1.6"/><circle cx="-80" cy="4" r="1.6"/>
+          </g>
+          <use href="#ocelo" transform="translate(-46 34) scale(.89 1.01) rotate(-10)"/>
+          <use href="#ocelo" transform="translate(-61 19) scale(.55 .59)"/>
+          <use href="#ocelo" transform="translate(-29 24) scale(.25 .32)"/>
+        </g>
+        <g id="corpo-borboleta">
+          <path fill="none" stroke="#241207" stroke-linecap="round" stroke-width="1.1" d="M-4-18Q-10-38-29-44M3-18Q4-43 22-51M-5-1-17 14-20 31M6 0 15 16 15 38"/>
+          <ellipse cx="-30" cy="-44" rx="2.3" ry="1.25" fill="#271404"/><ellipse cx="22" cy="-51" rx="2.3" ry="1.25" fill="#271404"/>
+          <path d="M-6 4Q-5 43 0 50 7 41 6 4Z" fill="url(#torax)" stroke="#30180d" stroke-width="1.3"/>
+          <path d="M-5 13Q0 16 5 13M-5 18Q0 21 5 18M-4 23Q0 26 4 23M-4 29Q0 32 4 29M-3 35Q0 38 3 35M-2 41Q0 43 2 41" stroke="#e6b978" fill="none" stroke-width=".85"/>
+          <ellipse cy="-4" ry="14" rx="7.4" fill="url(#torax)" stroke="#230e03" stroke-width="1.75"/>
+          <ellipse cy="-5" ry="8" rx="4" fill="url(#ocre)"/>
+          <ellipse cy="-19" ry="5" rx="4.5" fill="url(#torax)" stroke="#2e1309" stroke-width="1.3"/>
+          <path d="M-5-11Q-8-4-5 1M-4 8Q2 12 6 4M-3-20Q0-23 2-21" stroke="#fff2c8" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <g id="linhas-digitais" fill="none" stroke="#83511d" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke-width="1.47">
+            <path d="M0 0C3-4 6 3 1 4S-6-1-1-4Q7-10 9-1C12 12-7 14-9 2C-12-12 5-17 11-8C19 3 10 17 0 16C-17 15-19-8-5-15C2-19 15-16 17-5Q21 8 11 16M5 20Q-13 24-17 5C-20-9-11-21 0-21C16-22 23-11 22 3Q21 11 15 17M12 20C8 26-6 27-14 19"/>
+            <path d="M1 8C-10 9-10-7-1-9Q5-11 8-7M10 6C7 13-6 16-11 8Q-18-4-8-13M-6-17Q6-23 14-16M-16 12Q-11 21 0 19"/>
+            <path d="M-21 0C-21-29 16-34 24-9M25-4Q28 10 16 22C7 31-6 31-14 23M-21 5Q-20 15-11 19"/>
+            <path d="M-23 6C-28-9-16-30 1-29 21-28 34-10 27 9Q24 17 17 25M-2 32Q-12 31-21 21M-23 9Q-19 24-2 25M21 13 16 18"/>
+            <path d="M-27 6Q-31-10-19-24C-8-36 9-35 19-28M23-24Q34-14 33 1M31 9Q30 13 24 21M-26 10Q-26 19-18 29M-14 33Q-7 38-1 36"/>
+            <path d="M-31 2Q-32-12-25-22M-22-25C-12-39 10-39 23-30M26-27Q31-21 35-12M36-6Q39 8 27 22M-32 8Q-31 18-25 24M-23 29Q-14 41-6 42M3 32Q15 31 23 24"/>
+            <path d="M-34-3Q-32-27-11-37M-6-40Q9-43 23-34M28-30Q33-25 36-20M-34 11Q-35 16-31 22M-30 27Q-24 36-17 40M-10 45Q-3 48 7 41"/>
+            <path d="M-31-20Q-26-32-12-41M-9-44Q4-48 16-42M22-40Q27-37 29-34M-25-34Q-14-46-3-48M-27 35  -22 40M1 36 13 32Q27 29 34 14"/>
+            <path d="M-4 39C10 42 26 24 32 24M10 41Q18 36 27 33M12 44Q21 37 25 38M27 30 33 27M-2 45 3 44M-30-11Q-29-16-27-17"/>
+          </g>
+          <path d="M-24-26-20-30M14 32Q17 30 19 31M25 14Q27 7 26 6M5-36 16-32M-19-12Q-18-17-8-22M-21 27-17 28M16 35 23 30M-31 4  -29 10" stroke-width=".87"/>
+        </g>
+        <linearGradient id="aro-lupa" x1=".16" y1=".09" x2=".76" y2=".93">
+          <stop stop-color="#080705"/><stop offset=".09" stop-color="#f8ebc7"/><stop offset=".15" stop-color="#5c4835"/>
+          <stop offset=".33" stop-color="#171611"/><stop offset=".48" stop-color="#e6d1aa"/>
+          <stop offset=".62" stop-color="#2c2119"/><stop offset=".88" stop-color="#080705"/><stop offset="1" stop-color="#c8a672"/>
+        </linearGradient>
+        <radialGradient id="luz-lupa" cx=".45" cy=".46" r=".55">
+          <stop offset=".14" stop-color="#fffce5" stop-opacity=".02"/><stop offset=".65" stop-color="#fffce8" stop-opacity=".11"/>
+          <stop offset=".83" stop-color="#fcffef" stop-opacity=".28"/><stop offset=".93" stop-color="#9c6537" stop-opacity=".4"/>
+          <stop offset="1" stop-color="#492608" stop-opacity=".78"/>
+        </radialGradient>
+        <g id="lente">
+          <path fill="url(#cabo)" stroke="#120b05" stroke-width="1.85" d="M66-5H84L90-8 151-13Q162-14 162-8V9Q161 15 152 14L90 9 84 5H66Z"/>
+          <path d="M70-6 74-8H77L81-6V6L77 8H74L70 6ZM86-7H91V8H86ZM155-13H157V13H155Z" fill="url(#aro-lupa)" stroke="#20160d" stroke-width=".85"/>
+          <path d="M93-5Q132-7 153-10M74-5H83" stroke="#edd0a1" stroke-linecap="round" stroke-width=".92" fill="none" opacity=".82"/>
+          <path d="M88-6V7M149-10 154-10" stroke="#ffebce" stroke-width="1.6"/>
+          <circle r="68.4" stroke="#080705" stroke-width="5.8" fill="none"/>
+          <circle r="69.1" stroke="url(#aro-lupa)" stroke-width="1.85" fill="none"/>
+          <circle r="65" fill="url(#luz-lupa)" stroke="url(#aro-lupa)" stroke-width="1.3"/>
+          <path fill="#fffbed" opacity=".74" d="M-57-20Q-30-78 24-55C-13-67-44-46-57-20Z"/>
+          <path fill="none" stroke="#fff7e5" stroke-linecap="round" d="M-41-44Q-4-75 36-46M36 51Q9 69-20 57" stroke-width="1.8" opacity=".52"/>
+          <path fill="none" stroke="#fffdf3" stroke-linecap="round" d="M40-40Q48-33 50-25M53-18 54-15M-51 30-42 42" stroke-width="4.8" opacity=".71"/>
+          <path fill="none" stroke="#fff0dc" stroke-width="1.25" d="M-47-49Q-31-65-5-68M-55 40Q-44 55-31 61"/>
+        </g>
+        <g id="jornal" fill="#23170d" font-family="Alegreya, Georgia, serif">
+          <use href="#recorte-jornal" filter="url(#sombra-folha)" fill="url(#papel-jornal)" stroke="#f9dfb2" stroke-width="5"/>
+          <g clip-path="url(#limite-jornal)">
+            <use href="#recorte-jornal" fill="url(#fibra)"/>
+            <g transform="rotate(-4 194 78)">
+              <path d="M10 12H504M14 96H500M84 72H500" fill="none" stroke="#331e0e" stroke-width="2.6"/>
+              <path d="M85 67H500M11 17H502M361 106V230M438 105V180" stroke="#613315" stroke-width="1.3"/>
+              <use href="#brasao" transform="translate(49 55) scale(1.09)"/>
+              <text x="90" y="59" font-family="UnifrakturMaguntia, Georgia, serif" font-size="53" textLength="406" lengthAdjust="spacingAndGlyphs">The Baker Street Chronicle</text>
+              <g font-weight="700">
+                <text x="110" y="90" font-size="14" letter-spacing="1.3" textLength="318" lengthAdjust="spacingAndGlyphs">LONDON'S FINEST NEWS &amp; INVESTIGATIONS</text>
+                <text x="17" y="128" font-size="32" font-weight="600" textLength="300" lengthAdjust="spacingAndGlyphs">MYSTERIOUS INCIDENTS</text>
+                <text x="17" y="162" font-size="34" font-weight="600" textLength="332" lengthAdjust="spacingAndGlyphs">PUZZLE LONDON ONCE MORE</text>
+                <text x="18" y="184" font-size="18" textLength="145" lengthAdjust="spacingAndGlyphs">BRILLIANT MINDS</text>
+                <text x="18" y="203" font-size="18" textLength="140" lengthAdjust="spacingAndGlyphs">SEEK ANSWERS</text>
+                <text x="18" y="221" font-size="17" textLength="151" lengthAdjust="spacingAndGlyphs">IN A CITY OF SECRETS</text>
+                <text x="373" y="120" font-size="13" letter-spacing=".65">
+                  <tspan x="373">CLUES</tspan><tspan x="373" dy="17">PEOPLE</tspan><tspan x="373" dy="17">PLACES</tspan>
+                  <tspan x="373" dy="17">TRUTHS</tspan><tspan x="373" dy="17">AND</tspan>
+                  <tspan x="373" dy="16">THE QUESTIONS</tspan><tspan x="373" dy="16">THAT REMAIN</tspan>
+                </text>
+              </g>
+              <use href="#detetive" transform="translate(476 140) scale(.9 1.04)" color="#6d512d"/>
+              <use href="#palacio" transform="translate(-6 289) scale(1.2 1)"/>
+              <use href="#palacio" transform="translate(106 254) scale(1.2 1.14)"/>
+              <use href="#torre-do-relogio" transform="translate(220 174) scale(.43)"/>
+              <use href="#palacio" transform="translate(241 224) scale(.86 .96)"/>
+              <use href="#torre-do-relogio" transform="translate(340 161) scale(.47)"/>
+              <use href="#agulha" transform="translate(180 204) scale(1.24)"/>
+              <use href="#agulha" transform="translate(310 186) scale(1.12)"/>
+              <path d="M14 227H110M13 233H178M13 239H110" stroke="#623c21" stroke-width="1.25"/>
+              <path d="M55 190H345V330H55Z" fill="url(#gravura)" opacity=".18"/>
+            </g>
+          </g>
+        </g>
+        <g id="cartografia">
+          <use href="#recorte-mapa" fill="#c5884c" stroke="#f7dcb2" stroke-width="5" filter="url(#sombra-folha)"/>
+          <g clip-path="url(#limite-mapa)">
+            <use href="#recorte-mapa" fill="url(#ruas)"/>
+            <use href="#bairros"/>
+            <use href="#tracado" stroke="#734a28" stroke-width="5.8"/>
+            <use href="#tracado" stroke="#f3d5a6" stroke-width="3.95"/>
+            <use href="#detalhes-mapa"/>
+            <text x="679" y="46" transform="rotate(-8 679 46)" font-size="17" font-weight="700" font-family="Alegreya,Georgia,serif" letter-spacing="2" fill="#3c2412">REGENT’S PARK</text>
+            <g transform="rotate(-10 704 117) translate(-1 -1)" stroke="#98271b" fill="#98271b" opacity=".91">
+              <rect x="618" y="84" width="182" height="68" stroke-width="5.5" fill="#eec88c" fill-opacity=".54"/>
+              <rect x="624" y="90" width="170" height="56" stroke-width="1.5" fill="none"/>
+              <g font-family="Alegreya, Georgia, serif" font-weight="700" text-anchor="middle">
+                <text x="709" y="125" font-size="37" stroke-width="1.3" textLength="157" lengthAdjust="spacingAndGlyphs">EVIDENCE</text>
+                <text x="708" y="143" font-size="19" letter-spacing="3" stroke-width=".65">24-0837-A</text>
+              </g>
+            </g>
+            <use href="#recorte-mapa" fill="url(#fibra)"/>
+          </g>
+        </g>
+        <g id="buque" filter="url(#sombra-objeto)">
+          <use href="#haste" transform="translate(1000 98) rotate(-59) scale(1.29)"/>
+          <use href="#haste" transform="translate(993 102) rotate(-84) scale(1.14)"/>
+          <use href="#haste" transform="translate(1018 122) rotate(-113) scale(1.26)"/>
+          <use href="#haste" transform="translate(1034 136) rotate(-127) scale(1.04)"/>
+          <use href="#haste" transform="translate(1016 234) rotate(-115) scale(.94)"/>
+          <use href="#haste" transform="translate(989 190) rotate(-158) scale(1.24)"/>
+          <use href="#haste" transform="translate(1023 265) rotate(-157) scale(1.2)"/>
+          <use href="#haste" transform="translate(1010 308) rotate(186) scale(.91)"/>
+          <use href="#samambaia" transform="translate(1017 79) rotate(-31) scale(.76)"/>
+          <use href="#botoes" transform="translate(999 237) rotate(-105) scale(.86)"/>
+          <use href="#botoes" transform="translate(969 152) rotate(202) scale(.83)"/>
+          <use href="#dalia" transform="translate(994 67) rotate(7) scale(1.05)"/>
+          <use href="#flor" transform="translate(943 166) rotate(39) scale(.71)"/>
+          <use href="#flor" transform="translate(995 195) rotate(-7) scale(.79)"/>
+          <use href="#flor" transform="translate(964 217) rotate(15) scale(.73)"/>
+          <use href="#flor" transform="translate(1021 245) rotate(27) scale(.67)"/>
+          <use href="#flor" transform="translate(956 259) rotate(-21) scale(.46)"/>
+          <use href="#flor" transform="translate(989 272) rotate(12) scale(.66)"/>
+          <use href="#flor" transform="translate(969 306) rotate(14) scale(.69)"/>
+          <use href="#flor" transform="translate(1016 335) rotate(24) scale(.56)"/>
+          <use href="#flor" transform="translate(949 343) rotate(20) scale(.47)"/>
+          <use href="#flor" transform="translate(988 364) rotate(10) scale(.56)"/>
+        </g>
+        <g id="relogio" filter="url(#sombra-objeto)">
+          <g transform="translate(76 373) rotate(4.7)">
+            <use href="#mecanismo"/><use href="#caixa"/><use href="#ponteiros" filter="url(#relevo)"/>
+          </g>
+        </g>
+        <g id="chamada">
+          <path fill="#874b15" d="M329 418 487 416V420ZM720 418 562 416V420Z"/>
+          <g transform="translate(525 418)" fill="#93521a">
+            <circle cx="-32" r="4.6"/><circle cx="32" r="4.6"/><path d="M-29-1H29V1H-29Z"/>
+            <use href="#floreio" transform="scale(.86)"/>
+          </g>
+        </g>
+        <g id="borboleta" filter="url(#sombra-objeto)">
+          <g transform="translate(966 517) rotate(16)">
+            <use id="asa-esquerda" href="#asa"/>
+            <use id="asa-direita" href="#asa" transform="scale(-1 1)"/>
+            <use href="#corpo-borboleta"/>
+          </g>
+        </g>
+        <g id="ramo">
+          <path d="M-19 910Q9 786 23 727T50 580M-9 876Q10 808 5 796M41 609Q59 577 50 551" stroke="#383617" stroke-width="5.6" fill="none"/>
+          <path d="M-18 908Q12 777 24 725T50 580M-14 899Q6 871 27 855M11 761Q26 699 5 693M16 744Q17 716 46 682" fill="none" stroke="#5b4a1e" stroke-width="3.4"/>
+          <path d="M-18 900Q13 770 24 726T50 583M-9 881Q18 844 31 845" fill="none" stroke="#c39c5c" stroke-width="1.3"/>
+          <use href="#haste" transform="translate(21 719) rotate(-14) scale(.59)"/>
+          <use href="#samambaia" transform="translate(50 580) rotate(45) scale(.99 1.07)"/>
+          <use href="#samambaia" transform="translate(38 629) rotate(75) scale(.9)"/>
+          <use href="#samambaia" transform="translate(51 594) rotate(-15) scale(.75)"/>
+          <use href="#samambaia" transform="translate(35 668) rotate(-38) scale(.8)"/>
+          <use href="#samambaia" transform="translate(24 718) rotate(33) scale(.86)"/>
+          <use href="#samambaia" transform="translate(5 796) rotate(61) scale(.97)"/>
+          <use href="#haste" transform="translate(-8 808) rotate(21) scale(.84)"/>
+          <use href="#haste" transform="translate(-17 902) rotate(34) scale(.84)"/>
+          <use href="#botoes" transform="translate(42 666) rotate(26) scale(.92)"/>
+          <use href="#flor" transform="translate(15 653) rotate(18) scale(.74)"/>
+          <use href="#flor" transform="translate(47 633) rotate(-9) scale(.45)"/>
+          <use href="#flor" transform="translate(5 693) rotate(17) scale(.53)"/>
+        </g>
+        <g id="torre">
+          <path fill="url(#ruas)" stroke="#c68743" stroke-width="2" opacity=".77" d="M1040 574 975 601 961 637 923 658 922 688 903 694 898 707 862 735 851 758 871 793 866 815 902 868 898 887 919 950H1040Z"/>
+          <path d="M1003 581 953 654 960 671 899 717 873 770 931 813 1006 711" stroke="#b6422b" stroke-width="3" stroke-dasharray="5 4" fill="none" opacity=".68"/>
+          <use href="#palacio" transform="translate(878 894) scale(.86 .99)"/>
+          <use href="#torre-do-relogio" transform="translate(982 611) scale(1.09 1.04)"/>
+          <path fill="none" stroke="#3f220f" stroke-width="2" d="M871 994H1023L1041 982M892 998H996M993 1002H952"/>
+          <use href="#haste" transform="translate(921 969) rotate(-36) scale(.96)"/>
+          <use href="#flor" transform="translate(912 941) rotate(12) scale(.76)"/>
+        </g>
+        <g id="selo" filter="url(#sombra-folha)">
+          <use href="#estampilha" transform="translate(138 854) rotate(-12)"/>
+        </g>
+        <g id="emblema">
+          <g fill="none" stroke="#894d1f" stroke-linejoin="round">
+            <use href="#moldura" fill="url(#papel-claro)" stroke-width="3.2" filter="url(#sombra-folha)"/>
+            <use href="#moldura" fill="url(#fibra)" stroke-width="1"/>
+            <use href="#filete" stroke-width="1.2"/>
+            <use href="#moldura" stroke-width="1.1" opacity=".64" transform="translate(526 609) scale(.99 .979) translate(-526 -609)"/>
+            <path d="M515 487 526 498 538 487M235 578 244 580M817 579 823 577M237 687 243 685M814 684 822 686" stroke-width="1.3"/>
+          </g>
+          <use href="#floreio" transform="translate(526 462) scale(.85)"/>
+          <use href="#floreio" transform="translate(526 746) scale(1.06)"/>
+          <use href="#arabesco" transform="translate(433 521) rotate(2) scale(.92 .85)"/>
+          <use href="#arabesco" transform="translate(620 522) rotate(-2) scale(-.92 .85)"/>
+          <use href="#arabesco" transform="translate(513 745) scale(1 -.8)"/>
+          <use href="#arabesco" transform="translate(540 745) scale(-1 -.8)"/>
+          <use href="#ramalhete"/>
+          <use href="#assinatura" filter="url(#relevo)"/>
+        </g>
+        <g id="lupa">
+          <use href="#linhas-digitais" transform="translate(526 846) rotate(-10) scale(.9 .94)" opacity=".74"/>
+          <use href="#lente" transform="translate(528 845) rotate(31)" filter="url(#sombra-objeto)"/>
+        </g>
+      </defs>
+    </svg>
   </body>
 </html>
