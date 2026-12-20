@@ -1,11 +1,28 @@
-# Sofia-Holmes
+# Sofia Holmes
 
-Site da organização [Sofia-Holmes](https://github.com/sofia-holmes), disponível em [sofia-holmes.github.io](https://sofia-holmes.github.io/).
+[Convite do aniversário da Sofia](https://sofia-holmes.github.io/), publicado pelo GitHub Pages a partir de `main`, na pasta [docs](docs/). É uma página estática, sem servidor próprio, cadastro ou dependências de execução.
 
-## Publicação
+## Compartilhar com os convidados
 
-O GitHub Pages publica automaticamente a pasta `/docs` da branch `main`.
-O site é estático e dispensa a instalação de dependências.
+A família envia o endereço completo que está em `.private/link.txt`, incluindo o trecho após `#`. Quem possui esse link pode ver os detalhes e repassá-los. A página pública sem a chave mostra a ilustração e o mistério.
 
-Para substituir a página provisória, edite [docs/index.html](docs/index.html).
-Mantenha as imagens e os demais arquivos do site dentro de `docs/`.
+O navegador usa a chave do fragmento para abrir os dados da festa com Web Crypto (AES-GCM). O fragmento não faz parte da requisição ao GitHub Pages. O número e o endereço entram nos links do WhatsApp e do Google Maps quando o convite é aberto. Cada serviço recebe os dados do seu link ao ser acionado. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
+
+## Atualizar os dados
+
+Use Node.js 22 ou mais recente. O diretório local `.private/` está no `.gitignore`. Mantenha uma cópia do link e do arquivo da festa em local privado.
+
+1. Em `.private/festa.json`, preencha como texto os campos `data` (AAAA-MM-DD), `hora` (HH:MM), `local`, `rua` com o número, `bairro`, `cidade`, `uf`, `cep` (00000-000) e `telefone` (55, DDD e número, só dígitos).
+2. Mantenha o endereço completo em `.private/link.txt`. Em um novo clone, recupere-o da cópia privada. O script se recusa a trocar a chave de um convite já publicado se o link estiver ausente.
+3. Execute `node scripts/selar.mjs`. Ele atualiza o atributo `data-lacre` em [docs/index.html](docs/index.html) e mantém o link dos convidados.
+4. Execute `node --test` e confira as alterações antes de publicar. Deixe o conteúdo de `.private/` fora do Git.
+
+## Ilustração e mistério
+
+O topo é composto por desenhos SVG, com as matrizes em `svg.gravuras` na própria página para que o WebKit também resolva as tintas, máscaras e recortes. Cada botão `data-objeto` referencia um desenho por ID e usa `data-quadro` para enquadrá-lo na ampliação. A [arte original](docs/assets/convite.jpg) aparece nos metadados de compartilhamento.
+
+[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`.
+
+Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação. O jogo é opcional e independente dos botões da festa.
+
+As fontes Alegreya, Alex Brush e UnifrakturMaguntia são servidas localmente com suas [licenças](docs/fonts/).
