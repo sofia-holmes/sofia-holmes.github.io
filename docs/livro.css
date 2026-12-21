@@ -1,4 +1,8 @@
 /* A ilustração e a carta são as páginas do livro. A capa tem duas faces e uma charneira. */
+:root { --textura-mesa: url("assets/escrivaninha.webp"); }
+html.com-livro .capa-simples { display: none; }
+html.preparando-livro body { visibility: hidden; }
+html.preparando-livro .mesa :is(.asa, .reflexo-metal, .centelha) { animation-play-state: paused; }
 html.com-livro body { display: block; padding: 0; margin: 0; }
 html.com-livro body > .gravuras { top: 0; left: 0; }
 .mesa {
@@ -11,6 +15,10 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   -webkit-tap-highlight-color: transparent;
 }
 .tampo {
+  --tela: 100svh;
+  --topo: max(14px, env(safe-area-inset-top));
+  --base: calc(26px + env(safe-area-inset-bottom));
+  --disponivel: calc(var(--tela) - var(--topo) - var(--base));
   display: flex;
   isolation: isolate;
   position: relative;
@@ -18,11 +26,14 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   align-items: center;
   overflow: hidden;
   overflow: clip;
-  min-height: 100svh;
-  padding: clamp(26px,4.4vw,55px) 0 clamp(65px,7.8vw,88px);
+  min-height: var(--tela);
+  padding: var(--topo) 0 var(--base);
+}
+@supports (height: 100dvh) {
+  .tampo { --tela: 100dvh; }
 }
 @media (max-width: 29rem) {
-  .tampo { background: #17261a url("assets/escrivaninha.webp") center center / auto 100% no-repeat; }
+  .tampo { background: #17261a var(--textura-mesa) center center / auto 100% no-repeat; }
 }
 .janela {
   position: absolute;
@@ -33,10 +44,14 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
     linear-gradient(112deg,transparent 7%,#ffdaa90e 14%,#ffe2a31c 31%,transparent 31.8%,transparent 34%,#ffe3a21c 35%,transparent 56%);
   opacity: .72;
 }
+/* O tamanho depende da janela, nunca de a carta estar lacrada ou revelada. */
 .espaco {
+  --largura: min(92vw, max(19rem, (var(--disponivel) - 104px) / 1.65), 31rem);
+  --altura: min(var(--disponivel), var(--largura) * 2.06);
   position: relative;
-  width: min(93%, 28.5rem);
-  container-type: inline-size;
+  width: var(--largura);
+  height: var(--altura);
+  container: livro / size;
   perspective: max(1050px, 135vw);
   perspective-origin: 50% 40%;
 }
@@ -44,35 +59,123 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   --lado: 0%;
   --z: 4px;
   width: 100%;
+  height: 100%;
   position: relative;
-  transform-style: preserve-3d;
+  /* A capa gira em seu próprio espaço 3D. Assim, a pilha de folhas não
+     recorta a face interna da capa quando ela passa para a esquerda. */
+  perspective: inherit;
+  perspective-origin: inherit;
   transform-origin: 50% 50%;
 }
 .mesa .convite {
   width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr;
-  min-height: 152cqw;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   container-type: normal;
   margin: 0;
-  background: var(--papel);
+  /* O lacre e as flores do papel começam a cerca de 17% da base. */
+  --rodape: min(27.5cqw, 16cqh);
+  --texto: clamp(225px, 22cqh + 116px, 47cqw + 104px);
+  background: var(--papel) url("assets/papel.webp") center 45% / 140% 190%;
   box-shadow: inset -3px 0 4px #61381542;
-  text-align: center;
-  position: relative;
 }
-.mesa .convite::before { display: block; height: 100%; }
+.mesa .convite::before {
+  display: block;
+  height: min(148cqw, 84cqh);
+  -webkit-mask-image: linear-gradient(transparent, black 18%);
+  mask-image: linear-gradient(transparent, black 18%);
+}
 .mesa .convite::after { display: none; }
 .mesa .capa { background: none; }
-.mesa .carta { align-self: stretch; padding-bottom: 22%; }
-.mesa .carta h1 { margin: 0; font-weight: 400; }
-.mesa .carta p { line-height: 1.25; }
-.mesa #sigilo { margin: 3.7% auto; font-size: clamp(1rem,5cqw,1.5rem); }
-.mesa #sigilo strong { margin-bottom: 5.5%; }
-.mesa #sigilo svg { margin: 4% auto; }
-.mesa #recado { margin: 4% auto 6%; }
+.mesa .objeto:disabled { opacity: 1; cursor: default; }
 .mesa .dedicatoria { display: none; }
-.mesa .voo .peca { display:none; }
+.mesa:not(.dupla) .cena {
+  /* A grade mantém sua proporção. O papel e as pontas das gravuras
+     continuam até as bordas mesmo quando precisamos diminuir a cena. */
+  --arte: min(100%, (100cqh - var(--rodape) - var(--texto)) / .924);
+  box-sizing: content-box;
+  width: var(--arte);
+  padding-inline: calc((100% - var(--arte)) / 2);
+}
+.mesa .carta {
+  container: carta / size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: safe center;
+  min-height: 0;
+  padding: 0 0 var(--rodape);
+  background: none;
+}
+.mesa .carta h1 {
+  font-size: clamp(1.85rem, 10.5cqw, 3.7rem);
+  min-height: 11.5cqw;
+  margin: clamp(0px, (100cqh - 94cqw) * .35, 18cqw) 0 0;
+}
+.mesa .carta p { line-height: 1.25; }
+.mesa #sigilo { margin: 0 auto; font-size: clamp(1rem, 5cqw, 1.55rem); }
+.mesa #sigilo strong { margin-bottom: 6%; }
+.mesa #sigilo svg { margin: 5% auto 0; }
+.mesa #recado { margin: 0 auto; }
+.mesa #detalhes { margin: 0; }
+.mesa #data, .mesa .local { min-height: 19cqw; }
+.mesa .local {
+  padding: .4em 4%;
+  line-height: 1.18;
+  font-size: clamp(.94rem, 4.65cqw, 1.45rem);
+}
+.mesa .acoes { margin-top: 1.5cqw; }
+
+@container carta (height < 310px) or (aspect-ratio > 1) {
+  .mesa .carta h1 { font-size: clamp(1.55rem, 10cqw, 2.55rem); min-height: 11cqw; }
+  .mesa #dia { font-size: clamp(2.05rem, 12cqw, 3.6rem); }
+  .mesa #mes { margin-top: .18em; }
+  .mesa #data, .mesa .local { min-height: 0; }
+  .mesa .local { padding: 1.5cqw 3%; font-size: clamp(.875rem, 4.5cqw, 1.25rem); line-height: 1.14; }
+  .mesa .acoes { margin: 1cqw 5% 0; }
+  .mesa .acao { min-height: 44px; }
+  .mesa .confirmar { font-size: clamp(1rem, 5.1cqw, 1.25rem); padding-block: .35em; }
+}
+@container carta (width < 19rem) {
+  .mesa .acoes { margin-inline: 4%; }
+  .mesa .acoes :is(.mapa, .presente) { gap: .28em; padding-inline: .3em; }
+  .mesa .acao svg { width: 1.1em; }
+}
+@container carta (width < 17.5rem) {
+  .mesa .acoes :is(.mapa, .presente) { padding-inline: .72em; }
+}
+@container carta (width < 16rem) {
+  .mesa .carta h1 { font-size: 11cqw; }
+  .mesa .local { font-size: .875rem; line-height: 1.09; }
+  .mesa .local strong { font-size: 1em; }
+  .mesa .confirmar { font-size: .98rem; }
+}
+@container carta (height < 247px) {
+  .mesa .carta h1 { margin-top: 0; }
+  .mesa #data {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, auto) auto;
+    justify-content: center;
+    gap: 2cqw;
+    margin: 2px 3%;
+  }
+  .mesa .quando { display: contents; }
+  .mesa .quando span { min-width: 0; padding-block: .28em; letter-spacing: .02em; }
+  .mesa #semana { font-size: clamp(.77rem, 4.6cqw, .9rem); }
+  .mesa #hora { order: 1; font-size: clamp(.92rem, 5cqw, 1.1rem); }
+  .mesa #dia { font-size: clamp(1.7rem, 10.5cqw, 2.2rem); }
+  .mesa #mes {
+    margin: 0;
+    max-width: 5.3em;
+    font-size: .875rem;
+    letter-spacing: .02em;
+    text-transform: none;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+}
 .folhas, .sombra-capa, .prancha { position: absolute; left: var(--lado); right: 0; top: 0; bottom: 0; }
 .folhas, .corte { pointer-events: none; }
 .folhas {
@@ -93,6 +196,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
     repeating-linear-gradient(0deg,#875028,#ffdb87 .7px,#dcac68 1.5px,#a06836 2.2px,#e3b670 2.7px);
 }
 .sombra-capa {
+  z-index: 1;
   transform: translateZ(.7px);
   transform-origin: 0 50%;
   pointer-events: none;
@@ -100,6 +204,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   opacity: .78;
 }
 .prancha {
+  z-index: 2;
   top: -1.1%;
   right: -1.4%;
   bottom: -1.1%;
@@ -135,12 +240,12 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   touch-action: pan-y pinch-zoom;
   -webkit-user-select: none;
   user-select: none;
-  container-type: inline-size;
+  container: capa / size;
 }
-.encadernado:focus-visible, .voltar-capa:focus-visible { outline: 3px solid #fff1a5; outline-offset: 5px; }
+.encadernado:focus-visible { outline: 3px solid #fff1a5; outline-offset: 5px; }
 .encadernado > * { pointer-events: none; position: absolute; display: block; }
 .guarda {
-  transform: rotateY(180deg) translateZ(var(--z));
+  transform: rotateY(180deg);
   background: #dec090 url("assets/papel.webp") 50% 22% / 126% 130%;
   box-shadow: inset 0 0 0 4px #0a2422, inset 0 0 0 7px #896030, inset 0 0 0 8px #612e16,
     0 6px 0 #091916, 0 9px 5px #1c1309a3, -10px 13px 25px #14090080;
@@ -183,7 +288,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   border-radius: inherit;
 }
 .couro::before {
-  background: url("assets/escrivaninha.webp") center / auto 177%;
+  background: var(--textura-mesa) center / auto 177%;
   mix-blend-mode: screen;
   opacity: .51;
 }
@@ -207,11 +312,17 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 }
 .nome-ouro { top: 21%; width: 76%; left: 14.5%;  }
 .medalhao {
-  width: 62%;
+  width: min(62%, 49cqh);
   height: auto;
-  left: 21.5%;
+  left: 52.5%;
   top: 54%;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
+}
+@container capa (aspect-ratio > 4/5) {
+  .nome-ouro { top: 19%; }
+  .medalhao { width: 43cqh; top: 55%; }
+  .linha-edicao { top: 13%; }
+  .convocacao { font-size: 5cqw; }
 }
 
 .arabesco-baixo { left: 52.5%; top: 76%; width: 30%; font-size: 3.4cqw; transform: translateX(-50%); line-height:1; }
@@ -228,50 +339,74 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   transform:translate3d(-18%,-17%,0);
   background:radial-gradient(ellipse at center,#ffedb42b,#ffde950e 28%,transparent 54%);
 }
-.pouso { top: 29%; left: 79%; width: 19%; aspect-ratio: .98; }
-.voo { position:absolute; inset:0; z-index:5; pointer-events:none; }
-.voo .p-borboleta { position:absolute; display:block; cursor:default; pointer-events:none; transform-origin:55% 65%; }
+.pouso { top: 29%; left: 77%; width: 19%; aspect-ratio: 1; }
+.voo { position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; }
+.asas { display: block; position: absolute; inset: 0; perspective: 145px; }
+.asas svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.asas .asa { transform-origin: center; }
 .mesa[data-estado="arrastando"] .encadernado { cursor: grabbing; }
-.mesa .convite { pointer-events:none; }
-.voltar-capa {
-  position:absolute; bottom: 8px; left:50%; transform: translateX(-50%); cursor:pointer;
-  display: flex; align-items:center; justify-content:center; font: 600 16px "Alegreya",serif;
-  gap:.52em;padding:.45em 1.1em; color:#ffebbb; min-height:44px;
-  background:transparent; border:0; text-shadow:0 1px 2px #000;
+.mesa:not([data-estado="aberto"]) .p-borboleta .peca,
+.mesa[data-estado="aberto"] .voo { visibility: hidden; }
+.mesa[data-estado="aberto"] .guarda { pointer-events: auto; }
+
+/* A mesma escolha de formato orienta o voo, a dobra e o conteúdo da guarda. */
+.dupla .espaco {
+  --largura: min(92vw, max(32rem, min(42rem, var(--disponivel) * 1.75), var(--disponivel) * 1.34), 68rem);
+  --altura: min(var(--disponivel), var(--largura) * .79);
 }
-.voltar-capa svg { width:1.14em; height:1.14em; }
-.voltar-capa:hover {color:#fff8ee;}
-@media (max-width: 639px) {
-  .mesa .carta h1 { font-size:clamp(1.9rem,11cqw,3.4rem); }
+.dupla .volume { --lado: 50%; transform-origin: 75% 50%; }
+.dupla .convite {
+  --rodape: 18.5cqh;
+  margin-left: 50%;
+  width: 50%;
+  grid-template-rows: minmax(0, 1fr);
 }
-@media (min-width: 640px) {
-  .espaco { width:min(85%, max(43rem, 110svh), 63rem); }
-  .volume { --lado:50%; transform-origin:75% 50%; }
-  .mesa .convite { margin-left: 50%; width: 50%; min-height: 75cqw; grid-template-columns: 1fr; grid-template-rows:1fr; }
-  .mesa .carta {
-    display:grid; align-content:center; grid-template-columns:minmax(0,1fr);
-    background:url("assets/papel.webp") center / 100% 100% no-repeat;
-    padding-block:12% 24%;
-    box-shadow:inset 5px 0 8px #49220042;
+.dupla .carta {
+  background: url("assets/papel.webp") center / 100% 100% no-repeat;
+  box-shadow: inset 5px 0 8px #49220042;
+}
+.dupla .carta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #3b1b08a3, #50230933 3%, transparent 12%);
+  pointer-events: none;
+}
+.dupla .convite::before, .dupla .guarda > svg { display: none; }
+.dupla .capa {
+  position: absolute;
+  inset: 1.2% 2.3% 1.2% 2.5%;
+  container: guarda / size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.dupla .dedicatoria { display: grid; align-content: center; padding-bottom: 5cqw; }
+.dupla .dedicatoria p:first-child { font: 400 7.7cqw/1 var(--caligrafia); color: #2b2c16; }
+.dupla .dedicatoria svg { display: block; width: 40%; margin: 4cqw auto; }
+.dupla .dedicatoria p:last-child { font-size: 4.4cqw; }
+.dupla .guarda { color: var(--tinta); }
+.dupla .prancha { right: -.9%; }
+/* As barras do navegador podem deixar menos de 310px em paisagem. */
+@media (max-height: 310px) {
+  .dupla .tampo {
+    --topo: max(6px, env(safe-area-inset-top));
+    --base: calc(17px + env(safe-area-inset-bottom));
   }
-  .mesa .convite::before { display:none; }
-  .mesa .carta::after {
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(90deg,#3b1b08a3,#50230933 3%,transparent 12%);
-    pointer-events:none;
-  }
-  .mesa .capa { position:absolute; inset:1% 2.3% 1% 2%; container-type:inline-size; }
-  .mesa .guarda > svg { display:none; }
-  .mesa .dedicatoria { display:block; padding-block:4cqw 8cqw; }
-  .mesa .dedicatoria p:first-child { font:400 7.7cqw/1 var(--caligrafia); color:#2b2c16; }
-  .mesa .dedicatoria svg { display:block;width:40%;margin:4cqw auto; }
-  .mesa .dedicatoria p:last-child { font-size:4.4cqw; }
-  .mesa .guarda { color: var(--tinta); }
-  .prancha { right:-.9%; }
-  .mesa .tampo { padding: 26px 0 67px; }
+  .dupla .carta h1 { min-height: 0; font-size: 9.5cqw; }
+  .dupla #data { margin-block: 1px; }
+  .dupla .quando span { padding-block: .17em; }
+  .dupla #dia { font-size: 1.5rem; }
+  .dupla #mes { max-width: none; font-size: .8rem; }
+  .dupla .local { padding-block: 1px; line-height: 1.09; }
+  .dupla .local strong { font-size: 1em; }
 }
-@media print {
-  .mesa {display:none}
+@container guarda (aspect-ratio > 7/10) {
+  .dupla .dedicatoria { padding-bottom: 1cqw; }
+  .dupla .dedicatoria svg, .dupla .dedicatoria p:last-child { display: none; }
+}
+@container guarda (aspect-ratio > 9/10) {
+  .dupla .dedicatoria { display: none; }
+  .dupla .cena { max-width: 108cqh; margin-inline: auto; width: 100%; }
 }
 
 /* A frente reflete a luz junto à posição do toque. O bisel recebe um segundo reflexo. */
@@ -290,33 +425,14 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
 }
 .centelha::after { transform: rotate(90deg); }
-.mesa .p-borboleta .asas {
-  display:block; position:absolute; width:150%; height:151.5%; left:-21%; top:-10%;
-  pointer-events:none; transform:rotateZ(16deg); perspective:145px;
-}
-.asas svg { display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.asas .asa { transform-origin:center; }
-.asas .asa-d { transform:scaleX(-1); }
-.asas .abdomen { pointer-events:none; }
-.mesa button.p-borboleta { width:100%;height:100%; }
-.mesa .voo button.p-borboleta { z-index:2; }
-.mesa .voo .p-borboleta::after { display:none; }
 @media (prefers-reduced-motion:no-preference){
-  .mesa[data-estado="fechado"] .reflexo-metal { animation: passar-luz 5.9s .1s ease-in-out infinite; }
-  .mesa[data-estado="fechado"] .centelha { animation: faiscar 5.9s .1s ease-in-out infinite; }
-  .mesa .asa-e { animation: abrir-esquerda 4.6s ease-in-out infinite; }
-  .mesa .asa-d { animation: abrir-direita 4.6s ease-in-out infinite; }
-  .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa,
-  .mesa .voo .p-borboleta:hover .asa {
-    animation-duration: .27s;
-    animation-direction: alternate;
-    animation-timing-function: ease-in-out;
-  }
-  .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa-e,
-  .mesa .voo .p-borboleta:hover .asa-e {animation-name: bater-esquerda;}
-  .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa-d,
-  .mesa .voo .p-borboleta:hover .asa-d {animation-name: bater-direita;}
-  .asa, .volume, .prancha, .sombra-capa, .voo .p-borboleta, .luz-na-capa { will-change: transform; }
+  .mesa .douracao { transform: translateZ(0); }
+  /* A luz que já passa pela capa continua do mesmo ponto ao iniciar o giro. */
+  .mesa:not([data-estado="aberto"]) .reflexo-metal { animation: passar-luz 5.9s .1s ease-in-out; }
+  .mesa:not([data-estado="aberto"]) .centelha { animation: faiscar 5.9s .1s ease-in-out; }
+  .mesa[data-estado="fechado"] .asa-e { animation: abrir-esquerda 4.6s ease-in-out infinite; }
+  .mesa[data-estado="fechado"] .asa-d { animation: abrir-direita 4.6s ease-in-out infinite; }
+  .mesa:not([data-estado="aberto"]) :is(.asa, .volume, .prancha, .sombra-capa, .voo, .luz-na-capa) { will-change: transform; }
   .luz-na-capa { transition:transform .12s linear; }
   @keyframes passar-luz {
     0% {transform:translate3d(0,0,0) skewX(-16deg)}
@@ -337,25 +453,12 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
     47%{transform:rotateY(-39deg) scaleX(-1)}
     63%{transform:rotateY(-17deg) scaleX(-1)}
   }
-  @keyframes bater-esquerda {from {transform:rotateY(3deg)}to{transform:rotateY(74deg)}}
-  @keyframes bater-direita {from {transform:rotateY(-3deg) scaleX(-1)}to{transform:rotateY(-74deg) scaleX(-1)}}
 }
 
-.mesa .cena, .mesa .carta, .mesa .douracao { transform:translateZ(0); }
-.mesa .cena { contain:paint; }
-.mesa .guarda, .mesa .encadernado { will-change:transform; }
-@media (max-width:639px) {
-  .mesa .tampo { padding-bottom:76px; }
-}
+.mesa .cena, .mesa .carta { transform: translateZ(0); }
+.mesa .cena { contain: paint; }
 
-/* A capa sai do fluxo na última parte da virada. O convite volta a ocupar
-   a janela com a folha de estilos original, inclusive depois de resolver o caso. */
-html.lendo-convite body { position: relative; }
-.mesa[data-estado="aberto"] {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  height: 60px;
-  background: #122512;
+@media print {
+  .janela { display: none; }
+  .tampo { --tela: 96vh; }
 }
-.mesa[data-estado="aberto"] .tampo { display: none; }

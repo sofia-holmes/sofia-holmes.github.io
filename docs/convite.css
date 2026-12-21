@@ -47,6 +47,30 @@ body {
   margin: 0;
 }
 
+/* O próprio HTML mantém a carta fechada até que o livro esteja montado.
+   Se a animação não estiver disponível, a capa simples abre a mesma carta. */
+body > main { width: 100%; }
+.capa-simples .convite { margin-inline: auto; }
+.capa-simples[open] > summary { display: none; }
+.capa-simples summary {
+  display: grid;
+  position: relative;
+  place-items: center;
+  margin: auto;
+  width: min(100vw, 92vh);
+  width: min(100vw, 92svh);
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.capa-simples summary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/capa-sofia-holmes.jpg") center / contain no-repeat;
+}
+.capa-simples summary::-webkit-details-marker { display: none; }
+.capa-simples summary:focus-visible { outline: 3px solid var(--marfim); outline-offset: -5px; }
+
 .convite {
   position: relative;
   display: grid;
@@ -207,18 +231,17 @@ h1 {
 
 .local strong { font-size: 1.1em; margin-bottom: .12em; }
 
-/* Linha 48, com dez colunas. O mapa na linha 54 ocupa as seis centrais. */
+/* O WhatsApp ocupa uma linha. A segunda acomoda o mapa e, quando há, a dica. */
 .acoes {
-  display: grid;
-  justify-items: center;
-  margin-block: calc(3.3cqw + 3px) 3px;
-  row-gap: calc(3.3cqw + 6px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 2cqw, 10px);
+  margin: 3cqw 6% 0;
 }
 
 .acao {
   --esmalte: var(--verde);
-  width: 83.333333%;
-  min-height: max(46px, 16.5cqw - 6px);
+  min-height: max(44px, 13cqw);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -229,19 +252,31 @@ h1 {
   border: 1px solid #4d2b15;
   border-radius: 7px;
   box-shadow: inset 0 0 0 3px var(--esmalte), inset 0 0 0 4px var(--ouro), 0 2px 3px #50270842;
+  font-family: inherit;
   font-size: clamp(1.05rem, 5.42cqw, 1.6rem);
   font-weight: 700;
   line-height: 1.1;
   text-decoration: none;
   text-wrap: balance;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.mapa {
+.acoes .confirmar { flex: 0 0 100%; }
+.mapa, .presente {
   --esmalte: var(--vinho);
   width: 50%;
   font-size: clamp(.9rem, 4.05cqw, 1.24rem);
 }
+.acoes :is(.mapa, .presente) {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 0;
+  font-size: clamp(.875rem, 4.4cqw, 1.23rem);
+  gap: .35em;
+  padding: .38em .36em;
+}
+.acoes .presente { flex-grow: 1.15; }
 
 .acao svg {
   width: 1.18em;

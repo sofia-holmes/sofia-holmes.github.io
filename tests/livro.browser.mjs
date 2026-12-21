@@ -1,0 +1,268 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import { createParty } from './festa-ficticia.mjs'
+
+// Testes opcionais com Playwright. O navegador lê a pasta docs sem abrir uma porta.
+const { chromium, webkit } = createRequire(import.meta.url)('playwright-core')
+const engine = process.env.BROWSER === 'webkit' ? webkit : chromium
+const fixture = {
+  data: '2032-02-29', hora: '14:15', local: 'Salão de festas do condomínio',
+  rua: 'Rua de exemplo, nº 10', bairro: 'Centro', cidade: 'Cidade de exemplo',
+  uf: 'MG', cep: '00000-000', telefone: '5500000000000'
+}
+const presentes = { roupas: 'Tamanho P', sapatos: 'Número 20', ideias: ['Bola de praia', 'Lápis de cor', 'Livros de aventura'] }
+
+async function preparePage(t, width, height, mode, motion = 'reduce') {
+  const party = await createParty(t)
+  const invitation = await party.seal({ ...fixture, presentes })
+  const hash = mode ? invitation[mode].hash : ''
+  const executablePath = engine === chromium ? process.env.CHROMIUM_PATH : undefined
+  const browser = await engine.launch({ executablePath })
+  t.after(() => browser.close())
+  const mobile = width < 700
+  const page = await browser.newPage({
+    viewport: { width, height }, reducedMotion: motion, hasTouch: mobile, isMobile: mobile, locale: 'pt-BR'
+  })
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  t.after(() => assert.deepEqual(errors, []))
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url())
+    if (url.host !== 'localhost') return route.abort()
+    if (url.pathname === '/index.html') {
+      return route.fulfill({ contentType: 'text/html; charset=utf-8', body: invitation.source })
+    }
+    const path = fileURLToPath(new URL('../docs' + url.pathname, import.meta.url))
+    return route.fulfill({ path })
+  })
+  return { page, url: 'http://localhost/index.html' + hash }
+}
+
+async function openPage(t, width, height, mode, motion) {
+  const { page, url } = await preparePage(t, width, height, mode, motion)
+  await page.goto(url)
+  await page.evaluate(() => document.fonts.ready)
+  if (mode) await page.waitForSelector(mode === 'direct' ? '#detalhes:not([hidden])' : '#sigilo:not([hidden])', { state: 'attached' })
+  return page
+}
+
+async function checkFit(page) {
+  const result = await page.evaluate(() => {
+    const q = s => document.querySelector(s)
+    const rect = s => q(s).getBoundingClientRect()
+    const failures = []
+    const sheet = rect('.convite')
+    const art = rect('.cena')
+    const root = document.documentElement
+    if (root.scrollWidth > innerWidth || root.scrollHeight > innerHeight) failures.push('rolagem')
+    if (sheet.left < 1 || sheet.right >= innerWidth || sheet.top < 1 || sheet.bottom >= innerHeight)
+      failures.push('folha')
+    const contents = 'h1, #sigilo, #recado, #data, .local, .acao'
+    for (const el of document.querySelectorAll('.cena button, ' + contents)) {
+      const box = el.getBoundingClientRect()
+      if (!box.width) continue
+      const id = el.id || el.className || el.tagName
+      if (box.top < 0 || box.bottom > innerHeight || box.left < 0 || box.right > innerWidth)
+        failures.push(id)
+      if (el.matches(contents) && (box.bottom > sheet.bottom + 1 || box.top < sheet.top - 1))
+        failures.push('fora do papel: ' + id)
+      if (el.matches('.acao') && box.height < 44) failures.push('toque: ' + id)
+      const center = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      if (el.matches('button, a') && !el.contains(center)) failures.push('obstruído: ' + id)
+    }
+    if (!q('#detalhes').hidden) {
+      const upper = rect('#whatsapp')
+      const left = rect('#mapa')
+      const right = rect('#dica-presente')
+      if (!right.width || Math.abs(left.y - right.y) > 1 || left.right + 4 > right.left ||
+          upper.bottom + 4 > left.top || Math.abs(left.left - upper.left) > 1 ||
+          Math.abs(right.right - upper.right) > 1) failures.push('disposição das ações')
+      const illustration = art.right <= sheet.left + 1
+        ? sheet.height : parseFloat(getComputedStyle(q('.convite'), '::before').height)
+      if (sheet.bottom - right.bottom < illustration * .172) failures.push('ações sobre as flores')
+    }
+    return {
+      failures,
+      leftPage: art.right <= sheet.left + 1,
+      size: [innerWidth, innerHeight],
+      layout: [sheet, art, rect('h1'), rect('.p-cartografia'), rect('.p-borboleta')]
+        .map(b => [b.x, b.y, b.width, b.height].map(Math.round))
+    }
+  })
+  assert.deepEqual(result.failures, [], JSON.stringify(result))
+  return result
+}
+
+test('a primeira imagem é a capa, mesmo com os dados atrasados e ao recarregar a carta aberta', async t => {
+  const { page, url } = await preparePage(t, 360, 628, 'direct')
+  // O primeiro quadro incorreto já teria sumido se esperássemos o evento load.
+  await page.addInitScript(() => {
+    window.cartaAntesDaCapa = false
+    const check = () => {
+      const sheet = document.querySelector('.convite')
+      if (sheet?.getClientRects().length && !sheet.closest('.mesa') && getComputedStyle(sheet).visibility === 'visible') {
+        window.cartaAntesDaCapa = true
+      }
+      if (!document.querySelector('.mesa[data-estado="fechado"]')) requestAnimationFrame(check)
+    }
+    requestAnimationFrame(check)
+  })
+  for (const reload of [false, true]) {
+    let release
+    const pending = new Promise(resolve => { release = resolve })
+    await page.route('**/dados.js', async route => {
+      await pending
+      await route.fallback()
+    }, { times: 1 })
+    const options = { waitUntil: 'commit' }
+    try {
+      if (reload) await page.reload(options)
+      else await page.goto(url, options)
+      await page.waitForFunction(() => document.readyState !== 'loading')
+      assert.equal(await page.locator('.convite:not(.mesa .convite)').isVisible(), false, 'a carta apareceu antes da capa')
+      await page.locator('.mesa[data-estado="fechado"] .encadernado').waitFor()
+      assert.equal(await page.evaluate(() => window.cartaAntesDaCapa), false)
+      assert.equal(await page.locator('#detalhes').isVisible(), false)
+      assert.ok(await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('.encadernado') !== null))
+    } finally {
+      release()
+    }
+    await page.locator('#detalhes:not([hidden])').waitFor({ state: 'attached' })
+    assert.equal(await page.locator('.mesa').getAttribute('data-estado'), 'fechado')
+    await page.locator('.encadernado').tap()
+    await page.locator('.mesa[data-estado="aberto"] #detalhes').waitFor()
+  }
+})
+
+test('se a animação falhar, a capa simples só revela a carta depois do toque', async t => {
+  const { page, url } = await preparePage(t, 320, 568, 'direct')
+  const summary = page.locator('.capa-simples summary')
+  for (const resource of ['livro.js', 'livro.css']) {
+    await page.goto('about:blank')
+    await page.route('**/' + resource, route => route.abort(), { times: 2 })
+    await page.goto(url)
+    await page.locator('#detalhes:not([hidden])').waitFor({ state: 'attached' })
+    assert.equal(await summary.isVisible(), true)
+    assert.equal(await page.locator('.convite').isVisible(), false)
+    assert.match(await summary.evaluate(el => getComputedStyle(el, '::after').backgroundImage), /capa-sofia-holmes\.jpg/)
+    await summary.tap()
+    assert.equal(await page.locator('#dica-presente').isVisible(), true)
+    await page.reload()
+    assert.equal(await summary.isVisible(), true)
+    assert.equal(await page.locator('.convite').isVisible(), false)
+  }
+})
+
+test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda expansão', async t => {
+  const page = await openPage(t, 360, 628, '', 'no-preference')
+  assert.equal(await page.locator('.cena button:enabled').count(), 0)
+  const before = await page.evaluate(() => {
+    const q = s => document.querySelector(s)
+    return [q('.cena').offsetWidth, q('.convite').offsetHeight]
+  })
+  await page.locator('.encadernado').tap()
+  await page.locator('.mesa[data-estado="aberto"]').waitFor()
+  const after = await page.evaluate(() => {
+    const q = s => document.querySelector(s)
+    return [
+      q('.cena').offsetWidth, q('.convite').offsetHeight,
+      !!q('.volume .convite'), q('.cena').getAnimations().length
+    ]
+  })
+  assert.deepEqual(after, [...before, true, 0])
+  assert.equal(await page.locator('.cena button:enabled').count(), 10)
+  assert.equal(await page.locator('#dica-presente').isVisible(), false)
+  await checkFit(page)
+  const map = page.locator('.p-cartografia')
+  const first = await map.screenshot()
+  await page.locator('.p-lupa').tap()
+  await page.locator('.continuar').tap()
+  assert.ok(first.equals(await map.screenshot()), 'o mapa mudou ao tocar na página')
+})
+
+test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as pistas', async t => {
+  const page = await openPage(t, 320, 568, 'guest')
+  const tap = selector => page.locator(selector).tap()
+  await tap('.encadernado')
+  assert.equal(await page.locator('#sigilo').isVisible(), true)
+  assert.equal(await page.locator('#dica-presente').isVisible(), false)
+  const before = await checkFit(page)
+  for (const id of ['lupa', 'relogio', 'borboleta', 'selo']) {
+    await tap('.p-' + id)
+    await tap('.continuar')
+  }
+  assert.equal(await page.locator('#detalhes').isVisible(), true)
+  assert.deepEqual(await checkFit(page), before)
+  await tap('#dica-presente')
+  assert.equal(await page.locator('#presentes[open] .fechar:focus').count(), 1)
+  assert.deepEqual(await page.locator('.tamanhos dd').allTextContents(), [presentes.roupas, presentes.sapatos])
+  assert.deepEqual(await page.locator('#ideias li').allTextContents(), presentes.ideias)
+  await tap('#presentes .fechar')
+  assert.equal(await page.locator('#presentes').isVisible(), false)
+  await page.locator('#dica-presente:focus').waitFor()
+  assert.equal(await page.locator('.p-lupa[data-resolvido]').count(), 1)
+  await tap('.p-lupa')
+  await tap('#recomecar')
+  await tap('.continuar')
+  assert.equal(await page.locator('#detalhes').isVisible(), false)
+  assert.equal(await page.locator('#ideias li').count(), 0)
+  assert.equal(await page.locator('#roupas').textContent(), '')
+  assert.equal(await page.locator('#sapatos').textContent(), '')
+  assert.deepEqual(await checkFit(page), before)
+})
+
+test('trocar de convite fecha o bilhete e preserva o endereço sem dicas', async t => {
+  const page = await openPage(t, 1024, 768, 'direct')
+  await page.locator('.encadernado').press('Enter')
+  await page.locator('#dica-presente').press('Space')
+  await page.locator('#presentes[open]').waitFor()
+  const plain = Buffer.from(JSON.stringify(fixture)).toString('base64url')
+  await page.evaluate(hash => { location.hash = hash }, 'dados=' + plain + '&mostrarDados=TRUE')
+  await page.locator('#presentes').waitFor({ state: 'hidden' })
+  await page.locator('#detalhes').waitFor()
+  assert.equal(await page.locator('#dica-presente').isVisible(), false)
+  assert.equal(await page.locator('#ideias li').count(), 0)
+  const map = await page.locator('#mapa').boundingBox()
+  const primary = await page.locator('#whatsapp').boundingBox()
+  assert.ok(Math.abs(map.width - primary.width) < 1 && map.y >= primary.y + primary.height + 4)
+})
+
+const formats = {
+  'girar o celular e voltar ao retrato': [
+    [390, 844, false], [667, 375, true], [568, 320, true], [568, 266, true],
+    [480, 320, true], [320, 480, false], [320, 568, false]
+  ],
+  'redimensionar a janela do computador': [
+    [1366, 768, true], [768, 1024, true], [412, 740, false], [360, 628, false]
+  ]
+}
+
+for (const [name, sizes] of Object.entries(formats)) {
+  test('modo direto cabe ao ' + name, async t => {
+    const [initialWidth, initialHeight] = sizes[0]
+    const page = await openPage(t, initialWidth, initialHeight, 'direct')
+    const activate = selector => initialWidth < 700
+      ? page.locator(selector).tap()
+      : page.locator(selector).click()
+    await activate('.encadernado')
+    assert.equal(await page.locator('#detalhes').isVisible(), true)
+    let previousLayout
+    for (const [width, height, two] of sizes) {
+      await page.setViewportSize({ width, height })
+      await page.waitForFunction(two => !!document.querySelector('.guarda .capa') === two, two)
+      assert.equal((await checkFit(page)).leftPage, two)
+      if (two !== previousLayout) {
+        await activate('.p-cartografia')
+        await activate('#exame[open] .fechar')
+        await activate('#dica-presente')
+        assert.ok(await page.locator('#presentes[open]').evaluate(d =>
+          d.scrollHeight <= d.clientHeight + 1 && d.scrollWidth <= d.clientWidth + 1))
+        await page.keyboard.press('Escape')
+        await page.locator('#presentes').waitFor({ state: 'hidden' })
+        previousLayout = two
+      }
+    }
+  })
+}

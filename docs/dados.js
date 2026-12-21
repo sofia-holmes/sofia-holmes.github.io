@@ -60,7 +60,8 @@ export async function openInvitation(url, envelope) {
   if (input.planta !== undefined) {
     const original = await unseal(input.planta, envelope)
     // Se o endereço mudar, o desenho antigo não deve indicar outro local.
-    if (address.every(field => party[field] === original[field])) party.mapa = original.mapa
+    if (original.mapa && address.every(field => party[field] === original[field])) party.mapa = original.mapa
+    if (original.presentes) party.presentes = original.presentes
   }
   return { party, direct: skipChallenge(params) }
 }

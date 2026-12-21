@@ -1,4 +1,5 @@
 import { openInvitation } from './dados.js'
+import { setupDialog } from './bilhete.js'
 
 (() => {
   'use strict'
@@ -6,6 +7,7 @@ import { openInvitation } from './dados.js'
   const byId = id => document.getElementById(id)
   const message = byId('recado')
   const invitation = document.querySelector('[data-lacre]')
+  const gifts = setupDialog(byId('presentes'))
   const mapButton = document.querySelector('[data-objeto="cartografia"]')
   const publicMap = mapButton.cloneNode(true)
   let direct = false
@@ -53,6 +55,19 @@ import { openInvitation } from './dados.js'
     else byId('credito-mapa').removeAttribute('href')
   }
 
+  function openGifts(event) {
+    const hints = party?.presentes
+    if (!hints || (!direct && !solved)) return
+    byId('roupas').textContent = hints.roupas
+    byId('sapatos').textContent = hints.sapatos
+    byId('ideias').replaceChildren(...hints.ideias.map(text => {
+      const item = document.createElement('li')
+      item.textContent = text
+      return item
+    }))
+    gifts.show(event.currentTarget)
+  }
+
   function showDetails(event) {
     // A data na folha é sempre a data local da festa, mesmo para quem viaja.
     const date = new Date(event.data + 'T12:00:00Z')
@@ -78,12 +93,19 @@ import { openInvitation } from './dados.js'
 
     const address = [event.rua.replace('nº ', ''), event.bairro, event.cidade, event.uf, event.cep, 'Brasil']
     byId('mapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address.join(', '))
+    const giftButton = byId('dica-presente')
+    giftButton.hidden = !event.presentes
+    if (event.presentes) giftButton.addEventListener('click', openGifts)
     byId('detalhes').hidden = false
   }
 
   const intro = message.textContent
   const emptyDetails = byId('detalhes').cloneNode(true)
   function hideDetails() {
+    gifts.close()
+    byId('roupas').textContent = ''
+    byId('sapatos').textContent = ''
+    byId('ideias').replaceChildren()
     if (!byId('detalhes').hidden) byId('detalhes').replaceWith(emptyDetails.cloneNode(true))
   }
 

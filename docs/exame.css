@@ -51,11 +51,11 @@
 }
 
 @media (hover: hover) {
-  .objeto:hover { z-index: 1; }
-  .objeto:hover .peca { transform: translateY(-2px) scale(1.045); }
+  .objeto:enabled:hover { z-index: 1; }
+  .objeto:enabled:hover .peca { transform: translateY(-2px) scale(1.045); }
 }
 
-.objeto:active .peca { transform: scale(.97); }
+.objeto:enabled:active .peca { transform: scale(.97); }
 .exame:not([open]) { display: none; }
 .exame {
   position: fixed;
@@ -216,7 +216,7 @@
 }
 .exame #investigar button:hover { filter: brightness(1.15); }
 
-@media (max-height: 34rem) and (min-width: 32rem) {
+@media (max-height: 34rem) and (min-width: 30rem) {
   .exame.com-pista {
     width: min(96%, 44rem);
     padding: 1.65rem 3.5rem 1.3rem 1.1rem;
@@ -301,7 +301,7 @@
   #folhetim { font-size: 1rem; line-height: 1.23; }
   #folhetim p + p { margin-top: .34em; }
 }
-@media (max-height: 34rem) and (min-width: 32rem) {
+@media (max-height: 34rem) and (min-width: 30rem) {
   .exame.com-folhetim {
     width: min(96%, 49rem);
     padding: 1.25rem 3.2rem 1.25rem 1rem;
@@ -351,7 +351,7 @@
   padding: .5rem .25rem;
   text-underline-offset: .16em;
 }
-@media (max-height: 34rem) and (min-width: 32rem) {
+@media (max-height: 42rem) and (min-width: 30rem) {
   .exame.com-mapa {
     width: min(96%, 49rem);
     padding: 2rem 2.8rem 1.3rem 1rem;
@@ -365,4 +365,78 @@
   .com-mapa #nome-objeto { font-size: 1.88rem; }
   #endereco-mapa { font-size: 1rem; }
   #abrir-mapa { font-size: 1rem; padding-inline: .86em; }
+}
+
+/* No celular baixo, priorize a leitura do capítulo e os comandos da última pista. */
+@media (max-height: 34rem) and (width < 30rem) {
+  .exame.com-folhetim { padding-block: 2.5rem 1rem; }
+  .com-folhetim .ampliacao { height: 19dvh; }
+  .exame.resolvido .ampliacao { height: 23dvh; }
+}
+@media (max-height: 23rem) and (min-width: 30rem) {
+  .exame:not(.com-pista, .com-mapa, .com-folhetim) .ampliacao { height: 38dvh; }
+  .exame.com-folhetim { padding-block: 1rem; }
+  .com-folhetim form { grid-template-columns: 25% 1fr; }
+  .com-mapa form { grid-template-columns: 44% 1fr; }
+  .exame.com-pista form { grid-template-columns: 25% 1fr; }
+  .exame.com-pista { padding-block: 1.1rem; }
+}
+
+/* O bilhete usa o mesmo papel das pistas, sem participar da investigação. */
+.dicas {
+  --filete: #a27339;
+  width: min(92%, 25rem);
+  padding: 1.9rem clamp(1.4rem, 7vw, 2.6rem) 2rem;
+  background-position: 50% 44%;
+  background-size: 150% 185%;
+  overflow-wrap: anywhere;
+}
+.pacote { display: block; width: 8rem; height: 4.8rem; margin: 0 auto .35rem; }
+.dicas h2 { margin: 0; font: 400 clamp(2rem, 9.6vw, 2.7rem)/1.12 var(--caligrafia); color: var(--vinho); }
+.tamanhos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-block: .8rem;
+  margin: 1.1rem auto 1.4rem;
+  border-block: 1px solid var(--filete);
+}
+.tamanhos div { padding-inline: .35rem; }
+.tamanhos div + div { border-left: 1px solid var(--filete); }
+.tamanhos dt, .dicas h3 {
+  font: 700 .86rem/1.3 "Alegreya", Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--verde);
+}
+.tamanhos dd {
+  margin: .2rem 0 0;
+  font: 700 1.5rem/1.12 "Alegreya", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  color: var(--vinho);
+}
+.dicas h3 { margin: 0 0 .65rem; }
+.dicas h3::before, .dicas h3::after { content: "✦"; margin-inline: .6em; color: #8a5426; }
+#ideias {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tinta);
+  font: 500 clamp(1.05rem, 4.75vw, 1.18rem)/1.3 "Alegreya", Georgia, serif;
+  text-wrap: balance;
+}
+#ideias li + li { margin-top: .32em; }
+@media (max-height: 34rem) {
+  .dicas { padding-block: 1.3rem 1.45rem; }
+  .pacote { height: 3.65rem; }
+  .tamanhos { margin: .75rem auto .9rem; padding-block: .55rem; }
+  .dicas h3 { margin-bottom: .4rem; }
+}
+@media (max-height: 29rem) and (min-width: 30rem) {
+  .dicas { width: min(96%, 39rem); padding: 1.6rem 3.6rem 1.6rem 1.4rem; }
+  .dicas form { display: grid; grid-template-columns: 35% 1fr; align-items: center; gap: .85rem; }
+  .dicas h2 { font-size: 2rem; text-wrap: balance; }
+  .pacote { width: 85%; height: 4.2rem; }
+  .tamanhos { margin: 0 auto .8rem; }
+  .tamanhos dd { font-size: 1.25rem; }
+  #ideias { font-size: 1rem; }
 }
