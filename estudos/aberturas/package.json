@@ -1,0 +1,13 @@
+{
+  "name": "aberturas-sofia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Três estudos de abertura para o convite de Sofia Holmes.",
+  "scripts": {
+    "build": "node gerar.cjs",
+    "test": "node conferir.cjs && node conferir.cjs --webkit"
+  },
+  "devDependencies": {
+    "playwright-core": "1.59.1"
+  }
+}
