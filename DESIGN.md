@@ -12,7 +12,6 @@ colors:
   bilhete: "#fae2b4"
   filete: "#a27339"
   fechar: "#521911"
-  recomecar: "#6b1d0e"
 typography:
   jornal:
     fontFamily: "UnifrakturMaguntia, Georgia, serif"
@@ -92,10 +91,6 @@ components:
     typography: "{typography.comando}"
     rounded: "{rounded.continuar}"
     padding: ".7rem 1.35rem"
-  recomecar:
-    textColor: "{colors.recomecar}"
-    typography: "{typography.comando}"
-    padding: ".7rem 1.35rem"
 ---
 
 # Design System: Carta de mistério
@@ -152,7 +147,7 @@ As folhas têm cantos retos. As placas têm cantos ligeiramente arredondados e �
 - **Dica de presente.** O bilhete mostra o pacote, os dois tamanhos em colunas e a lista de ideias. Em telas baixas no modo paisagem, o pacote e o título vão para a esquerda dos detalhes.
 - **Gravura.** Um botão transparente envolve cada peça. A ilustração cresce sob o ponteiro e encolhe ao pressionar. O foco combina contorno vermelho e halo claro.
 - **Ampliação.** O diálogo reaproveita a gravura com outro enquadramento. Abre com foco em fechar e devolve o foco à peça de origem ao sair.
-- **Investigação.** A lupa inicia o jogo e mostra o número da pista. O comando verde retorna à carta. Depois da terceira pista, o distintivo aparece no bilhete e uma miniatura em SVG (1,85rem) substitui o número na lupa. Um comando sublinhado permite recomeçar.
+- **Investigação.** A lupa inicia o jogo e mostra o número da pista. “Seguir a pista” fecha o bilhete para investigar a carta. Ao encontrar o selo, o leitor vê o distintivo e o botão “Devolver distintivo”. Uma miniatura em SVG (1,85rem) substitui o número na lupa e permite rever a conquista.
 
 ## Do's and Don'ts
 

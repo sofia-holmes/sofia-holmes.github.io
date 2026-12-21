@@ -6,7 +6,7 @@
 
 A família pode copiar um dos dois links gerados na pasta local `.private/`. A parte pública `?v=livro` identifica a prévia com a capa de Sofia Holmes. Os links anteriores continuam abrindo o convite.
 
-- **Com desafio** · `convite.txt` termina em `#dados=…`. A data, o endereço, os botões, os nomes das ruas e a marca do destino aparecem quando a pessoa resolve o caso. Jogar de novo volta a ocultá-los.
+- **Com desafio** · `convite.txt` termina em `#dados=…`. A data, o endereço, os botões, os nomes das ruas e a marca do destino aparecem quando a pessoa resolve o caso. A lupa permite rever o distintivo sem ocultar os dados.
 - **Direto** · `convite-direto.txt` acrescenta `&mostrarDados=TRUE`. Os detalhes aparecem imediatamente e o jogo continua disponível.
 
 O primeiro parâmetro do fragmento, `dados`, é um JSON em UTF-8 codificado em Base64URL. Ele inclui a data, o horário, o local, o endereço completo e o telefone. O campo opcional `planta` traz a chave para abrir a planta ilustrada e as dicas de presente no lacre da página. O desenho, os tamanhos e a lista de ideias ficam fora do link. O segundo parâmetro, `mostrarDados`, é opcional. Só o valor `TRUE` pula o desafio, com qualquer combinação de maiúsculas e minúsculas. Sem dados válidos, a página não exibe os detalhes.
@@ -44,7 +44,7 @@ O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas
 
 [examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O relógio de bolso marca o horário do convite mesmo antes da solução. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento.
 
-Ao começar ou retomar o caso, a lupa emite `sofia:iniciar`. Na primeira partida, o livro fornece em `event.detail.voo` a promessa que adia o bilhete até a borboleta pousar à direita. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. O evento `sofia:caso` comunica a solução, a restauração do caso resolvido e o reinício em `event.detail.resolvido`.
+Ao começar ou retomar o caso, a lupa emite `sofia:iniciar`. Na primeira partida, o livro fornece em `event.detail.voo` a promessa que adia o bilhete até a borboleta pousar à direita. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. Ao resolver o caso ou restaurar a solução salva, o jogo emite `sofia:caso` com `event.detail.resolvido` igual a `true`.
 
 Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação.
 

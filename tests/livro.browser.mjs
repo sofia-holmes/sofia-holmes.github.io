@@ -80,9 +80,8 @@ async function checkFit(page) {
       failures.push('folha')
     const contents = 'h1, #sigilo, #recado, #data, .local, .acao'
     for (const el of document.querySelectorAll('.cena button, ' + contents)) {
-      if (perched && el.matches('.p-borboleta')) continue
       const box = el.getBoundingClientRect()
-      if (!box.width) continue
+      if (!box.width || (perched && el.matches('.p-borboleta'))) continue
       const id = el.id || el.className || el.tagName
       if (box.top < 0 || box.bottom > innerHeight || box.left < 0 || box.right > innerWidth)
         failures.push(id)
@@ -234,6 +233,7 @@ test('a borboleta pousa na lupa, mexe as asas a cada cinco segundos e voa sem de
 test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as pistas', async t => {
   const page = await openPage(t, 320, 568, 'guest')
   const tap = selector => page.locator(selector).tap()
+  const follow = page.getByRole('button', { name: 'Seguir a pista', exact: true })
   await tap('.encadernado')
   assert.equal(await page.locator('#sigilo').isVisible(), true)
   assert.equal(await page.locator('#dica-presente').isVisible(), false)
@@ -242,16 +242,19 @@ test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as 
   const before = await checkFit(page)
   for (const id of ['lupa', 'relogio']) {
     await tap('.p-' + id)
-    await tap('.continuar')
+    await follow.tap()
   }
   await page.reload()
   await tap('.encadernado')
   await page.locator('.p-lupa[data-marca="2"]').waitFor()
   assert.deepEqual(await checkFit(page), before)
-  for (const id of ['borboleta', 'selo']) {
-    await tap('.p-' + id)
-    await tap('.continuar')
-  }
+  await tap('.p-borboleta')
+  await follow.tap()
+  await tap('.p-selo')
+  const award = page.locator('#exame[open].resolvido')
+  assert.equal(await award.locator('.ampliacao use').getAttribute('href'), '#distintivo')
+  assert.equal(await award.getByRole('button').count(), 2)
+  await award.getByRole('button', { name: 'Devolver distintivo', exact: true }).tap()
   assert.equal(await page.locator('#detalhes').isVisible(), true)
   assert.deepEqual(await checkFit(page), before)
   await tap('#dica-presente')
@@ -262,13 +265,16 @@ test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as 
   assert.equal(await page.locator('#presentes').isVisible(), false)
   await page.locator('#dica-presente:focus').waitFor()
   assert.equal(await page.locator('.p-lupa[data-resolvido]').count(), 1)
+  // Ao reabrir o livro na mesma aba, a lupa permite rever o distintivo.
+  await page.reload()
+  await tap('.encadernado')
+  await page.locator('#detalhes').waitFor()
   await tap('.p-lupa')
-  await tap('#recomecar')
-  await tap('.continuar')
-  assert.equal(await page.locator('#detalhes').isVisible(), false)
-  assert.equal(await page.locator('#ideias li').count(), 0)
-  assert.equal(await page.locator('#roupas').textContent(), '')
-  assert.equal(await page.locator('#sapatos').textContent(), '')
+  assert.equal(await award.locator('#nome-objeto').textContent(), 'Mistério resolvido!')
+  await tap('#exame .fechar')
+  await page.locator('.p-lupa[data-resolvido]:focus').waitFor()
+  assert.equal(await page.locator('#detalhes').isVisible(), true)
+  assert.equal(await page.locator('#dica-presente').isVisible(), true)
   assert.deepEqual(await checkFit(page), before)
 })
 

@@ -160,7 +160,6 @@
 .exame.com-pista #nome-objeto {
   text-wrap: balance;
   font-size: clamp(1.75rem, 8.4vw, 2.5rem);
-  outline: none;
 }
 .exame #etapa {
   display: flex;
@@ -190,31 +189,24 @@
   line-height: 1.32;
   color: #341a0c;
 }
-.exame #investigar { display: grid; justify-items: center; }
-.exame #investigar button {
+.exame .continuar {
+  display: block;
+  margin-inline: auto;
   min-height: 44px;
   cursor: pointer;
   font: 700 1rem/1.2 "Alegreya", Georgia, serif;
   padding: .7rem 1.35rem;
   border: 0;
-}
-.exame .continuar {
   background: #173e2e;
   color: #fff6db;
   border-radius: 6px;
   box-shadow: inset 0 0 0 3px #173e2e, inset 0 0 0 4px #d6ad68, 0 2px 3px #50270842;
 }
-.exame #recomecar {
-  color: #6b1d0e;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  background: transparent;
-}
-.exame #investigar button:focus-visible {
+.exame .continuar:focus-visible {
   outline: 3px solid #521911;
   outline-offset: 2px;
 }
-.exame #investigar button:hover { filter: brightness(1.15); }
+.exame .continuar:hover { filter: brightness(1.15); }
 
 @media (max-height: 34rem) and (min-width: 30rem) {
   .exame.com-pista {
@@ -231,13 +223,7 @@
   .exame.com-pista #nome-objeto { font-size: 1.88rem; }
   .exame.com-pista #etapa { margin-top: .24rem; font-size: .77rem; }
   .exame.com-pista #pista { font-size: 1rem; margin-block: .36rem .6rem; }
-  .exame.resolvido #investigar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .4rem;
-  }
-  .exame #investigar button { padding-inline: .85rem; }
+  .exame .continuar { padding-inline: .85rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

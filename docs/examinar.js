@@ -11,9 +11,7 @@ import { setupDialog } from './bilhete.js'
   const route = document.getElementById('rota')
   const clue = document.getElementById('pista')
   const progress = document.getElementById('etapa')
-  const actions = document.getElementById('investigar')
-  const next = actions.querySelector('.continuar')
-  const replay = document.getElementById('recomecar')
+  const next = dialog.querySelector('.continuar')
   const lens = document.querySelector('[data-objeto="lupa"]')
   const riddles = [
     { answer: 'relogio', hint: 'Dou voltas sem sair do lugar.' },
@@ -86,9 +84,8 @@ import { setupDialog } from './bilhete.js'
     progress.hidden = !result
     clue.textContent = result?.text || pista || ''
     clue.hidden = !clue.textContent
-    actions.hidden = !result
-    next.textContent = won ? 'Voltar ao convite' : 'Procurar no convite'
-    replay.hidden = !won
+    next.hidden = !result
+    next.textContent = won ? 'Devolver distintivo' : 'Seguir a pista'
     dialog.classList.toggle('com-pista', Boolean(result))
     dialog.classList.toggle('resolvido', won)
   }
@@ -130,10 +127,4 @@ import { setupDialog } from './bilhete.js'
   for (const button of document.querySelectorAll('button[data-objeto]')) {
     button.addEventListener('click', () => inspect(button))
   }
-  replay.addEventListener('click', () => {
-    setStep(0)
-    showObject(lens)
-    dialog.scrollTop = 0
-    name.focus({ preventScroll: true })
-  })
 })()
