@@ -8,6 +8,24 @@ const linkPath = new URL('.private/link.txt', root)
 const site = 'https://sofia-holmes.github.io/'
 const marker = /data-lacre="([A-Za-z0-9_-]*)"/
 
+// Somente caminhos da planta e inscrições. A moldura e as tintas ficam no SVG público.
+function readMap(map) {
+  const drawing = {}
+  for (const name of ['ruas', 'avenidas', 'acessos', 'trilhos', 'referencias', 'destino']) {
+    const path = map?.[name]
+    if (typeof path !== 'string' || !/^(?:M-?\d+ -?\d+(?: -?\d+ -?\d+)+Z?)+$/.test(path)) {
+      throw new Error('Traçado inválido no mapa: ' + name)
+    }
+    drawing[name] = path
+  }
+  if (!Array.isArray(map.rotulos) || !map.rotulos.length || !map.rotulos.every(label =>
+    Array.isArray(label) && label.length === 5 && typeof label[0] === 'string' &&
+    label[0].trim() && label.slice(1).every(Number.isFinite) && label[4] > 0
+  )) throw new Error('Confira os rótulos do mapa.')
+  drawing.rotulos = map.rotulos
+  return drawing
+}
+
 async function readEvent() {
   const raw = await readFile(new URL('.private/festa.json', root), 'utf8')
   let event
@@ -30,6 +48,7 @@ async function readEvent() {
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(details.hora)) throw new Error('Use HH:MM para o horário.')
   if (!/^55\d{10,11}$/.test(details.telefone)) throw new Error('Informe o telefone com 55 e DDD, só dígitos.')
   if (!/^\d{5}-\d{3}$/.test(details.cep)) throw new Error('Use o formato 00000-000 para o CEP.')
+  if (event.mapa !== undefined) details.mapa = readMap(event.mapa)
   return details
 }
 
