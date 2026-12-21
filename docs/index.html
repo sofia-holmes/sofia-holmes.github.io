@@ -22,6 +22,7 @@
     <link rel="preload" href="fonts/alex-brush-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/unifrakturmaguntia-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="convite.css">
+    <link rel="stylesheet" href="livro.css">
     <link rel="stylesheet" href="exame.css">
     <script type="module" src="convite.js"></script>
     <script type="module" src="examinar.js"></script>
@@ -1163,5 +1164,211 @@
         </g>
       </defs>
     </svg>
+    <template id="encadernacao">
+      <div class="mesa" data-estado="fechado">
+        <div class="tampo">
+          <div class="janela" aria-hidden="true"></div>
+          <div class="espaco">
+            <div class="volume">
+              <div class="folhas" aria-hidden="true"></div>
+              <div class="sombra-capa" aria-hidden="true"></div>
+              <div class="prancha">
+                <div class="guarda" aria-hidden="true">
+                  <svg viewBox="-80 -80 160 160" aria-hidden="true">
+                    <circle r="67" stroke="#855528" stroke-width=".8" fill="none"/>
+                    <circle r="63" stroke="#855528" stroke-width="3" stroke-dasharray=".6 3" fill="none"/>
+                    <use href="#rosa-dos-ventos"/>
+                  </svg>
+                </div>
+                <span class="corte" aria-hidden="true"></span>
+                <button class="encadernado" type="button" aria-label="Abrir o convite de Sofia Holmes" aria-expanded="false">
+                  <span class="couro" aria-hidden="true"></span>
+                  <span class="nervos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <svg class="douracao" viewBox="0 0 480 730" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="folha-ouro" x1="0" y1=".1" x2="1" y2=".82">
+                        <stop stop-color="#975326"/><stop offset=".12" stop-color="#ebbf72"/><stop offset=".25" stop-color="#ffe7a1"/>
+                        <stop offset=".38" stop-color="#ae7230"/><stop offset=".56" stop-color="#f4d48b"/>
+                        <stop offset=".72" stop-color="#ab6825"/><stop offset=".92" stop-color="#e6be72"/><stop offset="1" stop-color="#895424"/>
+                      </linearGradient>
+                      <linearGradient id="luz-folha" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="583" y2="67">
+                        <stop stop-color="#ae7134"/><stop offset=".27" stop-color="#f8dc97"/><stop offset=".39" stop-color="#c4863b"/>
+                        <stop offset=".61" stop-color="#ffecad"/><stop offset=".75" stop-color="#deb364"/><stop offset="1" stop-color="#895226"/>
+                      </linearGradient>
+                      <radialGradient id="rubi-capa" cx=".37" cy=".3" r=".69">
+                        <stop stop-color="#ffb899"/><stop offset=".25" stop-color="#b5331b"/><stop offset=".65" stop-color="#831019"/><stop offset="1" stop-color="#370808"/>
+                      </radialGradient>
+                      <path id="capitel" d="M0 0H107Q75 8 70 23Q49 21 42 42Q17 51 25 67Q9 71 0 106Z"/>
+                      <g id="metal-canto" stroke-linecap="round" stroke-linejoin="round">
+                        <use href="#capitel" stroke="#180903" stroke-width="5" transform="translate(0 2)"/>
+                        <use href="#capitel" fill="url(#folha-ouro)" stroke="#f5cd87" stroke-width="1.5"/>
+                        <path d="M5 5H78Q57 9 55 16Q38 14 34 34Q16 38 15 53Q10 58 5 78Z" fill="#22150d" stroke="#80420f" stroke-width="1.5"/>
+                        <path d="M9 10Q17 23 38 12C49 8 59 9 68 8Q44 11 36 19Q30 25 22 18Q25 28 14 40Q10 47 8 70Q9 51 8 48Q7 33 15 24Z" fill="url(#folha-ouro)"/>
+                        <circle cx="24" cy="24" r="6.6" fill="#5e2b0b" stroke="#ffe3a5"/>
+                        <circle cx="23.5" cy="23.5" r="4.6" fill="url(#folha-ouro)"/>
+                        <circle cx="22" cy="22" r="1.8" fill="#fff2c2"/>
+                        <g fill="none" stroke="url(#folha-ouro)">
+                          <path d="M0 123 Q1 75 45 66C90 54 67 30 56 40C44 52 63 59 62 46M113 0Q67 3 59 26Q56 36 48 32M128 11Q109 17 96 14Q51 4 61 31" stroke-width="2.1"/>
+                          <path d="M10 125Q30 103 23 89T46 71Q88 69 71 36Q64 24 85 17M14 110 Q18 85 51 82Q91 78 85 49C80 27 102 23 109 29C121 38 110 49 105 41Q103 38 109 36M11 142Q36 104 52 101Q78 97 80 82" stroke-width="1.3"/>
+                        </g>
+                        <path d="M33 97Q46 72 67 88Q59 95 44 91Q54 94 56 99Q38 96 33 97ZM90 29Q65 40 80 70Q79 55 92 51Q94 40 83 46Q85 36 90 29ZM37 122Q38 109 54 106Q53 117 37 122ZM98 65Q101 78 87 83Q86 72 98 65Z" fill="url(#folha-ouro)"/>
+                        <path d="M25 27Q26 62 35 62Q40 59 33 56M32 27Q51 14 63 22" fill="none" stroke="#56260c" stroke-width="1.1"/>
+                        <circle cx="18" cy="45" r="1.9" fill="#fff6b1"/><circle cx="46" cy="18" r="1.9" fill="#fff6b1"/>
+                      </g>
+                      <g id="filetes-capa" fill="none" stroke="url(#folha-ouro)" stroke-linejoin="round">
+                        <rect x="43" y="18" width="418" height="694" rx="4" stroke-width="2.6"/>
+                        <rect x="48" y="23" width="408" height="684" rx="3" stroke-width="1.3"/>
+                        <rect x="53" y="28" width="398" height="674" rx="3" stroke-width="1.3" stroke-dasharray="2 3.5"/>
+                        <path d="M67 106Q97 102 108 74T145 39H359Q361 71 393 75T437 116V614Q397 620 394 650T362 691H143Q137 658 108 655T67 612Z" stroke-width="1.7"/>
+                        <path d="M58 67Q124 83 108 33M396 33Q380 81 446 67M58 663Q124 647 108 697M396 697Q380 647 446 663" stroke-width="1.7"/>
+                        <rect x="59" y="34" width="386" height="662" stroke-width=".9" rx="1"/>
+                        <g stroke-width="1.25"><path d="M59 250v229M445 250v229" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="4"/>
+                        <path d="M60 274Q82 303 73 352Q66 376 81 391Q59 390 65 364Q76 370 82 345M446 274Q424 303 433 352Q440 376 425 391Q447 390 441 364Q430 370 424 345"/></g>
+                      </g>
+                    </defs>
+                    <use href="#filetes-capa" transform="translate(0 2)" opacity=".45" stroke="#120800"/>
+                    <use href="#filetes-capa"/>
+                    <use href="#metal-canto" transform="translate(43 18)"/>
+                    <use href="#metal-canto" transform="translate(461 18) scale(-1 1)"/>
+                    <use href="#metal-canto" transform="translate(43 712) scale(1 -1)"/>
+                    <use href="#metal-canto" transform="translate(461 712) scale(-1 -1)"/>
+                    <g transform="translate(252 79)" fill="none" stroke="url(#folha-ouro)">
+                      <path d="M-104 0Q-73 -8 -43 0T0 0Q19 10 43 0T104 0M-63 -6Q-39 -19 -19 -8T0 -10Q10 3 19 -8T63 -6" stroke-width="2"/>
+                      <path d="M0 -19L6 -6L0 11L-6 -6Z" fill="url(#folha-ouro)"/>
+                    </g>
+                    <g transform="translate(252 648)">
+                      <path d="M-79 0Q-52 -4 -32 1T0 1Q12 6 32 1T79 0M-41 7Q-25 18 -9 9T0 13Q6 4 9 9T41 7" fill="none" stroke="url(#folha-ouro)" stroke-width="1.5"/>
+                      <path d="M0 -10L7 1L0 17L-7 1Z" fill="url(#folha-ouro)"/>
+                    </g>
+                  </svg>
+                  <span class="linha-edicao">Os casos de</span>
+                  <svg class="nome-ouro" viewBox="0 0 575 128" aria-hidden="true">
+                    <defs>
+                      <g id="nome-edicao" transform="translate(-247 -571)">
+                        <use href="#letra-s" transform="translate(257 582)"/>
+          <use href="#letra-o" transform="translate(308 592)"/>
+          <use href="#letra-f" transform="translate(352 591)"/>
+          <use href="#letra-i" transform="translate(392 591)"/>
+          <use href="#letra-a" transform="translate(414 591)"/>
+          <use href="#letra-h" transform="translate(504 581) scale(.96 1)"/>
+          <use href="#letra-o" transform="translate(566 592)"/>
+          <use href="#letra-l" transform="translate(610 591)"/>
+          <use href="#letra-m" transform="translate(653 591) scale(.96 1)"/>
+          <use href="#letra-e" transform="translate(719 591)"/>
+          <use href="#letra-s" transform="translate(762 592) scale(.99 .855)"/>
+                      </g>
+                    </defs>
+                    <use href="#nome-edicao" y="5" fill="#100604" stroke="#120804" stroke-width="6"/>
+                    <use href="#nome-edicao" y="-1.8" fill="#ffdb88" stroke="#f9e4b0" stroke-width="2"/>
+                    <use href="#nome-edicao" fill="url(#luz-folha)" stroke="#522706" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <svg class="medalhao" viewBox="-202 -202 404 404" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="esmalte-capa" cx=".39" cy=".31" r=".71">
+                        <stop stop-color="#365051"/><stop offset=".43" stop-color="#19363d"/><stop offset=".84" stop-color="#102327"/><stop offset="1" stop-color="#081519"/>
+                      </radialGradient>
+                      <linearGradient id="moeda" x1=".3" x2=".7" y1="0" y2="1">
+                        <stop stop-color="#ffeca4"/><stop offset=".17" stop-color="#c1883b"/><stop offset=".36" stop-color="#fbe4a3"/>
+                        <stop offset=".64" stop-color="#bf7c32"/><stop offset=".83" stop-color="#fad58c"/><stop offset="1" stop-color="#845326"/>
+                      </linearGradient>
+                      <pattern id="guilloche" width="6" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                        <path d="M0 0V7M1 0V7" stroke="#c79957" stroke-opacity=".36" stroke-width=".52"/>
+                        <path d="M0 0H6" stroke="#001d20" stroke-opacity=".35" stroke-width=".8"/>
+                      </pattern>
+                      <g id="raiado">
+                        <path d="M0 -92L-8 -122L0 -180L8 -122Z" fill="url(#moeda)" stroke="#351604" stroke-width="1.4"/>
+                        <path d="M0 -92V-180L-8 -122Z" fill="#6b3a18"/>
+                        <path d="M-6 -120L0 -174" stroke="#ffefb6" stroke-width="1.3"/>
+                      </g>
+                      <g id="norte-rosa">
+                        <use href="#raiado" transform="scale(1.35 1.08)"/>
+                        <path d="M-29 -141Q-14 -143 0 -167Q14 -143 29 -141Q17 -136 0 -123Q-17 -136 -29 -141Z" fill="url(#moeda)" stroke="#572805" stroke-width="1.2"/>
+                        <path d="M-11 -142L0 -157L11 -142L0 -131Z" fill="url(#rubi-capa)" stroke="#502500" stroke-width="2.5"/>
+                        <path d="M-8 -142L0 -154L-2 -142Z" fill="#ffb589"/>
+                      </g>
+                      <path id="inicial-h" d="M-84 -71Q-84 -79 -98 -80V-85H-39V-81Q-58 -77 -58 -65V-9H55V-64Q55 -78 37 -81V-85H96V-80Q81 -78 81 -69V68Q81 79 96 81V85H37V81Q55 78 55 66V6H-58V66Q-58 78 -39 81V85H-98V81Q-84 78 -84 69Z"/>
+                      <path id="inicial-s" d="M44 -102Q40 -77 43 -53L38 -52C34 -82 16 -96 -9 -93C-40 -90 -43 -62 -25 -44C-11 -30 14 -23 37 -5C83 31 54 104 -12 103C-32 102 -43 95 -55 94L-61 102L-65 101Q-60 76 -65 47L-60 46C-53 82 -25 101 3 90C31 80 33 55 15 39C-2 24 -29 14 -46 -5C-82 -44 -56 -104 -5 -105C11 -107 26 -101 34 -96L40 -103Z"/>
+                      <g id="iniciais-capa"><use href="#inicial-h"/><use href="#inicial-s"/></g>
+                    </defs>
+                    <g class="espinhos">
+                      <use href="#raiado" transform="rotate(11.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(22.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(33.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(45.0) scale(.9 .994)"/>
+                      <use href="#raiado" transform="rotate(56.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(67.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(78.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(101.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(112.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(123.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(135.0) scale(.9 .994)"/>
+                      <use href="#raiado" transform="rotate(146.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(157.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(168.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(191.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(202.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(213.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(225.0) scale(.9 .994)"/>
+                      <use href="#raiado" transform="rotate(236.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(247.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(258.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(281.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(292.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(303.75) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(315.0) scale(.9 .994)"/>
+                      <use href="#raiado" transform="rotate(326.25) scale(.41 .847)"/>
+                      <use href="#raiado" transform="rotate(337.5) scale(.63 .91)"/>
+                      <use href="#raiado" transform="rotate(348.75) scale(.41 .847)"/>
+                    </g>
+                    <circle cy="5" r="146" fill="#1d0e04" stroke="#080303" stroke-width="5"/>
+                    <circle r="146" fill="url(#folha-ouro)" stroke="#4c2414" stroke-width="3"/>
+                    <circle r="144" stroke="#ffeaa1" stroke-width="1.4" fill="none"/>
+                    <circle r="138" fill="#5f3015" stroke="#3a1603" stroke-width="1.8"/>
+                    <circle r="134" fill="none" stroke="url(#moeda)" stroke-dasharray=".7 6.1" stroke-linecap="round" stroke-width="4.4"/>
+                    <circle r="129" fill="url(#moeda)" stroke="#351905" stroke-width="2.6"/>
+                    <circle r="121" fill="url(#esmalte-capa)" stroke="#5d3512" stroke-width="3"/>
+                    <circle r="120" fill="url(#guilloche)" stroke="#fff1b5" stroke-width="1.5"/>
+                    <circle r="115" fill="none" stroke="#d0a361" stroke-dasharray="1 3" stroke-width="3"/>
+                    <g>
+                      <use href="#norte-rosa"/><use href="#norte-rosa" transform="rotate(90)"/>
+                      <use href="#norte-rosa" transform="rotate(180)"/><use href="#norte-rosa" transform="rotate(270)"/>
+                    </g>
+                    <g class="alto-relevo" transform="scale(.87)" stroke-linejoin="round">
+                      <use href="#iniciais-capa" y="5" x="1.3" stroke="#0b0605" stroke-width="8" fill="#1a0904"/>
+                      <use href="#inicial-h" y="-1" fill="url(#moeda)" stroke="#fff1b4" stroke-width="2"/>
+                      <use href="#inicial-h" stroke="#693911" stroke-width="1.6" fill="url(#moeda)"/>
+                      <path d="M-71 -75V75M68 -75V75" stroke="#895218" stroke-width="1.5"/>
+                      <path d="M-71 -12L-65 0L-71 12L-77 0ZM68 -12L74 0L68 12L62 0Z" fill="url(#rubi-capa)" stroke="#653506"/>
+                      <use href="#inicial-s" y="3" stroke="#261308" stroke-width="10" fill="#190b03"/>
+                      <use href="#inicial-s" y="-1.6" stroke="#fff2bf" stroke-width="2.1" fill="url(#moeda)"/>
+                      <use href="#inicial-s" stroke="#582a08" stroke-width="1.8" fill="url(#folha-ouro)"/>
+                      <path d="M38 -82C-13 -119 -85 -60 -5 -2C79 58 13 131 -53 77" fill="none" stroke="#fff6c7" stroke-width="1.8" opacity=".76"/>
+                    </g>
+                  </svg>
+                  <span class="arabesco-baixo" aria-hidden="true">✦</span>
+                  <span class="convocacao">Abrir o convite</span>
+                  <span class="luz-na-capa" aria-hidden="true"></span>
+                  <span class="reflexo-metal" aria-hidden="true"></span>
+                  <span class="centelha" aria-hidden="true"></span>
+                  <span class="pouso" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="voo" aria-hidden="true">
+            <span class="asas" aria-hidden="true">
+              <svg class="asa asa-e" viewBox="-128 -128 256 256"><use href="#asa"/></svg>
+              <svg class="asa asa-d" viewBox="-128 -128 256 256"><use href="#asa"/></svg>
+              <svg class="abdomen" viewBox="-128 -128 256 256"><use href="#corpo-borboleta"/></svg>
+            </span>
+          </div>
+        </div>
+        <button type="button" class="voltar-capa" aria-label="Fechar o livro" title="Fechar o livro" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H7C4 4 4 7 4 7v12m15-15v13H7c-4 0-4 5 0 5h12M8 4v13m0 2h11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>
+            <span>Fechar livro</span>
+        </button>
+      </div>
+    </template>
+    <script defer src="livro.js"></script>
   </body>
 </html>

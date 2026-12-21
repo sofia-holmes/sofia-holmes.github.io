@@ -1,0 +1,361 @@
+/* A ilustração e a carta são as páginas do livro. A capa tem duas faces e uma charneira. */
+html.com-livro body { display: block; padding: 0; margin: 0; }
+html.com-livro body > .gravuras { top: 0; left: 0; }
+.mesa {
+  --petroleo: #103538;
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  font: 500 16px/1.3 "Alegreya", Georgia, serif;
+  color: #301f14;
+  -webkit-tap-highlight-color: transparent;
+}
+.tampo {
+  display: flex;
+  isolation: isolate;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  overflow: clip;
+  min-height: 100svh;
+  padding: clamp(26px,4.4vw,55px) 0 clamp(65px,7.8vw,88px);
+}
+@media (max-width: 29rem) {
+  .tampo { background: #17261a url("assets/escrivaninha.webp") center center / auto 100% no-repeat; }
+}
+.janela {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 26% -5%, #fff1b02e, transparent 56%),
+    linear-gradient(112deg,transparent 7%,#ffdaa90e 14%,#ffe2a31c 31%,transparent 31.8%,transparent 34%,#ffe3a21c 35%,transparent 56%);
+  opacity: .72;
+}
+.espaco {
+  position: relative;
+  width: min(93%, 28.5rem);
+  container-type: inline-size;
+  perspective: max(1050px, 135vw);
+  perspective-origin: 50% 40%;
+}
+.volume {
+  --lado: 0%;
+  --z: 4px;
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+}
+.mesa .convite {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 152cqw;
+  container-type: normal;
+  margin: 0;
+  background: var(--papel);
+  box-shadow: inset -3px 0 4px #61381542;
+  text-align: center;
+  position: relative;
+}
+.mesa .convite::before { display: block; height: 100%; }
+.mesa .convite::after { display: none; }
+.mesa .capa { background: none; }
+.mesa .carta { align-self: stretch; padding-bottom: 22%; }
+.mesa .carta h1 { margin: 0; font-weight: 400; }
+.mesa .carta p { line-height: 1.25; }
+.mesa #sigilo { margin: 3.7% auto; font-size: clamp(1rem,5cqw,1.5rem); }
+.mesa #sigilo strong { margin-bottom: 5.5%; }
+.mesa #sigilo svg { margin: 4% auto; }
+.mesa #recado { margin: 4% auto 6%; }
+.mesa .dedicatoria { display: none; }
+.mesa .voo .peca { display:none; }
+.folhas, .sombra-capa, .prancha { position: absolute; left: var(--lado); right: 0; top: 0; bottom: 0; }
+.folhas, .corte { pointer-events: none; }
+.folhas {
+  transform: translateZ(-2px);
+  background: #ac7641;
+  border-radius: 0 7px 7px 0;
+  box-shadow: 2px 3px 0 #deb36a, 3px 5px 0 #6b3816, 4px 7px 0 #ca9155, 4px 9px 0 #70411f,
+    5px 11px 0 #dbac68, 5px 13px 0 #6f4217, 6px 14px 0 #132422, 6px 17px 0 #061514,
+    7px 19px 3px #0b0402a3, 11px 27px 24px #080502b8, 23px 33px 65px #0c0406ad;
+}
+.folhas::after {
+  content: "";
+  position: absolute;
+  inset: 0 -5px -13px 0;
+  border-radius: 0 6px 5px 4px;
+  background:
+    linear-gradient(90deg,#3c1d0a9c 0%,transparent 9%,transparent 84%,#6037138a),
+    repeating-linear-gradient(0deg,#875028,#ffdb87 .7px,#dcac68 1.5px,#a06836 2.2px,#e3b670 2.7px);
+}
+.sombra-capa {
+  transform: translateZ(.7px);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg,#170600bd 0%,#37140179 50%,#4a180000 98%);
+  opacity: .78;
+}
+.prancha {
+  top: -1.1%;
+  right: -1.4%;
+  bottom: -1.1%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  pointer-events: none;
+}
+.encadernado, .guarda {
+  position: absolute;
+  display: block;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border: 0;
+  padding: 0;
+}
+.encadernado {
+  appearance: none;
+  background: var(--petroleo);
+  border-radius: 3.7% 2.3% 2.3% 3.7% / 2.3% 1.5% 1.5% 2.6%;
+  font-family: "Alegreya",Georgia,serif;
+  color: #f7d99f;
+  box-shadow: -2px 1px 0 #0a120e, 1px 2px 0 #132321, 3px 4px 4px #1d0e07b0;
+  transform: translateZ(var(--z));
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  container-type: inline-size;
+}
+.encadernado:focus-visible, .voltar-capa:focus-visible { outline: 3px solid #fff1a5; outline-offset: 5px; }
+.encadernado > * { pointer-events: none; position: absolute; display: block; }
+.guarda {
+  transform: rotateY(180deg) translateZ(var(--z));
+  background: #dec090 url("assets/papel.webp") 50% 22% / 126% 130%;
+  box-shadow: inset 0 0 0 4px #0a2422, inset 0 0 0 7px #896030, inset 0 0 0 8px #612e16,
+    0 6px 0 #091916, 0 9px 5px #1c1309a3, -10px 13px 25px #14090080;
+  border-radius: 1.2% 0 0 1.2%;
+  overflow: hidden;
+  text-align: center;
+}
+.guarda > svg { position: absolute; top: 50%; left: 25%; width: 50%; transform: translateY(-50%); opacity: .55; mix-blend-mode: multiply; }
+.guarda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, #321607b0,#49210950 2%,#8e4a1524 6%,transparent 14%),
+    linear-gradient(90deg,#2f11011f,transparent 3%,transparent);
+  box-shadow: inset 0 0 18px #3b15055c;
+  pointer-events: none;
+}
+.corte {
+  position: absolute;
+  width: calc(2 * var(--z) + .75px);
+  height: 99.4%;
+  top: .3%;
+  right: calc(-1 * var(--z));
+  transform: rotateY(90deg);
+  border-radius: 2px;
+  background: linear-gradient(90deg,#0f1e1c,#876728 22%,#293c31 35%,#0d1814 69%,#604c34 84%,#1f322a);
+}
+.couro {
+  inset: 0;
+  border-radius: inherit;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 24% 14%,#2e5f5d 0%,#143b3c 37%,#082629 76%,#061919 97%);
+  box-shadow: inset 0 0 0 1px #110e0b,inset 0 2px 1px #ffe6a28f,inset -3px -3px 4px #0009,
+    inset -9px 3px 17px #0b06029e, inset 12px -11px 38px #160500a3;
+}
+.couro::before, .couro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.couro::before {
+  background: url("assets/escrivaninha.webp") center / auto 177%;
+  mix-blend-mode: screen;
+  opacity: .51;
+}
+.couro::after {
+  background:
+    linear-gradient(to right,#10070491, #fff4c53b 1.8%, #160b0677 5%, #0b060495 6%, #fbedac29 7%, transparent 9%),
+    linear-gradient(131deg, #e7d49242, transparent 18%, #0420320a 65%, #0c0705a8),
+    radial-gradient(ellipse at 53% 48%, transparent 52%,#08080db0);
+  box-shadow: inset 2px 3px 3px #f5dc9b63, inset -3px -4px 4px #1409039c;
+}
+.nervos { inset: 1.2% auto 1.2% 1%; width: 5%; display: grid; }
+.nervos::before, .nervos::after { content:""; position:absolute; inset:0 8%; border-inline:1px solid #cb944d99; }
+.nervos::after { inset: 0 20%; border-color: #d6a45883; }
+.nervos i { position: absolute; left: -21%; width: 126%; height: 1.38%; border-radius: 35% 20% 20% 35%; background:linear-gradient(#110b05, #705332 18%, #e3b768 30%, #665330 48%, #1a2d24 73%, #0f0a05); box-shadow:0 2px 3px #120a05b0; }
+.nervos i:nth-child(1){top:4%}.nervos i:nth-child(2){top:14%}.nervos i:nth-child(3){top:32%}
+.nervos i:nth-child(4){bottom:32%}.nervos i:nth-child(5){bottom:14%}.nervos i:nth-child(6){bottom:4%}
+.douracao { inset: 0; width: 100%; height: 100%; }
+.linha-edicao {
+  width: 75%; left: 15%; top: 16%; font-weight: 600; font-size: 4.1cqw; text-transform: uppercase;
+  line-height: 1; letter-spacing: .23em; text-align: center; text-shadow: 0 2px 1px #321908, 1px 0 1px #573412;
+}
+.nome-ouro { top: 21%; width: 76%; left: 14.5%;  }
+.medalhao {
+  width: 62%;
+  height: auto;
+  left: 21.5%;
+  top: 54%;
+  transform: translateY(-50%);
+}
+
+.arabesco-baixo { left: 52.5%; top: 76%; width: 30%; font-size: 3.4cqw; transform: translateX(-50%); line-height:1; }
+.arabesco-baixo::before,.arabesco-baixo::after { content:""; position:absolute; width:66%; height:1px; background:linear-gradient(to right,transparent,#e5bb73);top:48%;right:68%; }
+.arabesco-baixo::after { left:68%;transform:rotate(180deg); }
+.convocacao {
+  top: 80%; width: 76%; left:14.5%;
+  font: 600 5.6cqw/1.25 "Alegreya",Georgia,serif;
+  color:#ffe7b1; text-shadow:0 2px 2px #1a0b02; text-align:center;
+  letter-spacing:.02em;
+}
+.luz-na-capa {
+  inset: -12%;
+  transform:translate3d(-18%,-17%,0);
+  background:radial-gradient(ellipse at center,#ffedb42b,#ffde950e 28%,transparent 54%);
+}
+.pouso { top: 29%; left: 79%; width: 19%; aspect-ratio: .98; }
+.voo { position:absolute; inset:0; z-index:5; pointer-events:none; }
+.voo .p-borboleta { position:absolute; display:block; cursor:default; pointer-events:none; transform-origin:55% 65%; }
+.mesa[data-estado="arrastando"] .encadernado { cursor: grabbing; }
+.mesa .convite { pointer-events:none; }
+.voltar-capa {
+  position:absolute; bottom: 8px; left:50%; transform: translateX(-50%); cursor:pointer;
+  display: flex; align-items:center; justify-content:center; font: 600 16px "Alegreya",serif;
+  gap:.52em;padding:.45em 1.1em; color:#ffebbb; min-height:44px;
+  background:transparent; border:0; text-shadow:0 1px 2px #000;
+}
+.voltar-capa svg { width:1.14em; height:1.14em; }
+.voltar-capa:hover {color:#fff8ee;}
+@media (max-width: 639px) {
+  .mesa .carta h1 { font-size:clamp(1.9rem,11cqw,3.4rem); }
+}
+@media (min-width: 640px) {
+  .espaco { width:min(85%, max(43rem, 110svh), 63rem); }
+  .volume { --lado:50%; transform-origin:75% 50%; }
+  .mesa .convite { margin-left: 50%; width: 50%; min-height: 75cqw; grid-template-columns: 1fr; grid-template-rows:1fr; }
+  .mesa .carta {
+    display:grid; align-content:center; grid-template-columns:minmax(0,1fr);
+    background:url("assets/papel.webp") center / 100% 100% no-repeat;
+    padding-block:12% 24%;
+    box-shadow:inset 5px 0 8px #49220042;
+  }
+  .mesa .convite::before { display:none; }
+  .mesa .carta::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg,#3b1b08a3,#50230933 3%,transparent 12%);
+    pointer-events:none;
+  }
+  .mesa .capa { position:absolute; inset:1% 2.3% 1% 2%; container-type:inline-size; }
+  .mesa .guarda > svg { display:none; }
+  .mesa .dedicatoria { display:block; padding-block:4cqw 8cqw; }
+  .mesa .dedicatoria p:first-child { font:400 7.7cqw/1 var(--caligrafia); color:#2b2c16; }
+  .mesa .dedicatoria svg { display:block;width:40%;margin:4cqw auto; }
+  .mesa .dedicatoria p:last-child { font-size:4.4cqw; }
+  .mesa .guarda { color: var(--tinta); }
+  .prancha { right:-.9%; }
+  .mesa .tampo { padding: 26px 0 67px; }
+}
+@media print {
+  .mesa {display:none}
+}
+
+/* A frente reflete a luz junto à posição do toque. O bisel recebe um segundo reflexo. */
+.reflexo-metal {
+  top:-24%; height:148%; width:52%; left:-82%;
+  background:linear-gradient(90deg,transparent 0%, #ffecb50d 26%, #fffae340 46%, #ffe49e12 61%, transparent 100%);
+  transform:translate3d(-30%,0,0) skewX(-16deg);
+}
+.centelha {
+  width:13%; aspect-ratio:1; left:46%; top:36%; opacity:0;
+  background:radial-gradient(ellipse at center,#fffbee 0%,#fff2b5be 5%,#ffcf5b25 36%,transparent 68%);
+}
+.centelha::before, .centelha::after {
+  content:""; position:absolute; inset:0 46%;
+  background:linear-gradient(transparent,#fff8cb 46%,#fff,transparent);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.centelha::after { transform: rotate(90deg); }
+.mesa .p-borboleta .asas {
+  display:block; position:absolute; width:150%; height:151.5%; left:-21%; top:-10%;
+  pointer-events:none; transform:rotateZ(16deg); perspective:145px;
+}
+.asas svg { display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.asas .asa { transform-origin:center; }
+.asas .asa-d { transform:scaleX(-1); }
+.asas .abdomen { pointer-events:none; }
+.mesa button.p-borboleta { width:100%;height:100%; }
+.mesa .voo button.p-borboleta { z-index:2; }
+.mesa .voo .p-borboleta::after { display:none; }
+@media (prefers-reduced-motion:no-preference){
+  .mesa[data-estado="fechado"] .reflexo-metal { animation: passar-luz 5.9s .1s ease-in-out infinite; }
+  .mesa[data-estado="fechado"] .centelha { animation: faiscar 5.9s .1s ease-in-out infinite; }
+  .mesa .asa-e { animation: abrir-esquerda 4.6s ease-in-out infinite; }
+  .mesa .asa-d { animation: abrir-direita 4.6s ease-in-out infinite; }
+  .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa,
+  .mesa .voo .p-borboleta:hover .asa {
+    animation-duration: .27s;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+  }
+  .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa-e,
+  .mesa .voo .p-borboleta:hover .asa-e {animation-name: bater-esquerda;}
+  .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa-d,
+  .mesa .voo .p-borboleta:hover .asa-d {animation-name: bater-direita;}
+  .asa, .volume, .prancha, .sombra-capa, .voo .p-borboleta, .luz-na-capa { will-change: transform; }
+  .luz-na-capa { transition:transform .12s linear; }
+  @keyframes passar-luz {
+    0% {transform:translate3d(0,0,0) skewX(-16deg)}
+    37%,100% {transform:translate3d(440%,0,0) skewX(-16deg)}
+  }
+  @keyframes faiscar {
+    0%,10%{opacity:0;transform:scale(.2) rotate(0)}
+    18%{opacity:.98;transform:scale(1) rotate(22deg)}
+    27%,100%{opacity:0;transform:scale(.4) rotate(47deg)}
+  }
+  @keyframes abrir-esquerda {
+    0%,38%,53%,77%,100%{transform:rotateY(6deg)}
+    47%{transform:rotateY(39deg)}
+    63%{transform:rotateY(17deg)}
+  }
+  @keyframes abrir-direita {
+    0%,38%,53%,77%,100%{transform:rotateY(-6deg) scaleX(-1)}
+    47%{transform:rotateY(-39deg) scaleX(-1)}
+    63%{transform:rotateY(-17deg) scaleX(-1)}
+  }
+  @keyframes bater-esquerda {from {transform:rotateY(3deg)}to{transform:rotateY(74deg)}}
+  @keyframes bater-direita {from {transform:rotateY(-3deg) scaleX(-1)}to{transform:rotateY(-74deg) scaleX(-1)}}
+}
+
+.mesa .cena, .mesa .carta, .mesa .douracao { transform:translateZ(0); }
+.mesa .cena { contain:paint; }
+.mesa .guarda, .mesa .encadernado { will-change:transform; }
+@media (max-width:639px) {
+  .mesa .tampo { padding-bottom:76px; }
+}
+
+/* A capa sai do fluxo na última parte da virada. O convite volta a ocupar
+   a janela com a folha de estilos original, inclusive depois de resolver o caso. */
+html.lendo-convite body { position: relative; }
+.mesa[data-estado="aberto"] {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  height: 60px;
+  background: #122512;
+}
+.mesa[data-estado="aberto"] .tampo { display: none; }
