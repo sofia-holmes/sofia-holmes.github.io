@@ -130,6 +130,29 @@ h1 {
   text-wrap: balance;
 }
 
+#sigilo {
+  width: 75%;
+  margin: 7% auto;
+  font-size: clamp(1.1rem, 5.5cqw, 1.7rem);
+  text-wrap: balance;
+}
+#sigilo strong {
+  display: inline-block;
+  margin-bottom: 10%;
+  padding: .14em .45em .18em;
+  color: #91281c;
+  border: .11em solid;
+  outline: 1px solid;
+  outline-offset: -.23em;
+  transform: rotate(-6deg);
+  font-size: 1.2em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
+}
+#sigilo svg { display: block; width: 50%; margin: 7% auto; }
+#sigilo p:last-child { font-size: .9em; font-weight: 700; color: #672515; }
+
 #data, .local {
   display: flex;
   flex-direction: column;

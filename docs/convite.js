@@ -6,6 +6,9 @@
   const invitation = document.querySelector('[data-lacre]')
   const mapButton = document.querySelector('[data-objeto="cartografia"]')
   const publicMap = mapButton.cloneNode(true)
+  const direct = new URLSearchParams(location.search).get('mostrarDados')?.toUpperCase() === 'TRUE'
+  let solved = false
+  let party = null
 
   function decode(text) {
     const base64 = text.replace(/-/g, '+').replace(/_/g, '/')
@@ -24,19 +27,22 @@
 
   // Os nomes são texto SVG, e as ruas são caminhos em coordenadas do papel.
   // A planta inteira é removida quando o fragmento do convite muda.
-  function showMap(map) {
+  function showMap(map, revealed = false) {
     const dialog = byId('exame')
     if (dialog.open && dialog.querySelector('.ampliacao use').getAttribute('href')?.startsWith('#cartografia')) {
       if (dialog.close) dialog.close()
       else dialog.removeAttribute('open')
     }
+    const destination = revealed ? map : null
+    byId('marca-destino').setAttribute('display', destination ? 'inline' : 'none')
     for (const path of document.querySelectorAll('[data-tracado]')) {
-      if (map) path.setAttribute('d', map[path.dataset.tracado])
+      const field = path.dataset.tracado
+      if (map && (field !== 'destino' || destination)) path.setAttribute('d', map[field])
       else path.removeAttribute('d')
     }
     const labels = byId('rotulos-mapa')
     labels.replaceChildren()
-    for (const [text, x, y, angle, size] of map?.rotulos ?? []) {
+    for (const [text, x, y, angle, size] of destination?.rotulos ?? []) {
       const label = document.createElementNS(labels.namespaceURI, 'text')
       label.textContent = text
       label.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`)
@@ -47,14 +53,17 @@
     mapButton.dataset.nome = map ? 'Mapa da festa' : publicMap.dataset.nome
     mapButton.dataset.quadro = map ? '493 -20 558 386' : publicMap.dataset.quadro
     mapButton.setAttribute('aria-label', map ? 'Examinar o mapa da festa' : publicMap.getAttribute('aria-label'))
-    byId('endereco-mapa').textContent = map ? byId('rua').textContent : ''
-    if (map) {
-      byId('abrir-mapa').href = byId('mapa').href
-      byId('credito-mapa').href = 'https://www.openstreetmap.org/copyright'
+    const link = byId('abrir-mapa')
+    link.hidden = !destination
+    if (destination) {
+      byId('endereco-mapa').textContent = byId('rua').textContent
+      link.href = byId('mapa').href
     } else {
-      byId('abrir-mapa').removeAttribute('href')
-      byId('credito-mapa').removeAttribute('href')
+      byId('endereco-mapa').textContent = map ? 'Resolva o caso para revelar o endereço. A lupa guarda a pista.' : ''
+      link.removeAttribute('href')
     }
+    if (map) byId('credito-mapa').href = 'https://www.openstreetmap.org/copyright'
+    else byId('credito-mapa').removeAttribute('href')
   }
 
   function showDetails(event) {
@@ -82,21 +91,32 @@
 
     const address = [event.rua.replace('nº ', ''), event.bairro, event.cidade, event.uf, event.cep, 'Brasil']
     byId('mapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address.join(', '))
-    if (event.mapa) showMap(event.mapa)
-    message.hidden = true
     byId('detalhes').hidden = false
   }
 
-  // A chave chega somente pelo fragmento. Limpe também o conteúdo e os links
-  // quando o convidado navega entre um link completo e o endereço público.
   const intro = message.textContent
   const emptyDetails = byId('detalhes').cloneNode(true)
+  function hideDetails() {
+    if (!byId('detalhes').hidden) byId('detalhes').replaceWith(emptyDetails.cloneNode(true))
+  }
+
+  // A escolha do modo nunca substitui a chave do convite.
+  function render() {
+    if (!party) return
+    const revealed = direct || solved
+    message.hidden = true
+    byId('sigilo').hidden = revealed
+    if (revealed) showDetails(party)
+    else hideDetails()
+    if (party.mapa) showMap(party.mapa, revealed)
+  }
+
   async function refresh() {
     const token = location.hash.slice(1)
-    if (!byId('detalhes').hidden) {
-      byId('detalhes').replaceWith(emptyDetails.cloneNode(true))
-      showMap(null)
-    }
+    if (party?.mapa) showMap(null)
+    party = null
+    hideDetails()
+    byId('sigilo').hidden = true
     message.hidden = false
     message.textContent = intro
     if (!token) return
@@ -107,13 +127,19 @@
     message.textContent = 'Abrindo o convite…'
     try {
       const event = await openInvitation(token)
-      if (location.hash.slice(1) === token) showDetails(event)
+      if (location.hash.slice(1) !== token) return
+      party = event
+      render()
     } catch {
       if (location.hash.slice(1) !== token) return
       message.textContent = 'Não foi possível abrir o convite. Confira se o link está completo ou peça à família da Sofia que reenvie a mensagem.'
     }
   }
 
+  document.addEventListener('sofia:caso', event => {
+    solved = event.detail.resolvido
+    if (!direct) render()
+  })
   window.addEventListener('hashchange', refresh)
   refresh()
 })()

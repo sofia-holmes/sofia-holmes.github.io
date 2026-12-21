@@ -24,10 +24,12 @@
 
   function markLens() {
     const solved = step === riddles.length
+    const changed = solved !== lens.hasAttribute('data-resolvido')
     lens.toggleAttribute('data-resolvido', solved)
     if (solved) delete lens.dataset.marca
     else lens.dataset.marca = String(step + 1)
     lens.setAttribute('aria-label', solved ? 'Rever o distintivo' : `Rever a pista ${step + 1} de ${riddles.length} na lupa`)
+    if (changed) document.dispatchEvent(new CustomEvent('sofia:caso', { detail: { resolvido: solved } }))
   }
 
   // Somente o índice da pista fica na aba, sem dados do convite.

@@ -103,7 +103,7 @@ components:
 
 As flores, o jornal e o mapa ocupam as bordas do papel amarelado. No centro, o espaço livre dá destaque à moldura e à caligrafia.
 
-A lupa convida a investigar. Quem prefere só ler pode ir direto às duas placas esmaltadas.
+A lupa convida a investigar. No modo com mistério, o carimbo “Confidencial” e a instrução da lupa ocupam o lugar dos detalhes e das placas até a solução. O mapa ganha o carimbo “É aqui”, os nomes das ruas e o acesso ao Google Maps quando o caso é resolvido. O modo direto já abre a carta completa.
 
 **Traços principais**
 
