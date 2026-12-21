@@ -1,3 +1,5 @@
+import { openInvitation } from './dados.js'
+
 (() => {
   'use strict'
 
@@ -6,24 +8,9 @@
   const invitation = document.querySelector('[data-lacre]')
   const mapButton = document.querySelector('[data-objeto="cartografia"]')
   const publicMap = mapButton.cloneNode(true)
-  const direct = new URLSearchParams(location.search).get('mostrarDados')?.toUpperCase() === 'TRUE'
+  let direct = false
   let solved = false
   let party = null
-
-  function decode(text) {
-    const base64 = text.replace(/-/g, '+').replace(/_/g, '/')
-    return Uint8Array.from(atob(base64), char => char.charCodeAt(0))
-  }
-
-  async function openInvitation(token) {
-    if (!/^[A-Za-z0-9_-]{22}$/.test(token)) throw new Error()
-    const key = await crypto.subtle.importKey('raw', decode(token), 'AES-GCM', false, ['decrypt'])
-    const data = decode(invitation.dataset.lacre)
-    const plain = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: data.subarray(0, 12) }, key, data.subarray(12)
-    )
-    return JSON.parse(new TextDecoder().decode(plain))
-  }
 
   // Os nomes são texto SVG, e as ruas são caminhos em coordenadas do papel.
   // A planta inteira é removida quando o fragmento do convite muda.
@@ -100,7 +87,7 @@
     if (!byId('detalhes').hidden) byId('detalhes').replaceWith(emptyDetails.cloneNode(true))
   }
 
-  // A escolha do modo nunca substitui a chave do convite.
+  // A escolha do modo nunca substitui os dados do convite.
   function render() {
     if (!party) return
     const revealed = direct || solved
@@ -112,27 +99,27 @@
   }
 
   async function refresh() {
-    const token = location.hash.slice(1)
+    const url = new URL(location.href)
     if (party?.mapa) showMap(null)
     party = null
+    direct = false
     hideDetails()
     byId('sigilo').hidden = true
     message.hidden = false
     message.textContent = intro
-    if (!token) return
-    if (!window.crypto?.subtle) {
-      message.textContent = 'Abra o link completo em um navegador atualizado para ver os detalhes da festa.'
-      return
-    }
+    if (!url.hash) return
     message.textContent = 'Abrindo o convite…'
     try {
-      const event = await openInvitation(token)
-      if (location.hash.slice(1) !== token) return
-      party = event
+      const result = await openInvitation(url, invitation.dataset.lacre)
+      if (location.href !== url.href) return
+      party = result.party
+      direct = result.direct
       render()
     } catch {
-      if (location.hash.slice(1) !== token) return
-      message.textContent = 'Não foi possível abrir o convite. Confira se o link está completo ou peça à família da Sofia que reenvie a mensagem.'
+      if (location.href !== url.href) return
+      message.textContent = window.crypto?.subtle
+        ? 'Não foi possível abrir o convite. Confira se o link está completo ou peça à família da Sofia que reenvie a mensagem.'
+        : 'Abra o link completo em um navegador atualizado para ver os detalhes da festa.'
     }
   }
 

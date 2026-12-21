@@ -1,6 +1,6 @@
 import { randomBytes, webcrypto } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
-import { fileURLToPath } from 'node:url'
+import { openInvitation, readDetails } from '../docs/dados.js'
 
 const root = new URL('../', import.meta.url)
 const pagePath = new URL('docs/index.html', root)
@@ -34,25 +34,12 @@ async function readEvent() {
   } catch {
     throw new Error('Confira o formato do arquivo local da festa.')
   }
-  const fields = ['data', 'hora', 'local', 'rua', 'bairro', 'cidade', 'uf', 'cep', 'telefone']
-  const details = {}
-  for (const field of fields) {
-    const value = event?.[field]
-    if (typeof value !== 'string' || !value.trim()) throw new Error('Campo ausente: ' + field)
-    details[field] = value.trim()
-  }
-  const date = new Date(details.data + 'T12:00:00Z')
-  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== details.data) {
-    throw new Error('Use uma data válida no formato AAAA-MM-DD.')
-  }
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(details.hora)) throw new Error('Use HH:MM para o horário.')
-  if (!/^55\d{10,11}$/.test(details.telefone)) throw new Error('Informe o telefone com 55 e DDD, só dígitos.')
-  if (!/^\d{5}-\d{3}$/.test(details.cep)) throw new Error('Use o formato 00000-000 para o CEP.')
+  const details = readDetails(event)
   if (event.mapa !== undefined) details.mapa = readMap(event.mapa)
   return details
 }
 
-// Uma atualização usa o mesmo link dos convidados e um novo vetor de inicialização.
+// A chave original continua abrindo a planta e os convites já enviados.
 async function readKey(alreadySealed) {
   let link
   try {
@@ -77,10 +64,23 @@ const html = await readFile(pagePath, 'utf8')
 const match = html.match(marker)
 if (!match) throw new Error('Não foi encontrado o campo data-lacre na página.')
 const bytes = await readKey(Boolean(match[1]))
-const key = await webcrypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['encrypt'])
-const iv = randomBytes(12)
-const plain = Buffer.from(JSON.stringify(details))
-const data = await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain)
-const envelope = Buffer.concat([iv, Buffer.from(data)]).toString('base64url')
-await writeFile(pagePath, html.replace(marker, 'data-lacre="' + envelope + '"'))
-console.log('Convite atualizado. O link para os convidados está em ' + fileURLToPath(linkPath))
+const token = bytes.toString('base64url')
+
+// Confira a chave antes de alterar o lacre. Regerar os links não altera a página.
+const previous = match[1] && await openInvitation(new URL(site + '#' + token), match[1])
+if (!previous || JSON.stringify(previous.party) !== JSON.stringify(details)) {
+  const key = await webcrypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['encrypt'])
+  const iv = randomBytes(12)
+  const plain = Buffer.from(JSON.stringify(details))
+  const data = await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain)
+  const envelope = Buffer.concat([iv, Buffer.from(data)]).toString('base64url')
+  await writeFile(pagePath, html.replace(marker, 'data-lacre="' + envelope + '"'))
+}
+
+// A planta permanece no lacre para não levar milhares de caracteres ao WhatsApp.
+const { mapa, ...payload } = details
+if (mapa) payload.planta = token
+const link = site + '#dados=' + Buffer.from(JSON.stringify(payload)).toString('base64url')
+await writeFile(new URL('.private/convite.txt', root), link + '\n', { mode: 0o600 })
+await writeFile(new URL('.private/convite-direto.txt', root), link + '&mostrarDados=TRUE\n', { mode: 0o600 })
+console.log('Links em .private/convite.txt (com desafio) e .private/convite-direto.txt (direto).')
