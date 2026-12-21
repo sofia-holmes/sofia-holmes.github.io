@@ -12,8 +12,8 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 }
 .tampo {
   --tela: 100svh;
-  --topo: max(16px, env(safe-area-inset-top));
-  --base: calc(60px + env(safe-area-inset-bottom));
+  --topo: max(14px, env(safe-area-inset-top));
+  --base: calc(26px + env(safe-area-inset-bottom));
   --disponivel: calc(var(--tela) - var(--topo) - var(--base));
   display: flex;
   isolation: isolate;
@@ -40,11 +40,10 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
     linear-gradient(112deg,transparent 7%,#ffdaa90e 14%,#ffe2a31c 31%,transparent 31.8%,transparent 34%,#ffe3a21c 35%,transparent 56%);
   opacity: .72;
 }
-/* O tamanho depende da janela, nunca de a carta estar lacrada ou revelada.
-   A aba de fechar ocupa a margem inferior desde o primeiro quadro. */
+/* O tamanho depende da janela, nunca de a carta estar lacrada ou revelada. */
 .espaco {
-  --largura: min(92vw, max(17.5rem, var(--disponivel) / 1.72), 31rem);
-  --altura: min(var(--disponivel), var(--largura) * 1.94);
+  --largura: min(92vw, max(19rem, (var(--disponivel) - 104px) / 1.65), 31rem);
+  --altura: min(var(--disponivel), var(--largura) * 2.06);
   position: relative;
   width: var(--largura);
   height: var(--altura);
@@ -72,14 +71,30 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   grid-template-rows: auto minmax(0, 1fr);
   container-type: normal;
   margin: 0;
-  background: var(--papel);
+  /* O lacre e as flores do papel começam a cerca de 17% da base. */
+  --rodape: min(27.5cqw, 16cqh);
+  --texto: clamp(225px, 22cqh + 116px, 47cqw + 104px);
+  background: var(--papel) url("assets/papel.webp") center 45% / 140% 190%;
   box-shadow: inset -3px 0 4px #61381542;
 }
-.mesa .convite::before { display: block; height: 100%; }
+.mesa .convite::before {
+  display: block;
+  height: min(148cqw, 84cqh);
+  -webkit-mask-image: linear-gradient(transparent, black 18%);
+  mask-image: linear-gradient(transparent, black 18%);
+}
 .mesa .convite::after { display: none; }
 .mesa .capa { background: none; }
 .mesa .objeto:disabled { opacity: 1; cursor: default; }
 .mesa .dedicatoria { display: none; }
+.mesa:not(.dupla) .cena {
+  /* A grade mantém sua proporção. O papel e as pontas das gravuras
+     continuam até as bordas mesmo quando precisamos diminuir a cena. */
+  --arte: min(100%, (100cqh - var(--rodape) - var(--texto)) / .924);
+  box-sizing: content-box;
+  width: var(--arte);
+  padding-inline: calc((100% - var(--arte)) / 2);
+}
 .mesa .carta {
   container: carta / size;
   display: grid;
@@ -87,53 +102,74 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   grid-template-rows: auto minmax(0, 1fr);
   align-items: safe center;
   min-height: 0;
-  padding: 0;
+  padding: 0 0 var(--rodape);
   background: none;
 }
 .mesa .carta h1 {
-  font-size: clamp(1.9rem, 10.8cqw, 3.7rem);
-  min-height: 12cqw;
-  margin: clamp(0px, (100cqh - 98cqw) * .35, 18cqw) 0 0;
+  font-size: clamp(1.85rem, 10.5cqw, 3.7rem);
+  min-height: 11.5cqw;
+  margin: clamp(0px, (100cqh - 94cqw) * .35, 18cqw) 0 0;
 }
 .mesa .carta p { line-height: 1.25; }
-.mesa #sigilo { margin: 0 auto min(11cqw, 10cqh); font-size: clamp(1rem, 5cqw, 1.55rem); }
+.mesa #sigilo { margin: 0 auto; font-size: clamp(1rem, 5cqw, 1.55rem); }
 .mesa #sigilo strong { margin-bottom: 6%; }
 .mesa #sigilo svg { margin: 5% auto 0; }
-.mesa #recado { margin: 0 auto min(11cqw, 10cqh); }
-.mesa #detalhes { margin: 1.5cqw 0 min(13cqw, max(0px, 100cqh - 90cqw)); }
+.mesa #recado { margin: 0 auto; }
+.mesa #detalhes { margin: 0; }
 .mesa #data, .mesa .local { min-height: 19cqw; }
 .mesa .local {
   padding: .4em 4%;
   line-height: 1.18;
   font-size: clamp(.94rem, 4.65cqw, 1.45rem);
 }
-.mesa .acoes { margin: 2cqw auto 0; row-gap: 2.8cqw; }
-.mesa .acao { min-height: max(46px, 14cqw); }
+.mesa .acoes { margin-top: 1.5cqw; }
 
-/* Em folhas mais baixas as placas ficam lado a lado, com a mesma área de toque. */
-@container carta (aspect-ratio > 10/9) or (height < 319px) {
-  .mesa #detalhes { margin: 1cqw 0 min(8cqw, max(0px, 100cqh - 74cqw)); }
-  .mesa #dia { font-size: clamp(2.3rem, 13.5cqw, 4.2rem); }
-  .mesa #mes { margin-top: .2em; }
+@container carta (height < 310px) or (aspect-ratio > 1) {
+  .mesa .carta h1 { font-size: clamp(1.55rem, 10cqw, 2.55rem); min-height: 11cqw; }
+  .mesa #dia { font-size: clamp(2.05rem, 12cqw, 3.6rem); }
+  .mesa #mes { margin-top: .18em; }
   .mesa #data, .mesa .local { min-height: 0; }
-  .mesa .local { padding: 2.2cqw 3%; }
-  .mesa .acoes { grid-template-columns: 1.46fr 1fr; gap: 2cqw; margin: 1cqw 3% 0; }
-  .mesa .acao { width: 100%; padding: .36em .4em; font-size: clamp(.94rem, 4.45cqw, 1.25rem); gap: .34em; }
-  .mesa .mapa { font-size: clamp(.9rem, 4.1cqw, 1.15rem); }
+  .mesa .local { padding: 1.5cqw 3%; font-size: clamp(.875rem, 4.5cqw, 1.25rem); line-height: 1.14; }
+  .mesa .acoes { margin: 1cqw 5% 0; }
+  .mesa .acao { min-height: 44px; }
+  .mesa .confirmar { font-size: clamp(1rem, 5.1cqw, 1.25rem); padding-block: .35em; }
 }
 @container carta (width < 19rem) {
-  .mesa .local { font-size: .9rem; }
-  .mesa .acao { gap: .32em; padding-inline: .5em; }
+  .mesa .acoes { margin-inline: 4%; }
+  .mesa .acoes :is(.mapa, .presente) { gap: .28em; padding-inline: .3em; }
   .mesa .acao svg { width: 1.1em; }
+}
+@container carta (width < 17.5rem) {
+  .mesa .acoes :is(.mapa, .presente) { padding-inline: .72em; }
 }
 @container carta (width < 16rem) {
   .mesa .carta h1 { font-size: 11cqw; }
-  .mesa .local { font-size: .875rem; }
+  .mesa .local { font-size: .875rem; line-height: 1.09; }
+  .mesa .local strong { font-size: 1em; }
+  .mesa .confirmar { font-size: .98rem; }
 }
-@container livro (height < 490px) {
-  .mesa:not(.dupla) .cena {
-    width: min(100%, (100cqh - 222px) / .924);
-    margin-inline: auto;
+@container carta (height < 247px) {
+  .mesa .carta h1 { margin-top: 0; }
+  .mesa #data {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, auto) auto;
+    justify-content: center;
+    gap: 2cqw;
+    margin: 2px 3%;
+  }
+  .mesa .quando { display: contents; }
+  .mesa .quando span { min-width: 0; padding-block: .28em; letter-spacing: .02em; }
+  .mesa #semana { font-size: clamp(.77rem, 4.6cqw, .9rem); }
+  .mesa #hora { order: 1; font-size: clamp(.92rem, 5cqw, 1.1rem); }
+  .mesa #dia { font-size: clamp(1.7rem, 10.5cqw, 2.2rem); }
+  .mesa #mes {
+    margin: 0;
+    max-width: 5.3em;
+    font-size: .875rem;
+    letter-spacing: .02em;
+    text-transform: none;
+    line-height: 1.08;
+    text-wrap: balance;
   }
 }
 .folhas, .sombra-capa, .prancha { position: absolute; left: var(--lado); right: 0; top: 0; bottom: 0; }
@@ -202,7 +238,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   user-select: none;
   container: capa / size;
 }
-.encadernado:focus-visible, .voltar-capa:focus-visible { outline: 3px solid #fff1a5; outline-offset: 5px; }
+.encadernado:focus-visible { outline: 3px solid #fff1a5; outline-offset: 5px; }
 .encadernado > * { pointer-events: none; position: absolute; display: block; }
 .guarda {
   transform: rotateY(180deg);
@@ -309,31 +345,6 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .mesa[data-estado="aberto"] .voo { visibility: hidden; }
 .mesa[data-estado="aberto"] .guarda { pointer-events: auto; }
 
-/* Marcador preso entre as folhas, fora da área de leitura. */
-.voltar-capa {
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45em;
-  padding: .42em 1em;
-  min-height: 44px;
-  white-space: nowrap;
-  font: 600 16px/1.2 "Alegreya", serif;
-  color: #ffebbb;
-  text-shadow: 0 1px 2px #351008;
-  background: linear-gradient(#47100c, #781f1b 28%, #621714);
-  border: 1px solid #370f09;
-  border-radius: 0 0 5px 5px;
-  box-shadow: inset 0 0 0 3px #621713, inset 0 0 0 4px #d6ad68, 1px 4px 6px #110a0485;
-}
-.voltar-capa svg { width: 1.14em; height: 1.14em; }
-.voltar-capa:hover { color: #fff8ee; filter: brightness(1.15); }
-
 /* A mesma escolha de formato orienta o voo, a dobra e o conteúdo da guarda. */
 .dupla .espaco {
   --largura: min(92vw, max(32rem, min(42rem, var(--disponivel) * 1.75), var(--disponivel) * 1.34), 68rem);
@@ -341,6 +352,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 }
 .dupla .volume { --lado: 50%; transform-origin: 75% 50%; }
 .dupla .convite {
+  --rodape: 18.5cqh;
   margin-left: 50%;
   width: 50%;
   grid-template-rows: minmax(0, 1fr);
@@ -370,6 +382,20 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .dupla .dedicatoria p:last-child { font-size: 4.4cqw; }
 .dupla .guarda { color: var(--tinta); }
 .dupla .prancha { right: -.9%; }
+/* As barras do navegador podem deixar menos de 310px em paisagem. */
+@media (max-height: 310px) {
+  .dupla .tampo {
+    --topo: max(6px, env(safe-area-inset-top));
+    --base: calc(17px + env(safe-area-inset-bottom));
+  }
+  .dupla .carta h1 { min-height: 0; font-size: 9.5cqw; }
+  .dupla #data { margin-block: 1px; }
+  .dupla .quando span { padding-block: .17em; }
+  .dupla #dia { font-size: 1.5rem; }
+  .dupla #mes { max-width: none; font-size: .8rem; }
+  .dupla .local { padding-block: 1px; line-height: 1.09; }
+  .dupla .local strong { font-size: 1em; }
+}
 @container guarda (aspect-ratio > 7/10) {
   .dupla .dedicatoria { padding-bottom: 1cqw; }
   .dupla .dedicatoria svg, .dupla .dedicatoria p:last-child { display: none; }
@@ -429,6 +455,6 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .mesa .cena { contain: paint; }
 
 @media print {
-  .voltar-capa, .janela { display: none; }
+  .janela { display: none; }
   .tampo { --tela: 96vh; }
 }

@@ -168,10 +168,6 @@
         "displayName": "Ação principal",
         "purpose": "Rótulo da placa verde."
       },
-      "mapa": {
-        "displayName": "Mapa",
-        "purpose": "Rótulo da placa menor."
-      },
       "pista": {
         "displayName": "Pista",
         "purpose": "Texto da charada no bilhete."
@@ -183,6 +179,10 @@
       "comando": {
         "displayName": "Comandos",
         "purpose": "Ações do bilhete."
+      },
+      "secundaria": {
+        "displayName": "Ações secundárias",
+        "purpose": "Rótulos das placas de endereço e presente."
       }
     },
     "shadows": [
@@ -270,17 +270,17 @@
       "name": "Confirmar presença",
       "kind": "button",
       "refersTo": "confirmar",
-      "description": "Placa larga da ação principal.",
+      "description": "Placa de confirmação acima do endereço e da dica de presente.",
       "html": "<div class=\"ds-folha\"><a class=\"ds-placa\" role=\"link\" tabindex=\"0\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"> <path d=\"M4.1 17.2a9.6 9.6 0 1 1 3.8 3.4L2.5 22Z\"></path> <path d=\"M8.2 6.6q.5-.3 1.3-.1c.3 0 .4.3.6.7l.9 2c.2.4 0 .7-.3 1l-.7.9c-.1.2 0 .4.1.6.9 1.5 2 2.4 3.4 3 .3.1.5.1.7-.2l1-1.2c.2-.3.4-.3.8-.2l2.1 1c.4.2.4.4.4.7 0 .9-.6 1.7-1.1 2.1-1.1.8-2.3.8-4.1.1a12.3 12.3 0 0 1-6.2-5.5c-.6-1.1-1.1-3.2 1.1-4.9Z\" fill=\"currentColor\" stroke=\"none\"></path> </svg>Confirmar presença</a></div>",
-      "css": ".ds-folha{container-type:inline-size;background:var(--papel,#f9daaa);padding-block:1rem}.ds-placa{--esmalte:var(--verde,#173e2e);width:83.333333%;font:700 clamp(1.05rem, 5.42cqw, 1.6rem)/1.1 Alegreya,Georgia,serif;box-sizing:border-box;margin:auto;display:flex;align-items:center;justify-content:center;gap:.49em;min-height:max(46px,16.5cqw - 6px);padding:.48em .8em;color:var(--marfim,#fff6db);background:var(--esmalte);border:1px solid #4d2b15;border-radius:7px;box-shadow:inset 0 0 0 3px var(--esmalte),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842;cursor:pointer;text-decoration:none;text-align:center;text-wrap:balance}.ds-placa svg{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-placa:focus-visible{outline:3px solid #271204;outline-offset:3px}@media(hover:hover){.ds-placa:hover{filter:brightness(1.18)}}.ds-placa:active{transform:translateY(1px);filter:brightness(1.22)}@media(prefers-reduced-motion:no-preference){.ds-placa{transition:filter .18s ease-out,transform .18s ease-out}}@media(forced-colors:active){.ds-placa{border:2px solid LinkText}.ds-placa:focus-visible{outline-color:Highlight}}"
+      "css": ".ds-folha{container-type:inline-size;background:var(--papel,#f9daaa);padding-block:1rem}.ds-placa{--esmalte:var(--verde,#173e2e);width:100%;font:700 clamp(1.05rem, 5.42cqw, 1.6rem)/1.1 Alegreya,Georgia,serif;box-sizing:border-box;margin:auto;display:flex;align-items:center;justify-content:center;gap:.49em;min-height:max(44px,13cqw);padding:.48em .8em;color:var(--marfim,#fff6db);background:var(--esmalte);border:1px solid #4d2b15;border-radius:7px;box-shadow:inset 0 0 0 3px var(--esmalte),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842;cursor:pointer;text-decoration:none;text-align:center;text-wrap:balance}.ds-placa svg{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-placa:focus-visible{outline:3px solid #271204;outline-offset:3px}@media(hover:hover){.ds-placa:hover{filter:brightness(1.18)}}.ds-placa:active{transform:translateY(1px);filter:brightness(1.22)}@media(prefers-reduced-motion:no-preference){.ds-placa{transition:filter .18s ease-out,transform .18s ease-out}}@media(forced-colors:active){.ds-placa{border:2px solid LinkText}.ds-placa:focus-visible{outline-color:Highlight}}"
     },
     {
-      "name": "Ver no mapa",
+      "name": "Ver endereço e Dica de presente",
       "kind": "button",
-      "refersTo": "mapa",
-      "description": "Placa menor da ação secundária.",
-      "html": "<div class=\"ds-folha\"><a class=\"ds-placa\" role=\"link\" tabindex=\"0\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"> <path d=\"M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z\"></path> <circle cx=\"12\" cy=\"10\" r=\"2.9\"></circle> </svg>Ver no mapa</a></div>",
-      "css": ".ds-folha{container-type:inline-size;background:var(--papel,#f9daaa);padding-block:1rem}.ds-placa{--esmalte:var(--vinho,#761f1c);width:50%;font:700 clamp(.9rem, 4.05cqw, 1.24rem)/1.1 Alegreya,Georgia,serif;box-sizing:border-box;margin:auto;display:flex;align-items:center;justify-content:center;gap:.49em;min-height:max(46px,16.5cqw - 6px);padding:.48em .8em;color:var(--marfim,#fff6db);background:var(--esmalte);border:1px solid #4d2b15;border-radius:7px;box-shadow:inset 0 0 0 3px var(--esmalte),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842;cursor:pointer;text-decoration:none;text-align:center;text-wrap:balance}.ds-placa svg{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-placa:focus-visible{outline:3px solid #271204;outline-offset:3px}@media(hover:hover){.ds-placa:hover{filter:brightness(1.18)}}.ds-placa:active{transform:translateY(1px);filter:brightness(1.22)}@media(prefers-reduced-motion:no-preference){.ds-placa{transition:filter .18s ease-out,transform .18s ease-out}}@media(forced-colors:active){.ds-placa{border:2px solid LinkText}.ds-placa:focus-visible{outline-color:Highlight}}"
+      "refersTo": "secundaria",
+      "description": "As duas placas dividem uma linha. Sem dicas, o endereço ocupa a linha inteira.",
+      "html": "<div class=\"ds-folha\"><div class=\"ds-acoes\"><a class=\"ds-placa\" role=\"link\" tabindex=\"0\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"> <path d=\"M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z\"></path> <circle cx=\"12\" cy=\"10\" r=\"2.9\"></circle> </svg>Ver endereço</a><button type=\"button\" class=\"ds-placa\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"> <rect x=\"2\" y=\"8\" width=\"20\" height=\"4\" rx=\"1\"/> <path d=\"M4 12v9h16v-9m-8-4v13m0-13C2 8 4 1 7 2c3 0 5 6 5 6s2-6 5-6c3-1 5 6-5 6Z\"/> </svg>Dica de presente</button></div></div>",
+      "css": ".ds-folha{container-type:inline-size;background:var(--papel,#f9daaa);padding-block:1rem}.ds-acoes{display:flex;gap:clamp(6px,2cqw,10px)}.ds-acoes button.ds-placa{flex-grow:1.15}.ds-placa{--esmalte:var(--vinho,#761f1c);flex:1 1 0;min-width:0;font:700 clamp(.875rem, 4.4cqw, 1.23rem)/1.1 Alegreya,Georgia,serif;box-sizing:border-box;margin:auto;display:flex;align-items:center;justify-content:center;gap:.35em;min-height:max(44px,13cqw);padding:.38em .36em;color:var(--marfim,#fff6db);background:var(--esmalte);border:1px solid #4d2b15;border-radius:7px;box-shadow:inset 0 0 0 3px var(--esmalte),inset 0 0 0 4px var(--ouro,#d6ad68),0 2px 3px #50270842;cursor:pointer;text-decoration:none;text-align:center;text-wrap:balance}.ds-placa svg{width:1.18em;height:1.18em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-placa:focus-visible{outline:3px solid #271204;outline-offset:3px}@media(hover:hover){.ds-placa:hover{filter:brightness(1.18)}}.ds-placa:active{transform:translateY(1px);filter:brightness(1.22)}@media(prefers-reduced-motion:no-preference){.ds-placa{transition:filter .18s ease-out,transform .18s ease-out}}@media(forced-colors:active){.ds-placa{border:2px solid LinkText}.ds-placa:focus-visible{outline-color:Highlight}}"
     },
     {
       "name": "Lupa",
@@ -325,7 +325,7 @@
   ],
   "narrative": {
     "northStar": "A carta sobre a escrivaninha",
-    "overview": "As flores, o jornal e o mapa ocupam as bordas do papel amarelado. No centro, o espaço livre dá destaque à moldura e à caligrafia.\n\nA lupa convida a investigar. Quem prefere só ler pode ir direto às duas placas esmaltadas.",
+    "overview": "As flores, o jornal e o mapa ocupam as bordas do papel amarelado. No centro, o espaço livre dá destaque à moldura e à caligrafia.\n\nA lupa convida a investigar. A carta revelada mostra a confirmação pelo WhatsApp acima das placas de endereço e presente.",
     "keyCharacteristics": [
       "Gravuras vitorianas com hachuras e reflexos de metal.",
       "Leitura centralizada sobre papel texturizado.",

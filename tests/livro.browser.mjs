@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
+import { createParty } from './festa-ficticia.mjs'
 
 // Testes opcionais com Playwright. O navegador lê a pasta docs sem abrir uma porta.
 const { chromium, webkit } = createRequire(import.meta.url)('playwright-core')
@@ -11,10 +12,12 @@ const fixture = {
   rua: 'Rua de exemplo, nº 10', bairro: 'Centro', cidade: 'Cidade de exemplo',
   uf: 'MG', cep: '00000-000', telefone: '5500000000000'
 }
-const guest = '#dados=' + Buffer.from(JSON.stringify(fixture)).toString('base64url')
-const direct = guest + '&mostrarDados=TRUE'
+const presentes = { roupas: 'Tamanho P', sapatos: 'Número 20', ideias: ['Bola de praia', 'Lápis de cor', 'Livros de aventura'] }
 
-async function openPage(t, width, height, hash, motion = 'reduce') {
+async function openPage(t, width, height, mode, motion = 'reduce') {
+  const party = await createParty(t)
+  const invitation = await party.seal({ ...fixture, presentes })
+  const hash = mode ? invitation[mode].hash : ''
   const executablePath = engine === chromium ? process.env.CHROMIUM_PATH : undefined
   const browser = await engine.launch({ executablePath })
   t.after(() => browser.close())
@@ -28,11 +31,15 @@ async function openPage(t, width, height, hash, motion = 'reduce') {
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
     if (url.host !== 'localhost') return route.abort()
+    if (url.pathname === '/index.html') {
+      return route.fulfill({ contentType: 'text/html; charset=utf-8', body: invitation.source })
+    }
     const path = fileURLToPath(new URL('../docs' + url.pathname, import.meta.url))
     return route.fulfill({ path })
   })
   await page.goto('http://localhost/index.html' + hash)
   await page.evaluate(() => document.fonts.ready)
+  if (mode) await page.waitForSelector(mode === 'direct' ? '#detalhes:not([hidden])' : '#sigilo:not([hidden])', { state: 'attached' })
   return page
 }
 
@@ -48,7 +55,7 @@ async function checkFit(page) {
     if (sheet.left < 1 || sheet.right >= innerWidth || sheet.top < 1 || sheet.bottom >= innerHeight)
       failures.push('folha')
     const contents = 'h1, #sigilo, #recado, #data, .local, .acao'
-    for (const el of document.querySelectorAll('.voltar-capa, .cena button, ' + contents)) {
+    for (const el of document.querySelectorAll('.cena button, ' + contents)) {
       const box = el.getBoundingClientRect()
       if (!box.width) continue
       const id = el.id || el.className || el.tagName
@@ -56,9 +63,20 @@ async function checkFit(page) {
         failures.push(id)
       if (el.matches(contents) && (box.bottom > sheet.bottom + 1 || box.top < sheet.top - 1))
         failures.push('fora do papel: ' + id)
-      if (el.matches('.voltar-capa, .acao') && box.height < 44) failures.push('toque: ' + id)
+      if (el.matches('.acao') && box.height < 44) failures.push('toque: ' + id)
       const center = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
       if (el.matches('button, a') && !el.contains(center)) failures.push('obstruído: ' + id)
+    }
+    if (!q('#detalhes').hidden) {
+      const upper = rect('#whatsapp')
+      const left = rect('#mapa')
+      const right = rect('#dica-presente')
+      if (!right.width || Math.abs(left.y - right.y) > 1 || left.right + 4 > right.left ||
+          upper.bottom + 4 > left.top || Math.abs(left.left - upper.left) > 1 ||
+          Math.abs(right.right - upper.right) > 1) failures.push('disposição das ações')
+      const illustration = art.right <= sheet.left + 1
+        ? sheet.height : parseFloat(getComputedStyle(q('.convite'), '::before').height)
+      if (sheet.bottom - right.bottom < illustration * .172) failures.push('ações sobre as flores')
     }
     return {
       failures,
@@ -90,6 +108,7 @@ test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda 
   })
   assert.deepEqual(after, [...before, true, 0])
   assert.equal(await page.locator('.cena button:enabled').count(), 10)
+  assert.equal(await page.locator('#dica-presente').isVisible(), false)
   await checkFit(page)
   const map = page.locator('.p-cartografia')
   const first = await map.screenshot()
@@ -98,11 +117,12 @@ test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda 
   assert.ok(first.equals(await map.screenshot()), 'o mapa mudou ao tocar na página')
 })
 
-test('revelar os dados e reiniciar preservam o enquadramento e a interação das pistas', async t => {
-  const page = await openPage(t, 320, 568, guest)
+test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as pistas', async t => {
+  const page = await openPage(t, 320, 568, 'guest')
   const tap = selector => page.locator(selector).tap()
   await tap('.encadernado')
   assert.equal(await page.locator('#sigilo').isVisible(), true)
+  assert.equal(await page.locator('#dica-presente').isVisible(), false)
   const before = await checkFit(page)
   for (const id of ['lupa', 'relogio', 'borboleta', 'selo']) {
     await tap('.p-' + id)
@@ -110,19 +130,44 @@ test('revelar os dados e reiniciar preservam o enquadramento e a interação das
   }
   assert.equal(await page.locator('#detalhes').isVisible(), true)
   assert.deepEqual(await checkFit(page), before)
-  await tap('.voltar-capa')
-  assert.equal(await page.locator('.cena button:enabled').count(), 0)
-  await tap('.encadernado')
+  await tap('#dica-presente')
+  assert.equal(await page.locator('#presentes[open] .fechar:focus').count(), 1)
+  assert.deepEqual(await page.locator('.tamanhos dd').allTextContents(), [presentes.roupas, presentes.sapatos])
+  assert.deepEqual(await page.locator('#ideias li').allTextContents(), presentes.ideias)
+  await tap('#presentes .fechar')
+  assert.equal(await page.locator('#presentes').isVisible(), false)
+  await page.locator('#dica-presente:focus').waitFor()
+  assert.equal(await page.locator('.p-lupa[data-resolvido]').count(), 1)
   await tap('.p-lupa')
   await tap('#recomecar')
   await tap('.continuar')
   assert.equal(await page.locator('#detalhes').isVisible(), false)
+  assert.equal(await page.locator('#ideias li').count(), 0)
+  assert.equal(await page.locator('#roupas').textContent(), '')
+  assert.equal(await page.locator('#sapatos').textContent(), '')
   assert.deepEqual(await checkFit(page), before)
+})
+
+test('trocar de convite fecha o bilhete e preserva o endereço sem dicas', async t => {
+  const page = await openPage(t, 1024, 768, 'direct')
+  await page.locator('.encadernado').press('Enter')
+  await page.locator('#dica-presente').press('Space')
+  await page.locator('#presentes[open]').waitFor()
+  const plain = Buffer.from(JSON.stringify(fixture)).toString('base64url')
+  await page.evaluate(hash => { location.hash = hash }, 'dados=' + plain + '&mostrarDados=TRUE')
+  await page.locator('#presentes').waitFor({ state: 'hidden' })
+  await page.locator('#detalhes').waitFor()
+  assert.equal(await page.locator('#dica-presente').isVisible(), false)
+  assert.equal(await page.locator('#ideias li').count(), 0)
+  const map = await page.locator('#mapa').boundingBox()
+  const primary = await page.locator('#whatsapp').boundingBox()
+  assert.ok(Math.abs(map.width - primary.width) < 1 && map.y >= primary.y + primary.height + 4)
 })
 
 const formats = {
   'girar o celular e voltar ao retrato': [
-    [390, 844, false], [667, 375, true], [568, 320, true], [320, 568, false]
+    [390, 844, false], [667, 375, true], [568, 320, true], [568, 266, true],
+    [480, 320, true], [320, 480, false], [320, 568, false]
   ],
   'redimensionar a janela do computador': [
     [1366, 768, true], [768, 1024, true], [412, 740, false], [360, 628, false]
@@ -132,7 +177,7 @@ const formats = {
 for (const [name, sizes] of Object.entries(formats)) {
   test('modo direto cabe ao ' + name, async t => {
     const [initialWidth, initialHeight] = sizes[0]
-    const page = await openPage(t, initialWidth, initialHeight, direct)
+    const page = await openPage(t, initialWidth, initialHeight, 'direct')
     const activate = selector => initialWidth < 700
       ? page.locator(selector).tap()
       : page.locator(selector).click()
@@ -146,6 +191,11 @@ for (const [name, sizes] of Object.entries(formats)) {
       if (two !== previousLayout) {
         await activate('.p-cartografia')
         await activate('#exame[open] .fechar')
+        await activate('#dica-presente')
+        assert.ok(await page.locator('#presentes[open]').evaluate(d =>
+          d.scrollHeight <= d.clientHeight + 1 && d.scrollWidth <= d.clientWidth + 1))
+        await page.keyboard.press('Escape')
+        await page.locator('#presentes').waitFor({ state: 'hidden' })
         previousLayout = two
       }
     }

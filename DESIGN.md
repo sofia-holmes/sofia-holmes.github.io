@@ -10,9 +10,13 @@ colors:
   marfim: "#fff6db"
   couro: "#122512"
   bilhete: "#fae2b4"
+  filete: "#a27339"
   fechar: "#521911"
   recomecar: "#6b1d0e"
 typography:
+  jornal:
+    fontFamily: "UnifrakturMaguntia, Georgia, serif"
+    fontWeight: 400
   titulo:
     fontFamily: "Alex Brush, Book Antiqua, Georgia, serif"
     fontSize: "clamp(1.9rem, 11.2cqw, 3.8rem)"
@@ -28,9 +32,9 @@ typography:
     fontSize: "clamp(1.05rem, 5.42cqw, 1.6rem)"
     fontWeight: 700
     lineHeight: 1.1
-  mapa:
+  secundaria:
     fontFamily: "Alegreya, Georgia, serif"
-    fontSize: "clamp(.9rem, 4.05cqw, 1.24rem)"
+    fontSize: "clamp(.875rem, 4.4cqw, 1.23rem)"
     fontWeight: 700
     lineHeight: 1.1
   pista:
@@ -62,15 +66,14 @@ components:
     textColor: "{colors.marfim}"
     typography: "{typography.acao}"
     rounded: "{rounded.placa}"
-    width: "83.333333%"
+    width: "100%"
     padding: ".48em .8em"
-  mapa:
+  secundaria:
     backgroundColor: "{colors.vinho}"
     textColor: "{colors.marfim}"
-    typography: "{typography.mapa}"
+    typography: "{typography.secundaria}"
     rounded: "{rounded.placa}"
-    width: "50%"
-    padding: ".48em .8em"
+    padding: ".38em .36em"
   objeto:
     backgroundColor: "transparent"
     padding: "0"
@@ -113,7 +116,7 @@ No modo com mistério, o carimbo “Confidencial” e o convite a resolver o cas
 
 ## Colors
 
-O verde do esmalte destaca a ação principal. O vinho identifica a placa menor e o ouro desenha o filete interno. A tinta escura aparece no papel e o marfim nos rótulos sobre esmalte. O couro verde-escuro enquadra as folhas quando há espaço.
+O verde do esmalte destaca a ação principal. O vinho identifica as placas de endereço e presente. Um filete dourado contorna cada placa por dentro. A tinta escura aparece no papel e o marfim nos rótulos sobre esmalte. O couro verde-escuro enquadra as folhas quando há espaço.
 
 ## Typography
 
@@ -123,13 +126,13 @@ O título acompanha a largura da folha. No bilhete, a pista acompanha a largura 
 
 ## Layout
 
-O livro aberto permanece sobre a escrivaninha. A folha, a dobra e a aba de fechar cabem juntas na tela. Em uma folha, as gravuras ficam acima da carta. Em duas, ficam na página esquerda e a carta na direita. O livro usa duas páginas a partir de 480px em paisagem ou de 700px em qualquer orientação.
+O livro aberto permanece sobre a escrivaninha. A folha e a dobra cabem juntas na tela. Em uma folha, as gravuras ficam acima da carta. Em duas, ficam na página esquerda e a carta na direita. O livro usa duas páginas a partir de 480px em paisagem ou de 700px em qualquer orientação.
 
-As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta reserva a mesma posição para o título antes e depois de resolver o caso. Quando falta altura, as placas de confirmação e mapa ficam lado a lado. Em telas de até 34rem de altura e pelo menos 30rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
+As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta reserva a mesma posição para o título antes e depois de resolver o caso. A placa de confirmação ocupa uma linha inteira. A de endereço divide a linha seguinte com a de presente, se houver. As duas linhas ficam acima do envelope e das flores. Em folhas baixas, a data fica mais compacta. Em telas de até 34rem de altura e pelo menos 30rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
 
 ## Movimento
 
-A abertura termina quando a capa chega à mesa. A sombra, a borboleta e o marcador acompanham a mesma virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial. Com a preferência de movimento reduzido, abrir e fechar por toque ou teclado leva diretamente à posição final.
+A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial. Com movimento reduzido, o livro abre diretamente na posição final por toque ou teclado.
 
 ## Elevation & Depth
 
@@ -141,7 +144,8 @@ As folhas têm cantos retos. As placas têm cantos ligeiramente arredondados e �
 
 ## Components
 
-- **Placas.** Os links mantêm pelo menos 46px de altura. Clareiam sob o ponteiro, cedem 1px ao pressionar e recebem contorno escuro ao ganhar foco pelo teclado.
+- **Placas.** Os botões da carta mantêm pelo menos 44px de altura. Clareiam sob o ponteiro, cedem 1px ao pressionar e recebem contorno escuro ao ganhar foco pelo teclado.
+- **Dica de presente.** O bilhete mostra o pacote, os dois tamanhos em colunas e a lista de ideias. Em telas baixas no modo paisagem, o pacote e o título vão para a esquerda dos detalhes.
 - **Gravura.** Um botão transparente envolve cada peça. A ilustração cresce sob o ponteiro e encolhe ao pressionar. O foco combina contorno vermelho e halo claro.
 - **Ampliação.** O diálogo reaproveita a gravura com outro enquadramento. Abre com foco em fechar e devolve o foco à peça de origem ao sair.
 - **Investigação.** A lupa inicia o jogo e mostra o número da pista. O comando verde retorna à carta. Depois da terceira pista, o distintivo aparece no bilhete e uma miniatura em SVG (1,85rem) substitui o número na lupa. Um comando sublinhado permite recomeçar.

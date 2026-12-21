@@ -26,6 +26,19 @@ function readMap(map) {
   return drawing
 }
 
+function readGifts(gifts) {
+  const text = value => typeof value === 'string' && value.trim().length > 0
+  if (!text(gifts?.roupas) || !text(gifts?.sapatos) ||
+      !Array.isArray(gifts?.ideias) || !gifts.ideias.length || !gifts.ideias.every(text)) {
+    throw new Error('Confira os tamanhos e a lista de ideias em presentes.')
+  }
+  return {
+    roupas: gifts.roupas.trim(),
+    sapatos: gifts.sapatos.trim(),
+    ideias: gifts.ideias.map(item => item.trim())
+  }
+}
+
 async function readEvent() {
   const raw = await readFile(new URL('.private/festa.json', root), 'utf8')
   let event
@@ -36,6 +49,7 @@ async function readEvent() {
   }
   const details = readDetails(event)
   if (event.mapa !== undefined) details.mapa = readMap(event.mapa)
+  if (event.presentes !== undefined) details.presentes = readGifts(event.presentes)
   return details
 }
 
@@ -77,9 +91,10 @@ if (!previous || JSON.stringify(previous.party) !== JSON.stringify(details)) {
   await writeFile(pagePath, html.replace(marker, 'data-lacre="' + envelope + '"'))
 }
 
-// A planta permanece no lacre para não levar milhares de caracteres ao WhatsApp.
-const { mapa, ...payload } = details
-if (mapa) payload.planta = token
+// A planta e as dicas ficam no lacre. Os links já enviados com a planta
+// continuam válidos quando a família altera só a lista de presentes.
+const { mapa, presentes, ...payload } = details
+if (mapa || presentes) payload.planta = token
 // A versão pública renova a prévia do livro. Os dados continuam no fragmento.
 const link = site + '?v=livro#dados=' + Buffer.from(JSON.stringify(payload)).toString('base64url')
 await writeFile(new URL('.private/convite.txt', root), link + '\n', { mode: 0o600 })

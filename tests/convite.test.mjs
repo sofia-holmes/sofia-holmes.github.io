@@ -1,13 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
 import { webcrypto } from 'node:crypto'
-import { copyFile, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { promisify } from 'node:util'
+import { readFile, unlink } from 'node:fs/promises'
 import { openInvitation } from '../docs/dados.js'
+import { createParty } from './festa-ficticia.mjs'
 
-const run = promisify(execFile)
 const page = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8')
 const marker = /data-lacre="([A-Za-z0-9_-]+)"/
 const fixture = {
@@ -99,29 +96,15 @@ test('a manchete e o folhetim apresentam o caso sem revelar as pistas do jogo', 
   assert.doesNotMatch(story, /distintivo|relógio|borboleta|selo/i)
 })
 
-test('o gerador cria os dois links privados e mantém o link antigo e a planta', async t => {
-  const privateRoot = new URL('../.private/', import.meta.url)
-  await mkdir(privateRoot, { recursive: true, mode: 0o700 })
-  const dir = await mkdtemp(new URL('teste-', privateRoot))
-  t.after(() => rm(dir, { recursive: true, force: true }))
-  for (const subdir of ['scripts', 'docs', '.private']) await mkdir(join(dir, subdir))
-  const script = join(dir, 'scripts/selar.mjs')
-  const index = join(dir, 'docs/index.html')
-  const link = join(dir, '.private/link.txt')
-  const input = join(dir, '.private/festa.json')
-  await copyFile(new URL('../scripts/selar.mjs', import.meta.url), script)
-  await copyFile(new URL('../docs/dados.js', import.meta.url), join(dir, 'docs/dados.js'))
-  await writeFile(index, page.replace(marker, 'data-lacre=""'))
+test('o gerador mantém os links da família ao acrescentar as dicas à planta', async t => {
+  const { index, link, seal: generate } = await createParty(t)
   const map = {
     ruas: 'M1 2 3 4M5 6 7 8', avenidas: 'M20 10 40 55', acessos: 'M20 24 28 28',
     trilhos: 'M-12 42 35 32', referencias: 'M110 230 179 200 180 250Z',
     destino: 'M789 132 767 144 763 124Z', rotulos: [['Rua do Teste', 145, 75, -23.5, 15]]
   }
   const seal = async event => {
-    await writeFile(input, JSON.stringify(event))
-    await run(process.execPath, [script])
-    const source = await readFile(index, 'utf8')
-    const url = new URL((await readFile(link, 'utf8')).trim())
+    const { source, url, guest, direct } = await generate(event)
     const keyText = url.hash.slice(1)
     assert.equal(url.origin, 'https://sofia-holmes.github.io')
     assert.ok([event.rua, event.telefone, event.data, keyText].every(value => !source.includes(value)))
@@ -133,17 +116,15 @@ test('o gerador cria os dois links privados e mantém o link antigo e a planta',
       { name: 'AES-GCM', iv: data.subarray(0, 12) }, key, data.subarray(12)
     )
     assert.deepEqual(JSON.parse(new TextDecoder().decode(plain)), event)
-    const guest = new URL((await readFile(join(dir, '.private/convite.txt'), 'utf8')).trim())
-    const direct = new URL((await readFile(join(dir, '.private/convite-direto.txt'), 'utf8')).trim())
     assert.equal(guest.origin, url.origin)
     assert.equal(guest.search, '?v=livro')
     assert.equal(guest.href.split('#')[0], source.match(/property="og:url" content="([^"]+)"/)[1])
     assert.match(guest.hash, /^#dados=[A-Za-z0-9_-]+$/)
     assert.equal(direct.href, guest.href + '&mostrarDados=TRUE')
-    const { mapa, ...details } = event
+    const { mapa, presentes, ...details } = event
     const { planta, ...decoded } = JSON.parse(Buffer.from(guest.hash.slice(7), 'base64url'))
     assert.deepEqual(decoded, details)
-    assert.equal(planta, mapa ? keyText : undefined)
+    assert.equal(planta, mapa || presentes ? keyText : undefined)
     assert.ok(!source.includes(guest.hash.slice(7)))
     assert.deepEqual(await openInvitation(guest, envelope), { party: event, direct: false })
     assert.deepEqual(await openInvitation(direct, envelope), { party: event, direct: true })
@@ -166,11 +147,19 @@ test('o gerador cria os dois links privados e mantém o link antigo e a planta',
   const moved = { ...fixture, rua: 'Outra rua, nº 50' }
   const changed = new URL('https://example.org/#dados=' + encode({ ...moved, planta }))
   assert.deepEqual((await openInvitation(changed, envelope)).party, moved)
+  const presentes = { roupas: 'Tamanho infantil', sapatos: 'Número de teste', ideias: ['Bola de praia', 'Lápis de cor'] }
+  const gifts = await seal({ ...fixture, hora: '17:15', mapa: map, presentes })
+  assert.equal(gifts.guest, second.guest)
+  assert.ok(!gifts.source.includes(presentes.ideias[0]))
+  assert.deepEqual(await seal({ ...fixture, hora: '17:15', mapa: map, presentes }), gifts)
+  await assert.rejects(seal({ ...fixture, presentes: { ...presentes, ideias: [''] } }), /presentes/)
+  await assert.rejects(seal({ ...fixture, presentes: { ...presentes, roupas: 123 } }), /presentes/)
+  const withoutMap = await seal({ ...fixture, presentes })
   await assert.rejects(seal({ ...fixture, data: '2031-02-29' }), /data válida/)
   await assert.rejects(seal({ ...fixture, telefone: '000' }), /telefone com 55/)
   await assert.rejects(seal({ ...fixture, mapa: { ...map, ruas: '<svg/>' } }), /Traçado inválido/)
   await assert.rejects(seal({ ...fixture, mapa: { ...map, rotulos: [['Texto', 10]] } }), /rótulos do mapa/)
   await unlink(link)
   await assert.rejects(seal(fixture), /Recupere o link original/)
-  assert.equal(await readFile(index, 'utf8'), second.source)
+  assert.equal(await readFile(index, 'utf8'), withoutMap.source)
 })

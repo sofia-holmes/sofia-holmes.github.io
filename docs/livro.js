@@ -23,7 +23,6 @@
   const leather = find('.encadernado')
   const inner = find('.guarda')
   const shadow = find('.sombra-capa')
-  const returnButton = find('.voltar-capa')
   const flight = find('.voo')
   const reading = () => desk.dataset.estado === 'aberto'
   const sheen = find('.luz-na-capa')
@@ -93,11 +92,6 @@
     return { transform: 'rotateY(' + side * angle + 'deg) scaleX(' + side + ')' }
   }
 
-  function bookmark(p) {
-    const reveal = smooth((p - 0.82) / 0.18)
-    return { opacity: reveal, transform: `translate(-50%, ${(reveal - 1) * 12}px)` }
-  }
-
   const parts = [
     [volume, camera],
     [hinge, turn],
@@ -105,7 +99,6 @@
     [flight, fly],
     [find('.asa-e'), p => wing(p, 1)],
     [find('.asa-d'), p => wing(p, -1)],
-    [returnButton, bookmark],
   ]
 
   function position(p) {
@@ -169,8 +162,6 @@
     inner.setAttribute('aria-hidden', String(!open || !wide.matches))
     leather.setAttribute('aria-hidden', String(open))
     leather.setAttribute('aria-expanded', String(open))
-    returnButton.hidden = desk.dataset.estado === 'fechado'
-    returnButton.inert = !open
   }
 
   function stop() {
@@ -271,9 +262,6 @@
     leather.addEventListener(type, release)
   leather.addEventListener('click', (e) => {
     if (!motion && !target && (!ignoreClick || !e.detail)) travel(1, !e.detail)
-  })
-  returnButton.addEventListener('click', (e) => {
-    if (!motion && reading()) travel(0, !e.detail)
   })
   reduce.addEventListener('change', () => {
     if (reduce.matches && motion) settle(target, motion.byKey)

@@ -2,7 +2,7 @@
 version: 1
 slug: "docs-index-html"
 primary_target: "docs/index.html"
-related_targets: ["docs/convite.css","docs/convite.js","docs/exame.css","docs/examinar.js"]
+related_targets: ["docs/convite.css","docs/convite.js","docs/bilhete.js","docs/exame.css","docs/examinar.js","docs/livro.css","docs/livro.js"]
 ---
 
 # Convite de aniversário
@@ -14,9 +14,9 @@ THESIS: A segunda folha do convite traz a data e a resposta, como uma carta que 
 
 OWN-WORLD: Papel amarelado, flor de jardim, lacre vermelho e filetes dourados. A tinta escura mantém a leitura em um telefone sob luz diurna.
 
-STORY: O convidado reconhece a arte da Sofia, lê data e local e abre a mensagem ou o mapa. O botão parece uma placa esmaltada que cede ao toque. Ao tocar na lupa, o convidado descobre um mistério opcional de três pistas nos objetos da ilustração.
+STORY: O convidado reconhece a arte da Sofia, lê a data e o local, confirma presença no WhatsApp, consulta o mapa ou abre o bilhete de presentes. Os botões parecem placas esmaltadas que cedem ao toque. A lupa inicia um mistério de três pistas nos objetos da ilustração.
 
-FIRST VIEWPORT: A arte abre a tela do telefone até a lupa, seguida pela assinatura, data, salão e duas ações. Na horizontal, o convite fica aberto em duas páginas sobre couro verde.
+FIRST VIEWPORT: A capa abre sobre a escrivaninha. As gravuras ficam acima da carta no telefone em retrato e na página esquerda quando há espaço. Com os dados revelados, a confirmação ocupa uma linha e as placas de endereço e presente dividem a linha de baixo. O envelope e as flores ficam livres na base da página.
 
 FORM: seed: none (pinned). “anexei a imagem base, quero criar um site para substituir com o botao de confirmar via whatsapp e outro para ver a localização no mapa”
 

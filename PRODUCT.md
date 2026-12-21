@@ -11,11 +11,11 @@ Convidados que recebem o convite no celular e querem saber quando e onde será a
 
 ## Product Purpose
 
-O convite apresenta o aniversário da Sofia, abre uma conversa no WhatsApp com a confirmação já escrita e permite encontrar o salão no Google Maps. O convidado decide quando enviar a mensagem. A família escolhe um link que exibe os dados de imediato ou convida a resolver três charadas para revelá-los.
+O convite apresenta o aniversário da Sofia, abre uma conversa no WhatsApp com a confirmação já escrita e permite encontrar o salão no Google Maps. A família pode incluir sugestões de presentes e tamanhos em um bilhete. O convidado decide quando enviar a mensagem. A família escolhe um link que exibe os dados de imediato ou convida a resolver três charadas para revelá-los.
 
 ## Capabilities and Constraints
 
-A página é estática no GitHub Pages. O link completo libera os dados da festa sem cadastro. A página pública e os arquivos versionados não mostram telefone, data ou endereço em texto aberto.
+A página é estática no GitHub Pages. O link completo libera os dados da festa sem cadastro. A página pública e os arquivos versionados não mostram telefone, data, endereço ou dicas de presente em texto aberto.
 
 ## Brand Commitments
 

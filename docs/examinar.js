@@ -1,8 +1,10 @@
+import { setupDialog } from './bilhete.js'
+
 (() => {
   'use strict'
 
   const dialog = document.getElementById('exame')
-  const close = dialog.querySelector('.fechar')
+  const note = setupDialog(dialog)
   const figure = dialog.querySelector('.ampliacao')
   const name = document.getElementById('nome-objeto')
   const story = document.getElementById('folhetim')
@@ -19,7 +21,6 @@
     { answer: 'selo', hint: 'Viajo pelo mundo sem sair do canto de uma carta. Quem sou eu?' }
   ]
   const storageKey = 'sofia.distintivo.v1'
-  let source
   let step = -1
 
   function markLens() {
@@ -90,26 +91,14 @@
     replay.hidden = !won
     dialog.classList.toggle('com-pista', Boolean(result))
     dialog.classList.toggle('resolvido', won)
-    dialog.scrollTop = 0
   }
 
   function inspect(button) {
-    source = button
     showObject(button)
-    if (dialog.showModal) dialog.showModal()
-    else dialog.setAttribute('open', '')
-    close.focus({ preventScroll: true })
+    note.show(button)
     button.dispatchEvent(new CustomEvent('sofia:examinar', {
       bubbles: true, detail: { objeto: button.dataset.objeto }
     }))
-  }
-
-  function dismiss() {
-    if (dialog.close) dialog.close()
-    else {
-      dialog.removeAttribute('open')
-      source?.focus({ preventScroll: true })
-    }
   }
 
   try {
@@ -128,17 +117,7 @@
   replay.addEventListener('click', () => {
     setStep(0)
     showObject(lens)
+    dialog.scrollTop = 0
     name.focus({ preventScroll: true })
-  })
-  dialog.addEventListener('close', () => source?.focus({ preventScroll: true }))
-  dialog.querySelector('form').addEventListener('submit', event => {
-    event.preventDefault()
-    dismiss()
-  })
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return
-    const rect = dialog.getBoundingClientRect()
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dismiss()
   })
 })()

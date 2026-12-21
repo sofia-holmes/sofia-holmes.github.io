@@ -20,7 +20,11 @@ test('a abertura usa a própria carta e preserva os objetos do caso em uma únic
   assert.match(page, /<script defer src="livro\.js"><\/script>/)
   assert.match(page, /<link rel="stylesheet" href="livro\.css">/)
   assert.match(cover, /<button [^>]*aria-label="Abrir o convite de Sofia Holmes"/)
-  assert.match(cover, /<button [^>]*aria-label="Fechar o livro"/)
+  assert.doesNotMatch(page + script + style, /voltar-capa|Fechar (?:o )?livro/)
+  const actions = letter.match(/<div class="acoes">([\s\S]*?)<\/div>/)[1]
+  assert.match(actions, /id="whatsapp"[\s\S]*id="mapa"[\s\S]*id="dica-presente"/)
+  assert.match(actions, /aria-controls="presentes"[^>]*hidden/)
+  assert.match(page, /<dialog id="presentes"/)
 })
 
 test('sem os recursos necessários para a virada, a carta original continua acessível', () => {
