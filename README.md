@@ -4,18 +4,25 @@
 
 ## Compartilhar com os convidados
 
-A família envia o endereço completo que está em `.private/link.txt`, incluindo o trecho após `#`. Quem possui esse link pode ver os detalhes e repassá-los. A página pública sem a chave mostra a ilustração e o mistério.
+A família pode copiar um dos dois links gerados na pasta local `.private/`.
 
-O navegador usa a chave do fragmento para abrir os dados da festa com Web Crypto (AES-GCM). O fragmento não faz parte da requisição ao GitHub Pages. O número e o endereço entram nos links do WhatsApp e do Google Maps quando o convite é aberto. Cada serviço recebe os dados do seu link ao ser acionado. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
+- **Com desafio** · `convite.txt` termina em `#dados=…`. A data, o endereço, os botões, os nomes das ruas e a marca do destino aparecem quando a pessoa resolve o caso. Jogar de novo volta a ocultá-los.
+- **Direto** · `convite-direto.txt` acrescenta `&mostrarDados=TRUE`. Os detalhes aparecem imediatamente e o jogo continua disponível.
+
+O primeiro parâmetro, `dados`, é um JSON em UTF-8 codificado em Base64URL. Ele inclui a data, o horário, o local, o endereço completo e o telefone. Se houver uma planta ilustrada, o campo `planta` traz a chave para abri-la na página. Assim, o desenho fica fora do link. O segundo parâmetro, `mostrarDados`, é opcional. Só o valor `TRUE` pula o desafio, com qualquer combinação de maiúsculas e minúsculas. Sem dados válidos, a página não exibe os detalhes.
+
+**Compartilhe os links só com os convidados.** Os parâmetros ficam após o `#`, fora da requisição ao GitHub Pages. Base64 é reversível. Quem recebe o link pode ler, alterar ou repassar os dados e pular o desafio. O WhatsApp e o Google Maps só são abertos ao tocar nos respectivos botões. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
+
+Os links antigos com a chave logo após o `#` continuam funcionando, inclusive com `?mostrarDados=TRUE` antes do fragmento. Eles leem os dados e a planta do lacre da página com Web Crypto (AES-GCM).
 
 ## Atualizar os dados
 
-Use Node.js 22 ou mais recente. O diretório local `.private/` está no `.gitignore`. Mantenha uma cópia do link e do arquivo da festa em local privado.
+Use Node.js 22.7 ou mais recente. O diretório local `.private/` está no `.gitignore`. Guarde uma cópia privada do arquivo da festa e da chave original.
 
 1. Em `.private/festa.json`, preencha como texto os campos `data` (AAAA-MM-DD), `hora` (HH:MM), `local`, `rua` com o número, `bairro`, `cidade`, `uf`, `cep` (00000-000) e `telefone` (55, DDD e número, só dígitos).
-2. Mantenha o endereço completo em `.private/link.txt`. Em um novo clone, recupere-o da cópia privada. O script se recusa a trocar a chave de um convite já publicado se o link estiver ausente.
-3. Execute `node scripts/selar.mjs`. Ele atualiza o atributo `data-lacre` em [docs/index.html](docs/index.html) e mantém o link dos convidados.
-4. Execute `node --test` e confira as alterações antes de publicar. Deixe o conteúdo de `.private/` fora do Git.
+2. Preserve `.private/link.txt`, o link original com a chave do lacre. Em um novo clone, recupere-o da cópia privada.
+3. Execute `node scripts/selar.mjs`. O script gera os dois links e só atualiza o atributo `data-lacre` em [docs/index.html](docs/index.html) quando os dados da festa ou o mapa mudam.
+4. Execute `node --test` e confira as alterações antes de publicar. Se mudar algum dado codificado no link, envie aos convidados a nova versão. Cada link com `#dados=` conserva as informações da época em que foi gerado.
 
 ## Ilustração e mistério
 
@@ -25,8 +32,8 @@ O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da fe
 
 O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas`, `avenidas`, `acessos`, `trilhos`, `referencias` e `destino` em coordenadas inteiras do papel (comandos `M` e `Z`). Cada entrada de `rotulos` contém `[texto, x, y, rotação em graus, tamanho]`. A entrada do local corresponde à marca em `(760, 131)`. Se o endereço mudar, ajuste a planta ou remova o campo para manter apenas a ilustração de Londres e o link normal do Google Maps.
 
-[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`.
+[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. O evento `sofia:caso` comunica a solução, a restauração do caso resolvido e o reinício em `event.detail.resolvido`.
 
-Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação. O jogo é opcional e independente dos botões da festa.
+Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação.
 
 As fontes Alegreya, Alex Brush e UnifrakturMaguntia são servidas localmente com suas [licenças](docs/fonts/).
