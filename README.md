@@ -6,10 +6,12 @@
 
 A família pode copiar um dos dois links gerados na pasta local `.private/`. A parte pública `?v=livro` identifica a prévia com a capa de Sofia Holmes. Os links anteriores continuam abrindo o convite.
 
-- **Com desafio** · `convite.txt` termina em `#dados=…`. A data, o endereço, os botões, os nomes das ruas e a marca do destino aparecem quando a pessoa resolve o caso. A lupa permite rever o distintivo sem ocultar os dados.
+- **Com desafio** · `convite.txt` termina em `#dados=…`. O selo revela o distintivo. Ao tocar em “Ver os detalhes da entrega”, a pessoa vê “Entregue o distintivo à Sofia Holmes”, a data, o horário, o endereço, os botões e o destino no mapa. Se fechar o bilhete antes, pode retomá-lo pela lupa ou pelo selo.
 - **Direto** · `convite-direto.txt` acrescenta `&mostrarDados=TRUE`. Os detalhes aparecem imediatamente e o jogo continua disponível.
 
-O primeiro parâmetro do fragmento, `dados`, é um JSON em UTF-8 codificado em Base64URL. Ele inclui a data, o horário, o local, o endereço completo e o telefone. O campo opcional `planta` traz a chave para abrir a planta ilustrada e as dicas de presente no lacre da página. O desenho, os tamanhos e a lista de ideias ficam fora do link. O segundo parâmetro, `mostrarDados`, é opcional. Só o valor `TRUE` pula o desafio, com qualquer combinação de maiúsculas e minúsculas. Sem dados válidos, a página não exibe os detalhes.
+O primeiro parâmetro do fragmento, `dados`, é um JSON em UTF-8 codificado em Base64URL. Ele inclui a data, o horário, o local, o endereço completo e o telefone. O campo opcional `planta` traz a chave para abrir a planta ilustrada e as dicas de presente no lacre da página. O desenho, os tamanhos e a lista de ideias ficam fora do link. O segundo parâmetro, `mostrarDados`, é opcional. Só o valor `TRUE` pula o desafio, com qualquer combinação de maiúsculas e minúsculas.
+
+Sem dados válidos, a capa abre, as 11 gravuras ficam inativas e a carta orienta a pessoa a abrir o link completo. Usar apenas `mostrarDados=TRUE` mantém as gravuras inativas.
 
 **Compartilhe os links só com os convidados.** Os dados da festa ficam após o `#`, fora da requisição ao GitHub Pages. Base64 é reversível. Quem recebe o link pode ler, alterar ou repassar os dados e pular o desafio. O WhatsApp e o Google Maps só são abertos ao tocar nos respectivos botões. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
 
@@ -44,9 +46,9 @@ O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da fe
 
 O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas`, `avenidas`, `acessos`, `trilhos`, `referencias` e `destino` em coordenadas inteiras do papel (comandos `M` e `Z`). Cada entrada de `rotulos` contém `[texto, x, y, rotação em graus, tamanho]`. A entrada do local corresponde à marca em `(760, 131)`. Se o endereço mudar, ajuste a planta ou remova o campo para manter apenas a ilustração de Londres e o link normal do Google Maps.
 
-[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O relógio de bolso marca o horário do convite mesmo antes da solução. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento.
+[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O relógio de bolso marca o horário do convite mesmo antes da solução. Cada entrada do histórico guarda apenas o número da etapa em `history.state.pistaSofia`. Assim, a pessoa pode recarregar a página sem perder o progresso e abrir outro convite na mesma aba sem pular pistas.
 
-Ao começar ou retomar o caso, a lupa emite `sofia:iniciar`. Na primeira partida, o livro fornece em `event.detail.voo` a promessa que adia o bilhete até a borboleta pousar à direita. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. Ao resolver o caso ou restaurar a solução salva, o jogo emite `sofia:caso` com `event.detail.resolvido` igual a `true`.
+Ao carregar o convite, `sofia:pouso` posiciona a borboleta de acordo com a etapa salva. Ao iniciar o caso, a lupa emite `sofia:iniciar`. O livro fornece em `event.detail.voo` a promessa que adia o bilhete até a borboleta pousar à direita. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. No desafio, `sofia:caso` informa `event.detail.resolvido` como `false` ao encontrar o distintivo e `true` ao abrir os detalhes da entrega.
 
 Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação.
 

@@ -101,7 +101,7 @@ components:
 
 As flores, o jornal e o mapa ocupam as bordas do papel amarelado. No centro, o espaço livre dá destaque à moldura e à caligrafia.
 
-No modo com mistério, o carimbo “Confidencial” e o convite a resolver o caso ocupam o lugar dos detalhes e das placas. A carta e o mapa deixam o leitor descobrir por onde começar. O mapa ganha o carimbo “É aqui”, os nomes das ruas e o acesso ao Google Maps quando o caso é resolvido. O modo direto já abre a carta completa.
+No modo com mistério, o carimbo “Confidencial” e o convite a resolver o caso ocupam o lugar dos detalhes e das placas. Ao abrir os detalhes da entrega, o leitor vê o carimbo “É aqui”, os nomes das ruas e o acesso ao Google Maps. O modo direto já abre a carta completa. Sem um convite válido, as gravuras ficam inativas e a carta pede o link completo.
 
 **Traços principais**
 
@@ -123,7 +123,7 @@ O título acompanha a largura da folha. No bilhete, a pista acompanha a largura 
 
 O livro aberto permanece sobre a escrivaninha. A folha e a dobra cabem juntas na tela. Em uma folha, as gravuras ficam acima da carta. Em duas, ficam na página esquerda e a carta na direita. O livro usa duas páginas a partir de 480px em paisagem ou de 700px em qualquer orientação.
 
-As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta reserva a mesma posição para o título antes e depois de resolver o caso. A placa de confirmação ocupa uma linha inteira. A de endereço divide a linha seguinte com a de presente, se houver. As duas linhas ficam acima do envelope e das flores. Em folhas baixas, a data fica mais compacta. Em telas de até 34rem de altura e pelo menos 30rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
+As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. No fim do desafio, a frase “Entregue o distintivo à Sofia Holmes” aparece entre o título e a data. Em folhas curtas, a frase ocupa a linha do título. A placa de confirmação ocupa uma linha inteira. A de endereço divide a linha seguinte com a de presente, se houver. As duas linhas ficam acima do envelope e das flores. Em folhas baixas, a data fica mais compacta. Em telas de até 34rem de altura e pelo menos 30rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
 
 O envelope lacrado é uma gravura independente, inclinada e parcialmente cortada pelas bordas esquerda e inferior da página do convite. A cera fica no encontro das abas, com 30px de diâmetro na tela de 390px. Em espaços menores, toda a peça encolhe na mesma proporção. Ao examinar a carta, o leitor vê o envelope inteiro de frente.
 
@@ -133,7 +133,7 @@ Na primeira visita e a cada recarga, a primeira imagem é o livro fechado sobre 
 
 A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial.
 
-Antes da primeira pista, a borboleta pousa no aro da lupa e mexe as asas a cada cinco segundos. Tocar nela ou na lupa inicia o voo até a margem direita, acima do Big Ben. O bilhete abre ao fim do voo. Ao retomar a investigação, a borboleta já fica à direita. Com movimento reduzido, a abertura e a troca de posição são imediatas e as asas ficam paradas.
+Com um convite válido, a borboleta pousa no aro da lupa antes da primeira pista e mexe as asas a cada cinco segundos. Tocar nela ou na lupa inicia o voo até a margem direita, acima do Big Ben. O bilhete abre ao fim do voo. Ao retomar a investigação ou abrir o livro sem dados, a borboleta já fica à direita. Com movimento reduzido, a abertura e a troca de posição são imediatas e as asas ficam paradas.
 
 ## Elevation & Depth
 
@@ -149,7 +149,7 @@ As folhas têm cantos retos. As placas têm cantos ligeiramente arredondados e �
 - **Dica de presente.** O bilhete mostra o pacote, os dois tamanhos em colunas e a lista de ideias. Em telas baixas no modo paisagem, o pacote e o título vão para a esquerda dos detalhes.
 - **Gravura.** Um botão transparente envolve cada peça. A ilustração cresce sob o ponteiro e encolhe ao pressionar. O foco combina contorno vermelho e halo claro.
 - **Ampliação.** O diálogo reaproveita a gravura com outro enquadramento. Abre com foco em fechar e devolve o foco à peça de origem ao sair.
-- **Investigação.** A lupa inicia o jogo e mostra o número da pista. “Seguir a pista” fecha o bilhete para investigar a carta. Ao encontrar o selo, o leitor vê o distintivo e o botão “Devolver distintivo”. Uma miniatura em SVG (1,85rem) substitui o número na lupa e permite rever a conquista.
+- **Investigação.** A lupa inicia o jogo e mostra o número da pista. “Seguir a pista” fecha o bilhete para investigar a carta. Ao encontrar o selo, o leitor vê o distintivo. “Ver os detalhes da entrega” leva o foco à data e ao local. Fechar o bilhete mantém os dados em sigilo. Uma miniatura em SVG (1,85rem) substitui o número na lupa e permite rever a conquista. No modo direto, o botão final diz “Voltar ao convite”.
 
 ## Do's and Don'ts
 

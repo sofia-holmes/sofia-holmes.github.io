@@ -46,7 +46,6 @@
         invitation.prepend(desk.querySelector('.capa'))
         invitation.removeAttribute('aria-hidden')
         invitation.querySelector('.carta').inert = false
-        for (const button of invitation.querySelectorAll('.objeto')) button.disabled = false
         fallback.append(invitation)
         desk.remove()
       }
@@ -70,7 +69,6 @@
   const reading = () => desk.dataset.estado === 'aberto'
   const sheen = find('.luz-na-capa')
   const artwork = invitation.querySelector('.capa')
-  const objects = invitation.querySelectorAll('button[data-objeto]')
   const letter = invitation.querySelector('.carta')
   const butterfly = artwork.querySelector('.p-borboleta')
   const lens = artwork.querySelector('.p-lupa')
@@ -176,14 +174,25 @@
     departure = null
   }
 
-  // O mesmo desenho que veio da capa fica no aro até o início do caso.
+  // Ao trocar de convite, a borboleta só pousa na lupa se houver um caso novo.
+  lens.addEventListener('sofia:pouso', event => {
+    land()
+    if (event.detail.naLupa) desk.dataset.pouso = 'lupa'
+    const parent = event.detail.naLupa && reading() ? perch : flight
+    if (insect.parentNode !== parent) parent.append(insect)
+    if (!motion) position(pos)
+  })
+
   lens.addEventListener('sofia:iniciar', event => {
     if (insect.parentNode === perch) flight.append(insect)
-    if (event.detail.restaurado || reduce.matches) return land()
+    if (reduce.matches) return land()
     desk.dataset.pouso = 'voando'
-    departure = animate([[flight, fromLens], ...wings], 0, 1, 780)
-    event.detail.voo = Promise.allSettled(departure.map(track => track.finished)).then(land)
-  }, { once: true })
+    const tracks = animate([[flight, fromLens], ...wings], 0, 1, 780)
+    departure = tracks
+    event.detail.voo = Promise.allSettled(tracks.map(track => track.finished)).then(() => {
+      if (tracks === departure) land()
+    })
+  })
 
   function position(p) {
     pos = p
@@ -239,9 +248,8 @@
   }
 
   function live(open) {
-    // Aplicar inert ao livro inteiro recalcula também as árvores SVG na hora
-    // do pouso. Desative só os botões das gravuras e a seção com os links.
-    for (const button of objects) button.disabled = !open
+    // As gravuras dependem também da validação do convite em examinar.js.
+    desk.dispatchEvent(new Event('sofia:leitura'))
     letter.inert = !open
     leather.disabled = open
     invitation.setAttribute('aria-hidden', String(!open))
@@ -264,7 +272,10 @@
     desk.dataset.estado = goal ? 'aberto' : 'fechado'
     if (goal && desk.dataset.pouso === 'lupa') perch.append(insect)
     live(Boolean(goal))
-    if (byKey) (goal ? artwork.querySelector('.p-jornal') : leather).focus({ preventScroll: true })
+    if (byKey) {
+      const first = goal ? artwork.querySelector('.p-jornal:enabled') || letter.querySelector('#recado') : leather
+      first.focus({ preventScroll: true })
+    }
   }
 
   function travel(goal, byKey = false) {
