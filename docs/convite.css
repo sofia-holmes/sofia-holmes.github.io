@@ -272,8 +272,23 @@ h1 {
 
 @media (min-width: 29.01rem) {
   body {
+    position: relative;
+    isolation: isolate;
     padding-block: 4vh;
-    background: #122512 url("assets/escrivaninha.webp") center / 100% 100% no-repeat;
+    /* A foto 16:10 cobre pelo menos 60% da largura, mesmo em monitores ultralargos. */
+    background: #122512 url("assets/escrivaninha.webp") left center / auto max(100%, 37.5vw) no-repeat;
+  }
+  /* Cada borda mantém a proporção da foto. Só o couro atrás da carta se sobrepõe. */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: inherit;
+    background-position: right center;
+    -webkit-mask-image: linear-gradient(to right, transparent 47%, #000 53%);
+    mask-image: linear-gradient(to right, transparent 47%, #000 53%);
   }
   .convite { box-shadow: 0 3px 6px #130b0299, 0 17px 31px #100d03a6; }
 }
