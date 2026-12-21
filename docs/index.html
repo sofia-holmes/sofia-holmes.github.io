@@ -81,6 +81,12 @@
         <h1 id="titulo">Aniversário da Sofia</h1>
         <p id="recado" role="status">Para ver os detalhes da festa e confirmar presença, abra o link completo que recebeu da família da Sofia.</p>
         <noscript><p>Ative o JavaScript no navegador para abrir o convite.</p></noscript>
+        <div id="sigilo" hidden>
+          <strong>Confidencial</strong>
+          <p>Resolva o caso para descobrir quando e onde será a festa.</p>
+          <svg viewBox="320 396 410 44" aria-hidden="true"><use href="#chamada"/></svg>
+          <p>Examine a lupa para encontrar a pista.</p>
+        </div>
         <div id="detalhes" hidden>
           <time id="data">
             <span class="quando" aria-hidden="true">
@@ -131,7 +137,7 @@
           </article>
           <div id="rota" hidden>
             <p id="endereco-mapa"></p>
-            <a class="acao mapa" id="abrir-mapa" rel="noreferrer">
+            <a class="acao mapa" id="abrir-mapa" rel="noreferrer" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
                 <circle cx="12" cy="10" r="2.8"/>
@@ -1044,17 +1050,19 @@
             <g id="rotulos-mapa" text-anchor="middle" font-weight="700" fill="#311c0e" paint-order="stroke"
                stroke="#fce2ad" stroke-width="4.3" stroke-linejoin="round"/>
             <use href="#rosa-dos-ventos" transform="translate(988 257)"/>
-            <g fill="#9c2219" stroke="#9c2219" transform="rotate(-10 630 105)">
-              <rect x="560" y="77" width="140" height="56" stroke-width="5" fill="#f6ce91" fill-opacity=".77"/>
-              <rect x="565" y="82" width="130" height="46" stroke-width="1.5" fill="none"/>
-              <text x="630" y="116" font-weight="700" font-size="33" text-anchor="middle" textLength="110" lengthAdjust="spacingAndGlyphs">É AQUI</text>
-            </g>
-            <g fill="none" stroke="#972116" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M669 131Q695 153 735 137M723 133 736 137 728 147" stroke-width="3.8"/>
-              <g transform="translate(760 131)">
-                <path d="M-6-18C13-25 28-6 16 10S-14 21-18 6C-25-13-1-26 12-18" stroke="#ffdfad" stroke-width="7" fill="#ffdfad" fill-opacity=".7"/>
-                <path d="M-6-18C13-25 28-6 16 10S-14 21-18 6C-25-13-1-26 12-18" stroke-width="3.3"/>
-                <path d="M-10-8Q-2-3 9 9M-8 11Q-2 1 9-10" stroke-width="5.8"/>
+            <g id="marca-destino" display="none">
+              <g fill="#9c2219" stroke="#9c2219" transform="rotate(-10 630 105)">
+                <rect x="560" y="77" width="140" height="56" stroke-width="5" fill="#f6ce91" fill-opacity=".77"/>
+                <rect x="565" y="82" width="130" height="46" stroke-width="1.5" fill="none"/>
+                <text x="630" y="116" font-weight="700" font-size="33" text-anchor="middle" textLength="110" lengthAdjust="spacingAndGlyphs">É AQUI</text>
+              </g>
+              <g fill="none" stroke="#972116" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M669 131Q695 153 735 137M723 133 736 137 728 147" stroke-width="3.8"/>
+                <g transform="translate(760 131)">
+                  <path d="M-6-18C13-25 28-6 16 10S-14 21-18 6C-25-13-1-26 12-18" stroke="#ffdfad" stroke-width="7" fill="#ffdfad" fill-opacity=".7"/>
+                  <path d="M-6-18C13-25 28-6 16 10S-14 21-18 6C-25-13-1-26 12-18" stroke-width="3.3"/>
+                  <path d="M-10-8Q-2-3 9 9M-8 11Q-2 1 9-10" stroke-width="5.8"/>
+                </g>
               </g>
             </g>
             <use href="#recorte-mapa" fill="url(#fibra)"/>

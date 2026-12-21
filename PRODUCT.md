@@ -11,7 +11,7 @@ Convidados que recebem o convite no celular e querem saber quando e onde será a
 
 ## Product Purpose
 
-O convite apresenta o aniversário da Sofia, abre uma conversa no WhatsApp com a confirmação já escrita e permite encontrar o salão no Google Maps. O convidado decide quando enviar a mensagem. Quem examina a lupa descobre um jogo opcional de três charadas nas ilustrações.
+O convite apresenta o aniversário da Sofia, abre uma conversa no WhatsApp com a confirmação já escrita e permite encontrar o salão no Google Maps. O convidado decide quando enviar a mensagem. A família escolhe um link que exibe os dados de imediato ou convida a resolver três charadas para revelá-los.
 
 ## Capabilities and Constraints
 

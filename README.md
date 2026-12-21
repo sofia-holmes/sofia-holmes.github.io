@@ -4,7 +4,12 @@
 
 ## Compartilhar com os convidados
 
-A família envia o endereço completo que está em `.private/link.txt`, incluindo o trecho após `#`. Quem possui esse link pode ver os detalhes e repassá-los. A página pública sem a chave mostra a ilustração e o mistério.
+A família escolhe como abrir o convite inserindo o parâmetro antes do `#` no endereço de `.private/link.txt`. Mantenha o trecho depois de `#` intacto.
+
+- `?mostrarDados=TRUE` exibe os detalhes e os botões de imediato. O jogo continua disponível.
+- `?mostrarDados=FALSE` libera os dados ao resolver o caso. Até lá, o mapa mostra apenas o traçado, sem nomes nem marcação do destino. Ao escolher “Jogar de novo”, os detalhes voltam a ficar ocultos.
+
+O modo com mistério é o padrão quando o parâmetro está ausente ou é inválido. O valor aceita maiúsculas e minúsculas. Qualquer pessoa com o link pode mudar o modo e repassar o convite. Ambos exigem a chave válida. Sem ela, a página pública mostra a ilustração e o mistério.
 
 O navegador usa a chave do fragmento para abrir os dados da festa com Web Crypto (AES-GCM). O fragmento não faz parte da requisição ao GitHub Pages. O número e o endereço entram nos links do WhatsApp e do Google Maps quando o convite é aberto. Cada serviço recebe os dados do seu link ao ser acionado. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
 
@@ -25,8 +30,8 @@ O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da fe
 
 O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas`, `avenidas`, `acessos`, `trilhos`, `referencias` e `destino` em coordenadas inteiras do papel (comandos `M` e `Z`). Cada entrada de `rotulos` contém `[texto, x, y, rotação em graus, tamanho]`. A entrada do local corresponde à marca em `(760, 131)`. Se o endereço mudar, ajuste a planta ou remova o campo para manter apenas a ilustração de Londres e o link normal do Google Maps.
 
-[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`.
+[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. O evento `sofia:caso` comunica a solução, a restauração do caso resolvido e o reinício em `event.detail.resolvido`.
 
-Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação. O jogo é opcional e independente dos botões da festa.
+Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação.
 
 As fontes Alegreya, Alex Brush e UnifrakturMaguntia são servidas localmente com suas [licenças](docs/fonts/).
