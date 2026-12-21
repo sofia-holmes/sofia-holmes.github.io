@@ -1,4 +1,4 @@
-(() => {
+;(() => {
   'use strict'
 
   const invitation = document.querySelector('main.convite')
@@ -25,6 +25,9 @@
   const shadow = find('.sombra-capa')
   const returnButton = find('.voltar-capa')
   const flight = find('.voo')
+  const wings = find('.asas')
+  const doc = document.documentElement
+  const reading = () => desk.dataset.estado === 'aberto'
   const sheen = find('.luz-na-capa')
   const glint = find('.reflexo-metal')
   const artwork = invitation.querySelector('.capa')
@@ -55,11 +58,13 @@
     if (butterfly.parentElement === flight) return
     butterfly.replaceWith(slot)
     butterfly.inert = true
+    butterfly.append(wings)
     flight.append(butterfly)
   }
 
   function land() {
     if (!slot.isConnected) return
+    wings.remove()
     slot.replaceWith(butterfly)
     butterfly.removeAttribute('style')
     butterfly.inert = false
@@ -148,7 +153,6 @@
     const focus = document.activeElement
     if (wide.matches && artwork.parentNode !== inner) inner.append(artwork)
     if (!wide.matches && artwork.parentNode !== invitation) invitation.prepend(artwork)
-    const resting = butterfly.parentNode !== flight
     leavePage()
     pageWidth = invitation.offsetWidth
     const height = volume.offsetHeight
@@ -158,7 +162,7 @@
     baseAngle = wide.matches ? -6.7 : -5.2
     // A carta com o endereço ocupa mais linhas. Reserve espaço para o canto
     // que avança em perspectiva, inclusive em telas estreitas.
-    const widthLimit = wide.matches ? 0.962 : 0.835 - 0.054 * clamp((height / pageWidth - 1.72) / 0.5)
+    const widthLimit = wide.matches ? 0.85 : 0.835 - 0.054 * clamp((height / pageWidth - 1.72) / 0.5)
     baseScale = Math.min(widthLimit, Math.max(0.51, (room * 0.85) / height))
     baseY = embedded || room === height ? 0 : Math.min(0, (room - surface.offsetHeight) * 0.5 + 11)
     const parent = surface.getBoundingClientRect()
@@ -171,17 +175,21 @@
     butterfly.style.width = end.w + 'px'
     butterfly.style.height = end.h + 'px'
     position(pos)
-    if (resting && pos === 1) land()
     if (focus && focus !== document.body && focus.isConnected && focus !== document.activeElement) {
       focus.focus({ preventScroll: true })
     }
   }
 
   function updateSize() {
-    if (queuedLayout) return
+    if (reading() || queuedLayout) return
     queuedLayout = requestAnimationFrame(() => {
+      if (reading()) {
+        queuedLayout = 0
+        return
+      }
       if (
-        lastDimensions === [volume.offsetWidth, volume.offsetHeight, window.innerHeight, wide.matches].join('/')
+        lastDimensions ===
+        [volume.offsetWidth, volume.offsetHeight, window.innerHeight, wide.matches].join('/')
       ) {
         queuedLayout = 0
         return
@@ -199,8 +207,7 @@
 
   function live(open) {
     invitation.inert = !open
-    inner.inert = !open
-    inner.setAttribute('aria-hidden', String(!wide.matches || !open))
+    inner.inert = true
     leather.setAttribute('aria-expanded', String(open))
     leather.tabIndex = open ? -1 : 0
     returnButton.hidden = !open
@@ -213,32 +220,126 @@
     for (const t of active.tracks) t.cancel()
   }
 
-  function settle(goal, byKey) {
+  // A carta publicada participa da virada. Antes de exibi-la fora da capa,
+  // medimos a ilustração e o texto para manter a posição na passagem de um layout ao outro.
+  const paperParts = () => [
+    artwork.querySelector('.cena'),
+    artwork.querySelector('.dedicatoria'),
+    ...invitation.querySelector('.carta').children,
+  ]
+  let fitting = []
+
+  function cancelFit() {
+    for (const track of fitting) track.cancel()
+    fitting = []
+  }
+
+  function spreadBox() {
+    const page = invitation.getBoundingClientRect()
+    const left = wide.matches ? inner.getBoundingClientRect().left : page.left
+    return { left, top: page.top, width: page.right - left, height: page.height }
+  }
+
+  function spreadBounds() {
+    return {
+      page: spreadBox(),
+      pieces: paperParts().map((el) => ({ el, before: el.getBoundingClientRect() })),
+    }
+  }
+
+  function fitPaper(previous) {
+    const next = invitation.getBoundingClientRect()
+    const old = previous.page
+    if (!next.width || !next.height || !old.width || !old.height) return
+    const sx = old.width / next.width,
+      sy = old.height / next.height
+    const pieces = previous.pieces.map(({ el, before }) => ({
+      el,
+      before,
+      after: el.getBoundingClientRect(),
+    }))
+    slide(invitation, old.left - next.left, old.top - next.top, sx, sy)
+    // A imagem e as letras conservam as proporções durante a expansão do papel.
+    for (const { el, before: a, after: b } of pieces) {
+      if (!a.width || !a.height || !b.width || !b.height) continue
+      const ratio = a.width / b.width
+      const x = (a.left - old.left) / sx - (b.left - next.left)
+      const y = (a.top - old.top) / sy - (b.top - next.top)
+      slide(el, x, y, ratio / sx, ratio / sy)
+    }
+  }
+
+  function slide(el, x, y, w, h) {
+    const track = el.animate(
+      [
+        {
+          transformOrigin: '0 0',
+          transform: 'translate(' + x + 'px,' + y + 'px) scale(' + w + ',' + h + ')',
+        },
+        { transformOrigin: '0 0', transform: 'translate(0,0) scale(1,1)' },
+      ],
+      { duration: 470, easing: 'cubic-bezier(.23,.63,.25,1)' },
+    )
+    fitting.push(track)
+  }
+
+  // Ao fechar, partir do tamanho e da rolagem reais da carta, mesmo se a
+  // pessoa já tiver descoberto os dados ou girado o aparelho.
+  function foldPaper(old) {
+    const next = spreadBox()
+    if (!next.width || !next.height) return
+    const sx = old.width / next.width,
+      sy = old.height / next.height
+    const layers = [find('.espaco'), flight].map((el) => ({ el, box: el.getBoundingClientRect() }))
+    for (const { el, box } of layers) {
+      const x = old.left - next.left + (box.left - next.left) * (sx - 1)
+      const y = old.top - next.top + (box.top - next.top) * (sy - 1)
+      slide(el, x, y, sx, sy)
+    }
+  }
+
+  function openPaper(animate) {
+    const previous = animate && !reduce.matches ? spreadBounds() : null
+    if (artwork.parentNode !== invitation) invitation.prepend(artwork)
+    land()
+    desk.before(invitation)
+    desk.dataset.estado = 'aberto'
+    doc.classList.remove('com-livro')
+    doc.classList.add('lendo-convite')
+    if (previous) fitPaper(previous)
+  }
+
+  function bindPaper() {
+    cancelFit()
+    desk.dataset.estado = 'fechado'
+    doc.classList.remove('lendo-convite')
+    doc.classList.add('com-livro')
+    volume.prepend(invitation)
+    measure()
+    live(false)
+  }
+
+  function settle(goal, byKey, animate = true) {
     position(goal)
     stop()
     target = goal
-    desk.dataset.estado = goal ? 'aberto' : 'fechado'
+    if (goal) openPaper(animate)
+    else desk.dataset.estado = 'fechado'
     live(Boolean(goal))
-    if (goal) land()
     if (byKey) (goal ? artwork.querySelector('.p-jornal') : leather).focus({ preventScroll: true })
   }
 
   function travel(goal, byKey = false) {
     stop()
     target = goal
-    if (butterfly.parentElement !== flight) {
-      leavePage()
-      measure()
-    }
     const distance = Math.abs(goal - pos)
     if (reduce.matches || distance < 0.002) {
       settle(goal, byKey)
       return
     }
-    if (!goal) live(false)
     desk.dataset.estado = 'virando'
     const from = pos,
-      duration = (goal ? 2090 : 1510) * Math.pow(distance, 0.78)
+      duration = (goal ? 1860 : 1510) * Math.pow(distance, 0.78)
     // O navegador interpola apenas transformações e opacidade. O texto e os SVGs
     // permanecem nas páginas, com o mesmo conteúdo e os mesmos eventos de toque.
     const values = Array.from({ length: 25 }, (_, i) => mix(from, goal, smooth(i / 24)))
@@ -252,7 +353,14 @@
   function begin(e) {
     if (!e.isPrimary || e.button !== 0 || drag || motion || target) return
     ignoreClick = false
-    drag = { pointer: e.pointerId, x: e.clientX, current: e.clientX, time: e.timeStamp, moved: false, speed: 0 }
+    drag = {
+      pointer: e.pointerId,
+      x: e.clientX,
+      current: e.clientX,
+      time: e.timeStamp,
+      moved: false,
+      speed: 0,
+    }
     leather.setPointerCapture(e.pointerId)
   }
   function pointer(e) {
@@ -301,49 +409,32 @@
     if (!motion && !target && (!ignoreClick || !e.detail)) travel(1, !e.detail)
   })
   returnButton.addEventListener('click', (e) => {
-    if (motion) return
-    if (surface.getBoundingClientRect().top < 0 && !document.documentElement.hasAttribute('data-amostra')) {
-      surface.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'instant' : 'smooth' })
-    }
+    if (motion || !reading()) return
+    const old = invitation.getBoundingClientRect()
+    window.scrollTo(0, 0)
+    bindPaper()
+    if (!reduce.matches) foldPaper(old)
     travel(0, !e.detail)
   })
   reduce.addEventListener('change', () => {
-    if (reduce.matches && motion) settle(target, motion.byKey)
+    if (reduce.matches) {
+      cancelFit()
+      if (motion) settle(target, motion.byKey, false)
+    }
   })
-  window.addEventListener('resize', updateSize)
-  wide.addEventListener('change', () => {
-    live(!motion && target === 1)
+  window.addEventListener('resize', () => {
+    cancelFit()
     updateSize()
   })
+  wide.addEventListener('change', updateSize)
   window.addEventListener('beforeprint', () => {
     drag = null
-    settle(1, false)
+    cancelFit()
+    if (!reading()) settle(1, false, false)
   })
 
-  invitation.before(desk)
-  volume.prepend(invitation)
-  document.documentElement.classList.add('com-livro')
-  // Em renderizadores sem aceleração a primeira composição pode levar segundos.
-  // Nesse caso, preserve o gesto e a perspectiva e dispense os efeitos contínuos.
-  const started = performance.now()
-  measure()
-  if (performance.now() - started > 2100) {
-    desk.classList.add('leve')
-    // Mesmo sem animações contínuas, as asas acompanham o arco de cada virada.
-    for (const [wing, side] of [
-      ['.asa-e', 1],
-      ['.asa-d', -1],
-    ]) {
-      parts.push([
-        butterfly.querySelector(wing),
-        (p) => {
-          const angle = 6 + 60 * Math.sin(4 * Math.PI * p) ** 2
-          return { transform: 'rotateY(' + side * angle + 'deg) scaleX(' + side + ')' }
-        },
-      ])
-    }
-  }
-  live(false)
+  invitation.after(desk)
+  bindPaper()
   const observer = new ResizeObserver(updateSize)
   observer.observe(volume)
   document.fonts.ready.then(updateSize)

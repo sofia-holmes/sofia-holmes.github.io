@@ -10,6 +10,8 @@ test('a abertura usa a própria carta e preserva os objetos do caso em uma únic
   const letter = page.match(/<main class="convite"[^>]*>([\s\S]*?)<\/main>/)?.[1]
   const cover = page.match(/<template id="encadernacao">([\s\S]*?)<\/template>/)?.[1]
   assert.ok(letter && cover)
+  assert.doesNotMatch(letter, /class="(?:mesa|voltar-capa|encadernado|asas|voo)\b/)
+  assert.match(cover, /class="asas"/)
   assert.equal(letter.match(/<button [^>]*data-objeto=/g)?.length, 10)
   assert.equal(page.match(/<button [^>]*data-objeto="borboleta"/g)?.length, 1)
   assert.doesNotMatch(cover, /data-objeto|#distintivo|data-lacre|id="detalhes"/)

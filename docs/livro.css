@@ -66,12 +66,13 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .mesa .capa { background: none; }
 .mesa .carta { align-self: stretch; padding-bottom: 22%; }
 .mesa .carta h1 { margin: 0; font-weight: 400; }
+.mesa .carta p { line-height: 1.25; }
 .mesa #sigilo { margin: 3.7% auto; font-size: clamp(1rem,5cqw,1.5rem); }
 .mesa #sigilo strong { margin-bottom: 5.5%; }
 .mesa #sigilo svg { margin: 4% auto; }
 .mesa #recado { margin: 4% auto 6%; }
 .mesa .dedicatoria { display: none; }
-.asas,.mesa .p-borboleta .peca { display:none; }
+.mesa .voo .peca { display:none; }
 .folhas, .sombra-capa, .prancha { position: absolute; left: var(--lado); right: 0; top: 0; bottom: 0; }
 .folhas, .corte { pointer-events: none; }
 .folhas {
@@ -230,12 +231,10 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .pouso { top: 29%; left: 79%; width: 19%; aspect-ratio: .98; }
 .voo { position:absolute; inset:0; z-index:5; pointer-events:none; }
 .voo .p-borboleta { position:absolute; display:block; cursor:default; pointer-events:none; transform-origin:55% 65%; }
-.mesa[data-estado="aberto"] .guarda { pointer-events: auto; }
-.mesa[data-estado="aberto"] .encadernado { pointer-events:none; }
 .mesa[data-estado="arrastando"] .encadernado { cursor: grabbing; }
-.mesa:not([data-estado="aberto"]) .convite { pointer-events:none; }
+.mesa .convite { pointer-events:none; }
 .voltar-capa {
-  position:absolute; bottom: 12px; left:50%; transform: translateX(-50%); cursor:pointer;
+  position:absolute; bottom: 8px; left:50%; transform: translateX(-50%); cursor:pointer;
   display: flex; align-items:center; justify-content:center; font: 600 16px "Alegreya",serif;
   gap:.52em;padding:.45em 1.1em; color:#ffebbb; min-height:44px;
   background:transparent; border:0; text-shadow:0 1px 2px #000;
@@ -269,11 +268,10 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   .mesa .dedicatoria p:last-child { font-size:4.4cqw; }
   .mesa .guarda { color: var(--tinta); }
   .prancha { right:-.9%; }
-  .mesa .tampo { padding: clamp(26px, 4svh, 55px) 0 clamp(67px, 10svh, 88px); }
+  .mesa .tampo { padding: 26px 0 67px; }
 }
 @media print {
-  .tampo { min-height:0; background:none; padding:0; }
-  .voltar-capa, .encadernado, .voo, .sombra-capa {display:none}
+  .mesa {display:none}
 }
 
 /* A frente reflete a luz junto à posição do toque. O bisel recebe um segundo reflexo. */
@@ -309,15 +307,15 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   .mesa .asa-e { animation: abrir-esquerda 4.6s ease-in-out infinite; }
   .mesa .asa-d { animation: abrir-direita 4.6s ease-in-out infinite; }
   .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa,
-  .mesa[data-estado=aberto] .p-borboleta:hover .asa {
+  .mesa .voo .p-borboleta:hover .asa {
     animation-duration: .27s;
     animation-direction: alternate;
     animation-timing-function: ease-in-out;
   }
   .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa-e,
-  .mesa[data-estado=aberto] .p-borboleta:hover .asa-e {animation-name: bater-esquerda;}
+  .mesa .voo .p-borboleta:hover .asa-e {animation-name: bater-esquerda;}
   .mesa:is([data-estado=virando],[data-estado=arrastando]) .asa-d,
-  .mesa[data-estado=aberto] .p-borboleta:hover .asa-d {animation-name: bater-direita;}
+  .mesa .voo .p-borboleta:hover .asa-d {animation-name: bater-direita;}
   .asa, .volume, .prancha, .sombra-capa, .voo .p-borboleta, .luz-na-capa { will-change: transform; }
   .luz-na-capa { transition:transform .12s linear; }
   @keyframes passar-luz {
@@ -350,25 +348,14 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   .mesa .tampo { padding-bottom:76px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .com-livro:has(.mesa:not(.leve)[data-estado="aberto"]) #ponteiros > path { animation: segundos 60s steps(60) infinite; }
-  @keyframes segundos { to { transform: rotate(360deg); } }
-}
-
-/* A virada e o voo continuam disponíveis quando a composição inicial foi lenta.
-   Os efeitos em repouso e as sombras desfocadas deixam de disputar a pintura. */
-.mesa.leve *, .mesa.leve *::before, .mesa.leve *::after {
-  animation: none !important;
-  transition: none !important;
-  box-shadow: none !important;
-  mix-blend-mode: normal !important;
-}
-.mesa.leve .couro::before { opacity: .28; }
-.mesa.leve .folhas::before {
-  content: "";
+/* A capa sai do fluxo na última parte da virada. O convite volta a ocupar
+   a janela com a folha de estilos original, inclusive depois de resolver o caso. */
+html.lendo-convite body { position: relative; }
+.mesa[data-estado="aberto"] {
   position: absolute;
-  inset: 5px -7% -7% -3%;
-  background: linear-gradient(to right, transparent, #070301bb 5%, #070301c9 94%, transparent);
-  mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  left: 0;
+  top: 100%;
+  height: 60px;
+  background: #122512;
 }
-.mesa.leve .guarda { border: 3px solid #0b2522; }
+.mesa[data-estado="aberto"] .tampo { display: none; }
