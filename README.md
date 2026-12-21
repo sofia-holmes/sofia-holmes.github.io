@@ -38,6 +38,8 @@ O HTML guarda a carta em um elemento `details` fechado. O [script do livro](docs
 
 O topo é composto por desenhos SVG, com as matrizes em `svg.gravuras` na própria página para que o WebKit também resolva as tintas, máscaras e recortes. Cada botão `data-objeto` referencia um desenho por ID e usa `data-quadro` para enquadrá-lo na ampliação. A [capa do livro](docs/assets/capa-sofia-holmes.jpg) aparece nos metadados de compartilhamento.
 
+A carta lacrada no rodapé também abre ampliada. A gravura reúne duas peças renderizadas no Blender, o [envelope](docs/assets/envelope.webp) e o [lacre](docs/assets/lacre.webp). A cera acompanha a aba quando a carta muda de escala. O selo postal permanece uma peça distinta da investigação.
+
 O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da festa substitui o mapa de Londres. O traçado foi adaptado de dados © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright), sob a ODbL. O desenho é carregado localmente, sem consultar um serviço de mapas. A leitura do jornal e a consulta ao local preservam a pista atual.
 
 O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas`, `avenidas`, `acessos`, `trilhos`, `referencias` e `destino` em coordenadas inteiras do papel (comandos `M` e `Z`). Cada entrada de `rotulos` contém `[texto, x, y, rotação em graus, tamanho]`. A entrada do local corresponde à marca em `(760, 131)`. Se o endereço mudar, ajuste a planta ou remova o campo para manter apenas a ilustração de Londres e o link normal do Google Maps.

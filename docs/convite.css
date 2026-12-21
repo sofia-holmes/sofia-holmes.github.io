@@ -72,6 +72,8 @@ body > main { width: 100%; }
 .capa-simples summary:focus-visible { outline: 3px solid var(--marfim); outline-offset: -5px; }
 
 .convite {
+  --altura-papel: max(70%, 151cqw);
+  --rodape: 27.5cqw;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -88,10 +90,24 @@ body > main { width: 100%; }
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: max(70%, 151cqw);
+  height: var(--altura-papel);
   max-height: 100%;
   z-index: -1;
-  background: url("assets/papel.webp") bottom center / 100% 100% no-repeat;
+  pointer-events: none;
+  background: url("assets/papel.webp") center / 100% 100% no-repeat;
+}
+
+/* A cera ocupa 200 das 900 unidades do recorte. As bordas da folha
+   cortam a carta só no rodapé, preservando a gravura inteira no exame. */
+.convite .p-envelope {
+  --diametro-lacre: 30px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(var(--diametro-lacre) * 4.5, 41%, var(--rodape) * 1.37);
+  aspect-ratio: 900 / 640;
+  min-height: 44px;
+  overflow: hidden;
 }
 
 /* Cada desenho ocupa sua própria célula, com os contornos livres sobre a margem. */
@@ -134,7 +150,7 @@ body > main { width: 100%; }
 .carta {
   position: relative;
   container-type: inline-size;
-  padding-bottom: 23%;
+  padding-bottom: var(--rodape);
 }
 
 h1 {
@@ -333,14 +349,13 @@ h1 {
     width: min(84vw, max(44rem, 119svh), 72rem);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .convite::before { display: none; }
-  .convite::after {
-    content: "";
-    position: absolute;
+  .capa-simples .convite::before {
     inset: 0 47.5%;
+    height: auto;
+    z-index: 1;
     background: linear-gradient(90deg, transparent, #481f002c 40%, #36160078 49%, #34190096 50%, #fff5df4d 53%, transparent);
-    pointer-events: none;
   }
+  .capa-simples .p-envelope { left: 50%; --rodape: 12.5cqw; }
   .capa {
     container-type: inline-size;
     background: url("assets/papel.webp") center 10% / 125% 155%;

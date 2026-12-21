@@ -130,6 +130,8 @@ O livro aberto permanece sobre a escrivaninha. A folha e a dobra cabem juntas na
 
 As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta reserva a mesma posição para o título antes e depois de resolver o caso. A placa de confirmação ocupa uma linha inteira. A de endereço divide a linha seguinte com a de presente, se houver. As duas linhas ficam acima do envelope e das flores. Em folhas baixas, a data fica mais compacta. Em telas de até 34rem de altura e pelo menos 30rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
 
+O envelope lacrado é uma gravura independente, inclinada e parcialmente cortada pelas bordas esquerda e inferior da página do convite. A cera fica no encontro das abas, com 30px de diâmetro na tela de 390px. Em espaços menores, toda a peça encolhe na mesma proporção. Ao examinar a carta, o leitor vê o envelope inteiro de frente.
+
 ## Movimento
 
 Na primeira visita e a cada recarga, a primeira imagem é o livro fechado sobre a mesa. A luz e as asas começam a se mover quando a capa aparece. A carta permanece guardada até a pessoa abrir o livro, inclusive na apresentação estática.

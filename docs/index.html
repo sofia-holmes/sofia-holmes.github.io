@@ -132,6 +132,9 @@
               </div>
             </div>
           </section>
+          <button type="button" class="objeto p-envelope" data-objeto="envelope" data-nome="Carta lacrada" data-quadro="0 0 1000 620" aria-label="Examinar a carta lacrada" aria-haspopup="dialog" aria-controls="exame">
+            <svg class="peca" viewBox="153.333 -150 900 640" aria-hidden="true"><use href="#envelope" transform="rotate(15 500 310)"/></svg>
+          </button>
         </article>
       </details>
     </main>
@@ -1195,6 +1198,17 @@
         </g>
         <g id="selo" filter="url(#sombra-folha)">
           <use href="#estampilha" transform="translate(138 854) rotate(-12)"/>
+        </g>
+        <g id="envelope">
+          <image href="assets/envelope.webp" width="1000" height="620" filter="url(#sombra-objeto)"/>
+          <g fill="none" stroke="#8e501e" opacity=".78">
+            <path d="M402 74H87Q260 196 421 319M598 74H913Q740 196 579 319" stroke-width="3"/>
+            <path d="M391 82H112L435 313M609 82H888L565 313" stroke-width="1.6"/>
+            <use href="#floreio" transform="translate(500 93) scale(1.35)" stroke="none"/>
+            <use href="#arabesco" transform="translate(479 98) rotate(9)"/>
+            <use href="#arabesco" transform="translate(521 98) rotate(-9) scale(-1 1)"/>
+          </g>
+          <image href="assets/lacre.webp" x="375" y="191.667" width="250" height="250"/>
         </g>
         <g id="emblema">
           <g fill="none" stroke="#894d1f" stroke-linejoin="round">

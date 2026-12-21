@@ -49,9 +49,17 @@ test('os objetos e as três pistas têm desenhos SVG locais e identificadores ú
   for (const [, ref] of page.matchAll(/(?:href="|url\()#([\w-]+)/g)) {
     assert.ok(unique.has(ref), 'Referência ausente no convite: ' + ref)
   }
-  assert.doesNotMatch(page, /<image\b|<img\b/i)
+  // Somente a carta combina as duas renderizações locais em uma gravura.
+  assert.doesNotMatch(page, /<img\b/i)
+  const layers = [...page.matchAll(/<image\b[^>]*?href="([^"]+)"/g)].map(match => match[1])
+  assert.deepEqual(layers, ['assets/envelope.webp', 'assets/lacre.webp'])
+  for (const layer of layers) {
+    const file = await readFile(new URL('../docs/' + layer, import.meta.url))
+    assert.equal(file.toString('ascii', 8, 12), 'WEBP')
+  }
   const objects = [...page.matchAll(/<button [^>]*data-objeto="([\w-]+)"/g)].map(match => match[1])
-  assert.equal(new Set(objects).size, 10)
+  assert.equal(new Set(objects).size, 11)
+  assert.ok(objects.includes('envelope'))
   assert.ok(objects.includes('lupa') && unique.has('distintivo'))
   const game = await readFile(new URL('../docs/examinar.js', import.meta.url), 'utf8')
   const answers = [...game.matchAll(/answer: '([\w-]+)'/g)].map(match => match[1])
