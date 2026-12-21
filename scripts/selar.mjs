@@ -80,7 +80,8 @@ if (!previous || JSON.stringify(previous.party) !== JSON.stringify(details)) {
 // A planta permanece no lacre para não levar milhares de caracteres ao WhatsApp.
 const { mapa, ...payload } = details
 if (mapa) payload.planta = token
-const link = site + '#dados=' + Buffer.from(JSON.stringify(payload)).toString('base64url')
+// A versão pública renova a prévia do livro. Os dados continuam no fragmento.
+const link = site + '?v=livro#dados=' + Buffer.from(JSON.stringify(payload)).toString('base64url')
 await writeFile(new URL('.private/convite.txt', root), link + '\n', { mode: 0o600 })
 await writeFile(new URL('.private/convite-direto.txt', root), link + '&mostrarDados=TRUE\n', { mode: 0o600 })
 console.log('Links em .private/convite.txt (com desafio) e .private/convite-direto.txt (direto).')

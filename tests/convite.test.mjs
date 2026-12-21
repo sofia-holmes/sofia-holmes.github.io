@@ -76,6 +76,21 @@ test('o endereço público não traz destinos de confirmação nem de localizaç
   assert.match(page, /<g id="rotulos-mapa"[^>]*\/>/)
 })
 
+test('a prévia de compartilhamento usa a capa do livro e uma URL pública sem dados da festa', async () => {
+  const tags = Object.fromEntries([...page.matchAll(/<meta property="og:([^"]+)" content="([^"]+)">/g)]
+    .map(([, key, value]) => [key, value]))
+  assert.equal(tags.url, 'https://sofia-holmes.github.io/?v=livro')
+  assert.equal(tags.image, new URL('/assets/capa-sofia-holmes.jpg', tags.url).href)
+  assert.equal(tags['image:type'], 'image/jpeg')
+  assert.match(tags['image:alt'], /Sofia Holmes/)
+  const cover = await readFile(new URL('../docs' + new URL(tags.image).pathname, import.meta.url))
+  assert.equal(cover.readUInt16BE(0), 0xffd8)
+  const frame = cover.indexOf(Buffer.from([0xff, 0xc0]))
+  assert.ok(frame > 0)
+  assert.equal(cover.readUInt16BE(frame + 5), Number(tags['image:height']))
+  assert.equal(cover.readUInt16BE(frame + 7), Number(tags['image:width']))
+})
+
 test('a manchete e o folhetim apresentam o caso sem revelar as pistas do jogo', () => {
   const story = page.match(/<article id="folhetim"[^>]*>([\s\S]*?)<\/article>/)[1]
   assert.match(page, /SOFIA HOLMES ACEITA<\/text>\s*<text [^>]*>SEU MAIOR DESAFIO/)
@@ -121,7 +136,8 @@ test('o gerador cria os dois links privados e mantém o link antigo e a planta',
     const guest = new URL((await readFile(join(dir, '.private/convite.txt'), 'utf8')).trim())
     const direct = new URL((await readFile(join(dir, '.private/convite-direto.txt'), 'utf8')).trim())
     assert.equal(guest.origin, url.origin)
-    assert.equal(guest.search, '')
+    assert.equal(guest.search, '?v=livro')
+    assert.equal(guest.href.split('#')[0], source.match(/property="og:url" content="([^"]+)"/)[1])
     assert.match(guest.hash, /^#dados=[A-Za-z0-9_-]+$/)
     assert.equal(direct.href, guest.href + '&mostrarDados=TRUE')
     const { mapa, ...details } = event
