@@ -1,5 +1,6 @@
 import { openInvitation } from './dados.js'
 import { setupDialog } from './bilhete.js'
+import { setupInvestigation } from './examinar.js'
 
 (() => {
   'use strict'
@@ -8,10 +9,12 @@ import { setupDialog } from './bilhete.js'
   const message = byId('recado')
   const invitation = document.querySelector('[data-lacre]')
   const gifts = setupDialog(byId('presentes'))
+  const investigation = setupInvestigation()
+  const instruction = byId('sigilo').querySelector('p')
+  const challenge = instruction.textContent
   const mapButton = document.querySelector('[data-objeto="cartografia"]')
   const publicMap = mapButton.cloneNode(true)
   let direct = false
-  let solved = false
   let party = null
 
   // A gravura e a ampliação usam os mesmos ponteiros, mesmo antes da solução.
@@ -55,7 +58,9 @@ import { setupDialog } from './bilhete.js'
       byId('endereco-mapa').textContent = byId('rua').textContent
       link.href = byId('mapa').href
     } else {
-      byId('endereco-mapa').textContent = map ? 'Resolva o caso para revelar o endereço.' : ''
+      byId('endereco-mapa').textContent = map && investigation.found
+        ? instruction.textContent
+        : map ? 'Resolva o caso para revelar o endereço.' : ''
       link.removeAttribute('href')
     }
     if (map) byId('credito-mapa').href = 'https://www.openstreetmap.org/copyright'
@@ -64,7 +69,7 @@ import { setupDialog } from './bilhete.js'
 
   function openGifts(event) {
     const hints = party?.presentes
-    if (!hints || (!direct && !solved)) return
+    if (!hints || (!direct && !investigation.revealed)) return
     byId('roupas').textContent = hints.roupas
     byId('sapatos').textContent = hints.sapatos
     byId('ideias').replaceChildren(...hints.ideias.map(text => {
@@ -103,6 +108,7 @@ import { setupDialog } from './bilhete.js'
     const giftButton = byId('dica-presente')
     giftButton.hidden = !event.presentes
     if (event.presentes) giftButton.addEventListener('click', openGifts)
+    byId('entrega').hidden = direct
     byId('detalhes').hidden = false
   }
 
@@ -110,6 +116,7 @@ import { setupDialog } from './bilhete.js'
   const emptyDetails = byId('detalhes').cloneNode(true)
   function hideDetails() {
     gifts.close()
+    byId('entrega').hidden = true
     byId('roupas').textContent = ''
     byId('sapatos').textContent = ''
     byId('ideias').replaceChildren()
@@ -119,8 +126,11 @@ import { setupDialog } from './bilhete.js'
   // A escolha do modo nunca substitui os dados do convite.
   function render() {
     if (!party) return
-    const revealed = direct || solved
+    const revealed = direct || investigation.revealed
     message.hidden = true
+    instruction.textContent = investigation.found
+      ? 'Toque na lupa para ver os detalhes da entrega do distintivo.'
+      : challenge
     byId('sigilo').hidden = revealed
     if (revealed) showDetails(party)
     else hideDetails()
@@ -129,6 +139,7 @@ import { setupDialog } from './bilhete.js'
 
   async function refresh() {
     const url = new URL(location.href)
+    investigation.configure(null)
     if (party?.mapa) showMap(null)
     party = null
     setWatchTime(null)
@@ -145,6 +156,7 @@ import { setupDialog } from './bilhete.js'
       party = result.party
       setWatchTime(party.hora)
       direct = result.direct
+      investigation.configure(direct ? 'direto' : 'desafio')
       render()
     } catch {
       if (location.href !== url.href) return
@@ -154,8 +166,7 @@ import { setupDialog } from './bilhete.js'
     }
   }
 
-  document.addEventListener('sofia:caso', event => {
-    solved = event.detail.resolvido
+  document.addEventListener('sofia:caso', () => {
     if (!direct) render()
   })
   window.addEventListener('hashchange', refresh)

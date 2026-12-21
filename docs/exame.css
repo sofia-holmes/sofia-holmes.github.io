@@ -17,6 +17,7 @@
 /* Os desenhos atravessam a grade. A borda de cada objeto continua recebendo
    o toque mesmo nos pontos onde ela avança sobre o vizinho. */
 .objeto .peca, .p-chamada { pointer-events: none; }
+.objeto:disabled { cursor: default; opacity: 1; }
 .p-jornal::after, .p-relogio::after, .p-borboleta::after, .p-ramo::after {
   content: "";
   position: absolute;
@@ -200,6 +201,7 @@
 .exame .continuar {
   display: block;
   margin-inline: auto;
+  max-width: 100%;
   min-height: 44px;
   cursor: pointer;
   font: 700 1rem/1.2 "Alegreya", Georgia, serif;
@@ -373,7 +375,8 @@
   .com-folhetim form { grid-template-columns: 25% 1fr; }
   .com-mapa form { grid-template-columns: 44% 1fr; }
   .exame.com-pista form { grid-template-columns: 25% 1fr; }
-  .exame.com-pista { padding-block: 1.1rem; }
+  .exame.com-pista { padding-block: .85rem; }
+  .exame.com-pista .ampliacao { height: min(12rem, 67dvh); }
 }
 
 /* O bilhete usa o mesmo papel das pistas, sem participar da investigação. */

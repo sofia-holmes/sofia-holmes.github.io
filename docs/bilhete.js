@@ -16,8 +16,9 @@ export function setupDialog(dialog) {
     source = null
   }
 
-  function close() {
+  function close(focusTarget) {
     if (!dialog.hasAttribute('open')) return
+    if (focusTarget) source = focusTarget
     if (dialog.close) dialog.close()
     else {
       dialog.removeAttribute('open')

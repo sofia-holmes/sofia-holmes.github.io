@@ -163,6 +163,14 @@ h1 {
   text-wrap: balance;
 }
 
+#entrega {
+  font: 700 clamp(.875rem, 4.5cqw, 1.4rem)/1.15 "Alegreya", Georgia, serif;
+  color: var(--verde);
+  margin: .2em auto .3em;
+}
+
+#detalhes:focus, #recado:focus { outline: none; }
+
 #recado, noscript p {
   width: 76%;
   margin: 5% auto 9%;

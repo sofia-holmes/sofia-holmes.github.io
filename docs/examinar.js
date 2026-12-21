@@ -1,10 +1,10 @@
 import { setupDialog } from './bilhete.js'
 
-(() => {
-  'use strict'
-
+export function setupInvestigation() {
   const dialog = document.getElementById('exame')
   const note = setupDialog(dialog)
+  const book = document.querySelector('.mesa')
+  const objects = document.querySelectorAll('button[data-objeto]')
   const figure = dialog.querySelector('.ampliacao')
   const name = document.getElementById('nome-objeto')
   const story = document.getElementById('folhetim')
@@ -13,47 +13,63 @@ import { setupDialog } from './bilhete.js'
   const progress = document.getElementById('etapa')
   const next = dialog.querySelector('.continuar')
   const lens = document.querySelector('[data-objeto="lupa"]')
+  const lensLabel = lens.getAttribute('aria-label')
   const riddles = [
     { answer: 'relogio', hint: 'Dou voltas sem sair do lugar.' },
     { answer: 'borboleta', hint: 'Tenho olhos que não enxergam. Procure-os nas minhas asas cor de mel.' },
     { answer: 'selo', hint: 'Viajo pelo mundo sem sair do canto de uma carta. Quem sou eu?' }
   ]
-  const storageKey = 'sofia.distintivo.v1'
+  const badgeStep = riddles.length
+  const deliveryStep = badgeStep + 1
+  let mode = null
   let step = -1
+  let flight
+
+  function updateButtons() {
+    const disabled = !mode || (book !== null && book.dataset.estado !== 'aberto')
+    for (const button of objects) button.disabled = disabled
+  }
+  book?.addEventListener('sofia:leitura', updateButtons)
 
   function markLens() {
-    const solved = step === riddles.length
-    const changed = solved !== lens.hasAttribute('data-resolvido')
-    lens.toggleAttribute('data-resolvido', solved)
-    if (solved) delete lens.dataset.marca
+    const found = step >= badgeStep
+    lens.toggleAttribute('data-resolvido', found)
+    if (found || step < 0) delete lens.dataset.marca
     else lens.dataset.marca = String(step + 1)
-    lens.setAttribute('aria-label', solved ? 'Rever o distintivo' : `Rever a pista ${step + 1} de ${riddles.length} na lupa`)
-    if (changed) document.dispatchEvent(new CustomEvent('sofia:caso', { detail: { resolvido: solved } }))
+    const label = found ? 'Rever o distintivo' : `Rever a pista ${step + 1} de ${riddles.length} na lupa`
+    lens.setAttribute('aria-label', step < 0 ? lensLabel : label)
   }
 
-  // Somente o índice da pista fica na aba, sem dados do convite.
+  // Cada entrada do histórico guarda apenas o progresso naquele convite.
   function setStep(index) {
     step = index
     markLens()
     try {
-      sessionStorage.setItem(storageKey, String(index))
+      history.replaceState({ ...history.state, pistaSofia: index }, '')
     } catch {
-      // Em uma prévia sem armazenamento, a partida continua em memória.
+      // Sem acesso ao histórico, a partida continua em memória.
     }
+    if (step >= badgeStep) document.dispatchEvent(new CustomEvent('sofia:caso', {
+      detail: { resolvido: step === deliveryStep }
+    }))
   }
 
   function investigate(id) {
     const lensOpened = id === 'lupa'
+    const revisit = step === badgeStep && id === 'selo'
     const correct = riddles[step]?.answer === id
     if (correct) setStep(step + 1)
     else if (lensOpened && step < 0) setStep(0)
-    else if (!lensOpened && !riddles[step]) return null
+    else if (!lensOpened && !revisit && !riddles[step]) return null
 
-    if (step === riddles.length) {
+    if (step >= badgeStep) {
       return {
         title: 'Mistério resolvido!',
         label: 'Distintivo de detetive',
-        text: 'Você achou meu distintivo atrás do selo! Agora a agência Sofia Holmes conta com você.',
+        text: mode === 'direto'
+          ? 'Você achou meu distintivo atrás do selo! Agora a agência Sofia Holmes conta com você.'
+          : 'Você encontrou meu distintivo! Descubra quando e onde me encontrar para devolvê-lo.',
+        action: mode === 'direto' ? 'Voltar ao convite' : 'Ver os detalhes da entrega',
         reward: true
       }
     }
@@ -85,26 +101,30 @@ import { setupDialog } from './bilhete.js'
     clue.textContent = result?.text || pista || ''
     clue.hidden = !clue.textContent
     next.hidden = !result
-    next.textContent = won ? 'Devolver distintivo' : 'Seguir a pista'
+    next.textContent = result?.action || 'Seguir a pista'
     dialog.classList.toggle('com-pista', Boolean(result))
     dialog.classList.toggle('resolvido', won)
   }
 
-  // O livro pode adiar a primeira pista até o pouso. A capa simples e os
-  // casos retomados continuam sem esperar por uma animação.
-  function startCase(restored) {
-    const detail = { restaurado: restored }
-    lens.dispatchEvent(new CustomEvent('sofia:iniciar', { detail }))
-    return detail.voo
-  }
+  // Fechar pelo X, pelo fundo ou por Escape não confirma a entrega.
+  next.addEventListener('click', event => {
+    if (mode !== 'desafio' || !dialog.classList.contains('resolvido')) return
+    event.preventDefault()
+    if (step === badgeStep) setStep(deliveryStep)
+    note.close(document.getElementById('detalhes'))
+  })
 
-  let flight
   async function inspect(button) {
-    if (flight) return
+    if (!mode || button.disabled || flight) return
     if (button === lens && step < 0) {
-      flight = startCase(false)
-      if (flight) await flight
-      flight = null
+      const detail = {}
+      lens.dispatchEvent(new CustomEvent('sofia:iniciar', { detail }))
+      if (detail.voo) {
+        flight = detail.voo
+        await flight
+        if (flight !== detail.voo) return
+        flight = null
+      }
     }
     showObject(button)
     note.show(button)
@@ -113,18 +133,24 @@ import { setupDialog } from './bilhete.js'
     }))
   }
 
-  try {
-    const saved = Number(sessionStorage.getItem(storageKey) ?? -1)
-    if (Number.isInteger(saved) && saved >= 0 && saved <= riddles.length) {
-      step = saved
-      markLens()
-      startCase(true)
-    }
-  } catch {
-    // O armazenamento do navegador é opcional.
-  }
-
-  for (const button of document.querySelectorAll('button[data-objeto]')) {
+  for (const button of objects) {
     button.addEventListener('click', () => inspect(button))
   }
-})()
+
+  function configure(newMode) {
+    mode = newMode
+    flight = null
+    note.close()
+    const saved = mode && history.state?.pistaSofia
+    step = Number.isInteger(saved) && saved >= 0 && saved <= deliveryStep ? saved : -1
+    markLens()
+    updateButtons()
+    lens.dispatchEvent(new CustomEvent('sofia:pouso', { detail: { naLupa: Boolean(mode) && step < 0 } }))
+  }
+
+  return {
+    configure,
+    get found() { return step >= badgeStep },
+    get revealed() { return step === deliveryStep }
+  }
+}

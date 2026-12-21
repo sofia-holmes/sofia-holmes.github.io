@@ -87,7 +87,6 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   mask-image: linear-gradient(transparent, black 18%);
 }
 .mesa .capa { background: none; }
-.mesa .objeto:disabled { opacity: 1; cursor: default; }
 .mesa .dedicatoria { display: none; }
 .mesa:not(.dupla) .cena {
   /* A grade mantém sua proporção. O papel e as pontas das gravuras
@@ -135,6 +134,12 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   .mesa .acoes { margin: 1cqw 5% 0; }
   .mesa .acao { min-height: 44px; }
   .mesa .confirmar { font-size: clamp(1rem, 5.1cqw, 1.25rem); padding-block: .35em; }
+}
+/* Na folha curta, a instrução ocupa a linha do título sem cobrir a carta lacrada. */
+@container carta (height < 290px) or (aspect-ratio > 6/5) {
+  .mesa .carta h1 span { grid-area: 1 / 1; }
+  .mesa .carta h1:has(#entrega:not([hidden])) span:first-child { visibility: hidden; }
+  .mesa #entrega { font-size: clamp(.84rem, 5.2cqw, 1.3rem); margin: 0; }
 }
 @container carta (width < 19rem) {
   .mesa .acoes { margin-inline: 4%; }

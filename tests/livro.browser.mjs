@@ -13,10 +13,15 @@ const fixture = {
   uf: 'MG', cep: '00000-000', telefone: '5500000000000'
 }
 const presentes = { roupas: 'Tamanho P', sapatos: 'Número 20', ideias: ['Bola de praia', 'Lápis de cor', 'Livros de aventura'] }
+const mapa = {
+  ruas: 'M500 60 850 300', avenidas: 'M495 200 900 200', acessos: 'M760 131 790 160',
+  trilhos: 'M650 0 620 330', referencias: 'M520 40 580 40 580 90Z',
+  destino: 'M750 131 760 121 770 131Z', rotulos: [['Rua do Teste', 620, 80, 0, 14]]
+}
 
 async function preparePage(t, width, height, mode, motion = 'reduce') {
   const party = await createParty(t)
-  const invitation = await party.seal({ ...fixture, presentes })
+  const invitation = await party.seal({ ...fixture, presentes, mapa })
   const hash = mode ? invitation[mode].hash : ''
   const executablePath = engine === chromium ? process.env.CHROMIUM_PATH : undefined
   const browser = await engine.launch({ executablePath })
@@ -37,7 +42,7 @@ async function preparePage(t, width, height, mode, motion = 'reduce') {
     const path = fileURLToPath(new URL('../docs' + url.pathname, import.meta.url))
     return route.fulfill({ path })
   })
-  return { page, url: 'http://localhost/index.html' + hash }
+  return { page, url: 'http://localhost/index.html' + hash, invitation }
 }
 
 async function openPage(t, width, height, mode, motion) {
@@ -178,8 +183,87 @@ test('se a animação falhar, a capa simples só revela a carta depois do toque'
   }
 })
 
+test('sem dados válidos as 11 peças ficam inativas, inclusive após a rotação e na capa simples', async t => {
+  const { page, url } = await preparePage(t, 360, 628, '')
+  const pieces = page.locator('button[data-objeto]')
+  async function checkLocked() {
+    assert.equal(await pieces.count(), 11)
+    assert.equal(await page.locator('button[data-objeto]:enabled').count(), 0)
+    await pieces.evaluateAll(objects => objects.forEach(button => button.click()))
+    assert.equal(await page.locator('#exame').isVisible(), false)
+    assert.equal(await page.locator('#detalhes').isVisible(), false)
+    assert.equal(await page.locator('#sigilo').isVisible(), false)
+    assert.equal(await page.locator('.p-lupa[data-marca], .p-lupa[data-resolvido]').count(), 0)
+    assert.deepEqual(await watchAngles(page), { horas: 135, minutos: 180 })
+  }
+  await page.goto(url)
+  await page.locator('.encadernado').tap()
+  await page.locator('#recado').waitFor()
+  await checkLocked()
+  await page.setViewportSize({ width: 684, height: 360 })
+  await page.locator('.guarda .capa').waitFor()
+  await checkLocked()
+  await page.evaluate(() => { location.hash = 'dados=***&mostrarDados=TRUE' })
+  await page.locator('#recado').filter({ hasText: /Não foi possível/ }).waitFor()
+  await checkLocked()
+  await page.route('**/livro.js', route => route.abort())
+  await page.goto(url + '?mostrarDados=TRUE')
+  await page.locator('.capa-simples summary').click()
+  await checkLocked()
+})
+
+test('a troca de link fecha as pistas e só habilita as peças do convite válido', async t => {
+  const { page, url, invitation } = await preparePage(t, 390, 844, 'guest')
+  const change = hash => page.evaluate(value => { location.hash = value }, hash)
+  const enabled = page.locator('button[data-objeto]:enabled')
+  await page.goto(url)
+  await page.locator('.encadernado').tap()
+  await page.locator('.p-lupa').tap()
+  await page.locator('#exame[open].com-pista').waitFor()
+  await change('')
+  await page.locator('#recado').waitFor()
+  assert.equal(await enabled.count(), 0)
+  assert.equal(await page.locator('#exame').isVisible(), false)
+  assert.equal(await page.locator('.p-lupa').getAttribute('data-marca'), null)
+  assert.equal(await page.locator('.p-cartografia use').getAttribute('href'), '#cartografia')
+  await change(invitation.direct.hash)
+  await page.locator('#detalhes').waitFor()
+  assert.equal(await enabled.count(), 11)
+  assert.equal(await page.locator('#entrega').isVisible(), false)
+  await page.locator('.p-cartografia').tap()
+  await page.locator('#abrir-mapa').waitFor()
+  await change('dados=***')
+  await page.locator('#recado').waitFor()
+  assert.equal(await enabled.count(), 0)
+  assert.equal(await page.locator('#exame').isVisible(), false)
+  assert.equal(await page.locator('#abrir-mapa').getAttribute('href'), null)
+  assert.equal(await page.locator('#rua').textContent(), '')
+  await change(invitation.guest.hash)
+  await page.locator('#sigilo').waitFor()
+  assert.equal(await page.locator('.p-lupa .asas').isVisible(), true)
+  assert.equal(await page.locator('#marca-destino').getAttribute('display'), 'none')
+})
+
+test('retirar os dados durante o voo impede a abertura atrasada da pista', async t => {
+  const page = await openPage(t, 390, 844, 'guest', 'no-preference')
+  await page.locator('.encadernado').tap()
+  await page.locator('.mesa[data-estado=aberto]').waitFor()
+  await page.locator('.p-lupa').evaluate(lens => {
+    lens.click()
+    const tracks = document.querySelector('.voo').getAnimations()
+    for (const track of tracks) track.pause()
+    window.flightEnded = Promise.allSettled(tracks.map(track => track.finished))
+    location.hash = ''
+  })
+  await page.locator('#recado').waitFor()
+  await page.evaluate(() => window.flightEnded)
+  assert.equal(await page.locator('#exame').isVisible(), false)
+  assert.equal(await page.locator('.p-lupa').isDisabled(), true)
+  assert.equal(await page.locator('.p-lupa').getAttribute('data-marca'), null)
+})
+
 test('a borboleta pousa na lupa, mexe as asas a cada cinco segundos e voa sem deslocar a folha', async t => {
-  const page = await openPage(t, 360, 628, '', 'no-preference')
+  const page = await openPage(t, 360, 628, 'guest', 'no-preference')
   assert.equal(await page.locator('.cena button:enabled').count(), 0)
   const before = await page.evaluate(() => {
     const q = s => document.querySelector(s)
@@ -198,7 +282,7 @@ test('a borboleta pousa na lupa, mexe as asas a cada cinco segundos e voa sem de
   assert.equal(await page.locator('.cena button:enabled').count(), 10)
   assert.equal(await page.locator('#dica-presente').isVisible(), false)
   await checkFit(page)
-  assert.deepEqual(await watchAngles(page), { horas: 135, minutos: 180 })
+  assert.deepEqual(await watchAngles(page), { horas: 67.5, minutos: 90 })
   const map = page.locator('.p-cartografia')
   const first = await map.screenshot()
   const beats = await page.locator('.p-lupa .asa').evaluateAll(wings => wings.map(wing => {
@@ -261,7 +345,7 @@ test('a carta do rodapé amplia o envelope e o lacre sem resolver a pista do sel
   assert.equal(await image.getAttribute('href'), '#distintivo')
 })
 
-test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as pistas', async t => {
+test('só o botão de detalhes da entrega revela o endereço, a data e o destino no mapa', async t => {
   const page = await openPage(t, 320, 568, 'guest')
   const tap = selector => page.locator(selector).tap()
   const follow = page.getByRole('button', { name: 'Seguir a pista', exact: true })
@@ -285,8 +369,32 @@ test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as 
   const award = page.locator('#exame[open].resolvido')
   assert.equal(await award.locator('.ampliacao use').getAttribute('href'), '#distintivo')
   assert.equal(await award.getByRole('button').count(), 2)
-  await award.getByRole('button', { name: 'Devolver distintivo', exact: true }).tap()
+  assert.equal(await page.locator('#detalhes').isHidden(), true)
+  assert.equal(await page.locator('#marca-destino').getAttribute('display'), 'none')
+  assert.equal(await page.locator('#rotulos-mapa text').count(), 0)
+  assert.equal(await page.locator('#abrir-mapa').getAttribute('href'), null)
+  await tap('#exame .fechar')
+  assert.match(await page.locator('#sigilo').textContent(), /lupa/i)
+  assert.equal(await page.locator('#detalhes').isHidden(), true)
+  await page.reload()
+  await tap('.encadernado')
+  await page.locator('.p-lupa[data-resolvido]').waitFor()
+  assert.equal(await page.locator('#detalhes').isHidden(), true)
+  await tap('.p-lupa')
+  await award.getByRole('button', { name: 'Ver os detalhes da entrega', exact: true }).tap()
+  await page.locator('#detalhes:focus').waitFor()
   assert.equal(await page.locator('#detalhes').isVisible(), true)
+  assert.equal(await page.locator('#entrega').isVisible(), true)
+  assert.match(await page.locator('#entrega').textContent(), /Entregue o distintivo à Sofia Holmes/)
+  assert.equal(await page.locator('#data').getAttribute('datetime'), fixture.data + 'T' + fixture.hora)
+  assert.equal(await page.locator('#hora').textContent(), '14h15')
+  assert.equal(await page.locator('#rua').textContent(), fixture.rua + ' · ' + fixture.bairro)
+  assert.equal(await page.locator('#marca-destino').getAttribute('display'), 'inline')
+  assert.equal(await page.locator('#rotulos-mapa text').textContent(), mapa.rotulos[0][0])
+  await tap('.p-cartografia')
+  assert.equal(await page.locator('#abrir-mapa').isVisible(), true)
+  assert.equal(await page.locator('#abrir-mapa').getAttribute('href'), await page.locator('#mapa').getAttribute('href'))
+  await tap('#exame .fechar')
   assert.deepEqual(await checkFit(page), before)
   await tap('#dica-presente')
   assert.equal(await page.locator('#presentes[open] .fechar:focus').count(), 1)
@@ -300,6 +408,7 @@ test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as 
   await page.reload()
   await tap('.encadernado')
   await page.locator('#detalhes').waitFor()
+  assert.equal(await page.locator('#entrega').isVisible(), true)
   await tap('.p-lupa')
   assert.equal(await award.locator('#nome-objeto').textContent(), 'Mistério resolvido!')
   await tap('#exame .fechar')
@@ -344,6 +453,8 @@ for (const [name, sizes] of Object.entries(formats)) {
       : page.locator(selector).click()
     await activate('.encadernado')
     assert.equal(await page.locator('#detalhes').isVisible(), true)
+    assert.equal(await page.locator('#entrega').isVisible(), false)
+    assert.equal(await page.locator('#marca-destino').getAttribute('display'), 'inline')
     let previousLayout
     for (const [width, height, two] of sizes) {
       await page.setViewportSize({ width, height })
