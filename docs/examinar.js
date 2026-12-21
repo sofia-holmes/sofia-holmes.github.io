@@ -11,12 +11,10 @@ import { setupDialog } from './bilhete.js'
   const route = document.getElementById('rota')
   const clue = document.getElementById('pista')
   const progress = document.getElementById('etapa')
-  const actions = document.getElementById('investigar')
-  const next = actions.querySelector('.continuar')
-  const replay = document.getElementById('recomecar')
+  const next = dialog.querySelector('.continuar')
   const lens = document.querySelector('[data-objeto="lupa"]')
   const riddles = [
-    { answer: 'relogio', hint: 'Dou voltas sem sair do lugar. Meu tique-taque cabe no bolso.' },
+    { answer: 'relogio', hint: 'Dou voltas sem sair do lugar.' },
     { answer: 'borboleta', hint: 'Tenho olhos que não enxergam. Procure-os nas minhas asas cor de mel.' },
     { answer: 'selo', hint: 'Viajo pelo mundo sem sair do canto de uma carta. Quem sou eu?' }
   ]
@@ -86,14 +84,28 @@ import { setupDialog } from './bilhete.js'
     progress.hidden = !result
     clue.textContent = result?.text || pista || ''
     clue.hidden = !clue.textContent
-    actions.hidden = !result
-    next.textContent = won ? 'Voltar ao convite' : 'Procurar no convite'
-    replay.hidden = !won
+    next.hidden = !result
+    next.textContent = won ? 'Devolver distintivo' : 'Seguir a pista'
     dialog.classList.toggle('com-pista', Boolean(result))
     dialog.classList.toggle('resolvido', won)
   }
 
-  function inspect(button) {
+  // O livro pode adiar a primeira pista até o pouso. A capa simples e os
+  // casos retomados continuam sem esperar por uma animação.
+  function startCase(restored) {
+    const detail = { restaurado: restored }
+    lens.dispatchEvent(new CustomEvent('sofia:iniciar', { detail }))
+    return detail.voo
+  }
+
+  let flight
+  async function inspect(button) {
+    if (flight) return
+    if (button === lens && step < 0) {
+      flight = startCase(false)
+      if (flight) await flight
+      flight = null
+    }
     showObject(button)
     note.show(button)
     button.dispatchEvent(new CustomEvent('sofia:examinar', {
@@ -106,6 +118,7 @@ import { setupDialog } from './bilhete.js'
     if (Number.isInteger(saved) && saved >= 0 && saved <= riddles.length) {
       step = saved
       markLens()
+      startCase(true)
     }
   } catch {
     // O armazenamento do navegador é opcional.
@@ -114,10 +127,4 @@ import { setupDialog } from './bilhete.js'
   for (const button of document.querySelectorAll('button[data-objeto]')) {
     button.addEventListener('click', () => inspect(button))
   }
-  replay.addEventListener('click', () => {
-    setStep(0)
-    showObject(lens)
-    dialog.scrollTop = 0
-    name.focus({ preventScroll: true })
-  })
 })()

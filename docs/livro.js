@@ -66,12 +66,15 @@
   const inner = find('.guarda')
   const shadow = find('.sombra-capa')
   const flight = find('.voo')
+  const insect = find('.asas')
   const reading = () => desk.dataset.estado === 'aberto'
   const sheen = find('.luz-na-capa')
   const artwork = invitation.querySelector('.capa')
   const objects = invitation.querySelectorAll('button[data-objeto]')
   const letter = invitation.querySelector('.carta')
   const butterfly = artwork.querySelector('.p-borboleta')
+  const lens = artwork.querySelector('.p-lupa')
+  const perch = lens.querySelector('.pouso-lupa')
   const wide = matchMedia('(min-width: 480px) and (orientation: landscape), (min-width: 700px)')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const clamp = (v) => Math.max(0, Math.min(1, v))
@@ -80,13 +83,14 @@
     const t = clamp(v)
     return t * t * (3 - 2 * t)
   }
-  let start, end, pageWidth, baseScale, baseY, baseAngle
+  let start, rim, end, pageWidth, baseScale, baseY, baseAngle
   let drag, motion, queuedLayout, lastDimensions
+  let departure
   let pos = 0, target = 0, ignoreClick = false
 
   function place(el, parent) {
     const b = el.getBoundingClientRect()
-    return { x: b.left - parent.left, y: b.top - parent.top, w: b.width, h: b.height }
+    return { x: b.left - parent.left + b.width / 2, y: b.top - parent.top + b.height / 2, w: b.width, h: b.height }
   }
 
   // O ângulo da dobradiça orienta a perspectiva, a sombra e o voo em conjunto.
@@ -115,17 +119,32 @@
 
   // O desenho em voo e o botão usam o mesmo centro e as mesmas asas.
   // O botão não sai da grade nem perde o foco ao pousar.
-  function fly(p) {
-    const arc = Math.sin(Math.PI * p)
-    const x = mix(start.x + start.w / 2, end.x + end.w / 2, p) - end.w / 2
-      + pageWidth * (wide.matches ? 0.17 : -0.36) * arc
-    const y = mix(start.y + start.h / 2, end.y + end.h / 2, p) - end.h / 2
-      - pageWidth * (wide.matches ? 0.36 : 0.33) * arc + pageWidth * 0.045 * Math.sin(4 * Math.PI * p)
-    const rotation = mix(-13, 16, p) + arc * (wide.matches ? -31 : 34) + Math.sin(4 * Math.PI * p) * 13
-    const scale = mix(1.4 * start.w / end.w, 1, p) + arc * 0.23
+  function pose(x, y, rotation, scale) {
     return {
-      transform: 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + rotation + 'deg) scale(' + scale + ')',
+      transform: `translate3d(${x - end.w / 2}px,${y - end.h / 2}px,0) rotate(${rotation}deg) scale(${scale})`,
     }
+  }
+
+  function fly(p) {
+    const initial = desk.dataset.pouso === 'lupa'
+    const landing = initial ? rim : end
+    const arc = Math.sin(Math.PI * p)
+    const x = mix(start.x, landing.x, p) + pageWidth * (wide.matches ? 0.17 : -0.36) * arc
+    const y = mix(start.y, landing.y, p)
+      - pageWidth * (wide.matches ? 0.36 : 0.33) * arc + pageWidth * 0.045 * Math.sin(4 * Math.PI * p)
+    const rotation = mix(-13, initial ? 28 : 16, p) + arc * (wide.matches ? -31 : 34) + Math.sin(4 * Math.PI * p) * 13
+    return pose(x, y, rotation, mix(1.4 * start.w / end.w, 1, p) + arc * 0.23)
+  }
+
+  function fromLens(p) {
+    // Contorna a moldura, com espaço para subir à direita do nome.
+    const arc = Math.sin(Math.PI * p)
+    return pose(
+      mix(rim.x, end.x, p) + end.w * .5 * arc,
+      mix(rim.y, end.y, p) + end.h * (.18 * arc - .1 * Math.sin(2 * Math.PI * p)),
+      mix(28, 16, p) + 30 * arc,
+      1 + .16 * arc,
+    )
   }
 
   function wing(p, side) {
@@ -134,14 +153,37 @@
     return { transform: 'rotateY(' + side * angle + 'deg) scaleX(' + side + ')' }
   }
 
+  const wings = [
+    [find('.asa-e'), p => wing(p, 1)],
+    [find('.asa-d'), p => wing(p, -1)],
+  ]
   const parts = [
     [volume, camera],
     [hinge, turn],
     [shadow, cast],
     [flight, fly],
-    [find('.asa-e'), p => wing(p, 1)],
-    [find('.asa-d'), p => wing(p, -1)],
+    ...wings,
   ]
+
+  function animate(parts, from, goal, duration) {
+    const values = Array.from({ length: 41 }, (_, i) => mix(from, goal, smooth(i / 40)))
+    return parts.map(([el, draw]) => el.animate(values.map(draw), { duration, fill: 'both' }))
+  }
+
+  function land() {
+    delete desk.dataset.pouso
+    for (const track of departure || []) track.cancel()
+    departure = null
+  }
+
+  // O mesmo desenho que veio da capa fica no aro até o início do caso.
+  lens.addEventListener('sofia:iniciar', event => {
+    if (insect.parentNode === perch) flight.append(insect)
+    if (event.detail.restaurado || reduce.matches) return land()
+    desk.dataset.pouso = 'voando'
+    departure = animate([[flight, fromLens], ...wings], 0, 1, 780)
+    event.detail.voo = Promise.allSettled(departure.map(track => track.finished)).then(land)
+  }, { once: true })
 
   function position(p) {
     pos = p
@@ -170,6 +212,7 @@
     start = place(find('.pouso'), bounds)
     Object.assign(volume.style, camera(1))
     Object.assign(hinge.style, turn(1))
+    rim = place(perch, bounds)
     end = place(butterfly, bounds)
     flight.style.width = end.w + 'px'
     flight.style.height = end.h + 'px'
@@ -183,6 +226,7 @@
     queuedLayout = requestAnimationFrame(() => {
       queuedLayout = 0
       if (lastDimensions === dimensions()) return
+      if (departure) land()
       const active = motion
       if (active) {
         const progress = clamp((active.tracks[0].currentTime || 0) / active.duration)
@@ -218,6 +262,7 @@
     stop()
     target = goal
     desk.dataset.estado = goal ? 'aberto' : 'fechado'
+    if (goal && desk.dataset.pouso === 'lupa') perch.append(insect)
     live(Boolean(goal))
     if (byKey) (goal ? artwork.querySelector('.p-jornal') : leather).focus({ preventScroll: true })
   }
@@ -236,8 +281,7 @@
       duration = (goal ? 1450 : 1080) * Math.pow(distance, 0.78)
     // O navegador interpola apenas transformações e opacidade. O texto e os SVGs
     // permanecem nas páginas, com o mesmo conteúdo e os mesmos eventos de toque.
-    const values = Array.from({ length: 41 }, (_, i) => mix(from, goal, smooth(i / 40)))
-    const tracks = parts.map(([el, draw]) => el.animate(values.map(draw), { duration, fill: 'both' }))
+    const tracks = animate(parts, from, goal, duration)
     const group = (motion = { from, goal, tracks, duration, byKey })
     tracks[0].onfinish = () => {
       if (motion === group) settle(goal, byKey)
@@ -307,6 +351,7 @@
   })
   reduce.addEventListener('change', () => {
     if (reduce.matches && motion) settle(target, motion.byKey)
+    if (reduce.matches && departure) land()
   })
   window.addEventListener('resize', updateSize)
   wide.addEventListener('change', updateSize)

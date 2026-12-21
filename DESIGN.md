@@ -12,7 +12,6 @@ colors:
   bilhete: "#fae2b4"
   filete: "#a27339"
   fechar: "#521911"
-  recomecar: "#6b1d0e"
 typography:
   jornal:
     fontFamily: "UnifrakturMaguntia, Georgia, serif"
@@ -92,10 +91,6 @@ components:
     typography: "{typography.comando}"
     rounded: "{rounded.continuar}"
     padding: ".7rem 1.35rem"
-  recomecar:
-    textColor: "{colors.recomecar}"
-    typography: "{typography.comando}"
-    padding: ".7rem 1.35rem"
 ---
 
 # Design System: Carta de mistério
@@ -136,7 +131,9 @@ O envelope lacrado é uma gravura independente, inclinada e parcialmente cortada
 
 Na primeira visita e a cada recarga, a primeira imagem é o livro fechado sobre a mesa. A luz e as asas começam a se mover quando a capa aparece. A carta permanece guardada até a pessoa abrir o livro, inclusive na apresentação estática.
 
-A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial. Com movimento reduzido, o livro abre diretamente na posição final por toque ou teclado.
+A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial.
+
+Antes da primeira pista, a borboleta pousa no aro da lupa e mexe as asas a cada cinco segundos. Tocar nela ou na lupa inicia o voo até a margem direita, acima do Big Ben. O bilhete abre ao fim do voo. Ao retomar a investigação, a borboleta já fica à direita. Com movimento reduzido, a abertura e a troca de posição são imediatas e as asas ficam paradas.
 
 ## Elevation & Depth
 
@@ -152,7 +149,7 @@ As folhas têm cantos retos. As placas têm cantos ligeiramente arredondados e �
 - **Dica de presente.** O bilhete mostra o pacote, os dois tamanhos em colunas e a lista de ideias. Em telas baixas no modo paisagem, o pacote e o título vão para a esquerda dos detalhes.
 - **Gravura.** Um botão transparente envolve cada peça. A ilustração cresce sob o ponteiro e encolhe ao pressionar. O foco combina contorno vermelho e halo claro.
 - **Ampliação.** O diálogo reaproveita a gravura com outro enquadramento. Abre com foco em fechar e devolve o foco à peça de origem ao sair.
-- **Investigação.** A lupa inicia o jogo e mostra o número da pista. O comando verde retorna à carta. Depois da terceira pista, o distintivo aparece no bilhete e uma miniatura em SVG (1,85rem) substitui o número na lupa. Um comando sublinhado permite recomeçar.
+- **Investigação.** A lupa inicia o jogo e mostra o número da pista. “Seguir a pista” fecha o bilhete para investigar a carta. Ao encontrar o selo, o leitor vê o distintivo e o botão “Devolver distintivo”. Uma miniatura em SVG (1,85rem) substitui o número na lupa e permite rever a conquista.
 
 ## Do's and Don'ts
 

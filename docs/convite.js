@@ -14,6 +14,13 @@ import { setupDialog } from './bilhete.js'
   let solved = false
   let party = null
 
+  // A gravura e a ampliação usam os mesmos ponteiros, mesmo antes da solução.
+  function setWatchTime(time) {
+    const [hour, minute] = time ? time.split(':').map(Number) : []
+    byId('minutos').style.transform = time ? `rotate(${minute * 6}deg)` : ''
+    byId('horas').style.transform = time ? `rotate(${(hour % 12) * 30 + minute / 2}deg)` : ''
+  }
+
   // Os nomes são texto SVG, e as ruas são caminhos em coordenadas do papel.
   // A planta inteira é removida quando o fragmento do convite muda.
   function showMap(map, revealed = false) {
@@ -124,6 +131,7 @@ import { setupDialog } from './bilhete.js'
     const url = new URL(location.href)
     if (party?.mapa) showMap(null)
     party = null
+    setWatchTime(null)
     direct = false
     hideDetails()
     byId('sigilo').hidden = true
@@ -135,6 +143,7 @@ import { setupDialog } from './bilhete.js'
       const result = await openInvitation(url, invitation.dataset.lacre)
       if (location.href !== url.href) return
       party = result.party
+      setWatchTime(party.hora)
       direct = result.direct
       render()
     } catch {
