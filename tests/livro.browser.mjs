@@ -54,6 +54,9 @@ async function checkFit(page) {
     const rect = s => q(s).getBoundingClientRect()
     const failures = []
     const sheet = rect('.convite')
+    const envelope = rect('.p-envelope')
+    if (Math.abs(envelope.left - sheet.left) > 1 || Math.abs(envelope.bottom - sheet.bottom) > 1)
+      failures.push('carta lacrada fora do canto da folha')
     const art = rect('.cena')
     const root = document.documentElement
     if (root.scrollWidth > innerWidth || root.scrollHeight > innerHeight) failures.push('rolagem')
@@ -82,7 +85,7 @@ async function checkFit(page) {
       const illustration = art.right <= sheet.left + 1
         ? sheet.height : parseFloat(getComputedStyle(q('.convite'), '::before').height)
       if (sheet.bottom - right.bottom < illustration * .172) failures.push('ações sobre as flores')
-      if (rect('.p-envelope').top < left.bottom) failures.push('carta lacrada sobre as ações')
+      if (envelope.top < left.bottom) failures.push('carta lacrada sobre as ações')
     }
     return {
       failures,
@@ -192,6 +195,7 @@ test('a carta do rodapé amplia o envelope e o lacre sem resolver a pista do sel
   await envelope.tap()
   const image = page.locator('#exame[open] .ampliacao use')
   assert.equal(await image.getAttribute('href'), '#envelope')
+  assert.equal(await page.locator('#exame .ampliacao').getAttribute('viewBox'), '0 0 1000 620')
   assert.equal(await page.locator('#nome-objeto').textContent(), 'Carta lacrada')
   assert.ok(await page.locator('#pista').isHidden())
   await page.keyboard.press('Escape')

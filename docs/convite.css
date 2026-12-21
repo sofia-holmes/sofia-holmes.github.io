@@ -97,17 +97,17 @@ body > main { width: 100%; }
   background: url("assets/papel.webp") center / 100% 100% no-repeat;
 }
 
-/* O lacre ocupa 1/5 da gravura, descontada a margem transparente.
-   O envelope inteiro encolhe junto com o espaço livre abaixo das ações. */
+/* A cera ocupa 200 das 900 unidades do recorte. As bordas da folha
+   cortam a carta só no rodapé, preservando a gravura inteira no exame. */
 .convite .p-envelope {
   --diametro-lacre: 30px;
   position: absolute;
-  left: 3%;
-  bottom: calc(var(--rodape) / 2);
-  transform: translateY(50%);
-  width: min(var(--diametro-lacre) * 5, 46%, var(--rodape) * 1.52);
-  aspect-ratio: 1000 / 620;
+  left: 0;
+  bottom: 0;
+  width: min(var(--diametro-lacre) * 4.5, 41%, var(--rodape) * 1.37);
+  aspect-ratio: 900 / 640;
   min-height: 44px;
+  overflow: hidden;
 }
 
 /* Cada desenho ocupa sua própria célula, com os contornos livres sobre a margem. */
@@ -355,7 +355,7 @@ h1 {
     z-index: 1;
     background: linear-gradient(90deg, transparent, #481f002c 40%, #36160078 49%, #34190096 50%, #fff5df4d 53%, transparent);
   }
-  .capa-simples .p-envelope { left: 52%; --rodape: 12.5cqw; }
+  .capa-simples .p-envelope { left: 50%; --rodape: 12.5cqw; }
   .capa {
     container-type: inline-size;
     background: url("assets/papel.webp") center 10% / 125% 155%;
