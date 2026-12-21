@@ -4,14 +4,14 @@
 
 ## Compartilhar com os convidados
 
-A família pode copiar um dos dois links gerados na pasta local `.private/`.
+A família pode copiar um dos dois links gerados na pasta local `.private/`. A parte pública `?v=livro` identifica a prévia com a capa de Sofia Holmes. Os links anteriores continuam abrindo o convite.
 
 - **Com desafio** · `convite.txt` termina em `#dados=…`. A data, o endereço, os botões, os nomes das ruas e a marca do destino aparecem quando a pessoa resolve o caso. Jogar de novo volta a ocultá-los.
 - **Direto** · `convite-direto.txt` acrescenta `&mostrarDados=TRUE`. Os detalhes aparecem imediatamente e o jogo continua disponível.
 
-O primeiro parâmetro, `dados`, é um JSON em UTF-8 codificado em Base64URL. Ele inclui a data, o horário, o local, o endereço completo e o telefone. Se houver uma planta ilustrada, o campo `planta` traz a chave para abri-la na página. Assim, o desenho fica fora do link. O segundo parâmetro, `mostrarDados`, é opcional. Só o valor `TRUE` pula o desafio, com qualquer combinação de maiúsculas e minúsculas. Sem dados válidos, a página não exibe os detalhes.
+O primeiro parâmetro do fragmento, `dados`, é um JSON em UTF-8 codificado em Base64URL. Ele inclui a data, o horário, o local, o endereço completo e o telefone. Se houver uma planta ilustrada, o campo `planta` traz a chave para abri-la na página. Assim, o desenho fica fora do link. O segundo parâmetro, `mostrarDados`, é opcional. Só o valor `TRUE` pula o desafio, com qualquer combinação de maiúsculas e minúsculas. Sem dados válidos, a página não exibe os detalhes.
 
-**Compartilhe os links só com os convidados.** Os parâmetros ficam após o `#`, fora da requisição ao GitHub Pages. Base64 é reversível. Quem recebe o link pode ler, alterar ou repassar os dados e pular o desafio. O WhatsApp e o Google Maps só são abertos ao tocar nos respectivos botões. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
+**Compartilhe os links só com os convidados.** Os dados da festa ficam após o `#`, fora da requisição ao GitHub Pages. Base64 é reversível. Quem recebe o link pode ler, alterar ou repassar os dados e pular o desafio. O WhatsApp e o Google Maps só são abertos ao tocar nos respectivos botões. A pessoa ainda precisa enviar a mensagem no WhatsApp para confirmar presença.
 
 Os links antigos com a chave logo após o `#` continuam funcionando, inclusive com `?mostrarDados=TRUE` antes do fragmento. Eles leem os dados e a planta do lacre da página com Web Crypto (AES-GCM).
 
