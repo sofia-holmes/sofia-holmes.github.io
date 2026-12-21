@@ -21,6 +21,10 @@ Use Node.js 22 ou mais recente. O diretório local `.private/` está no `.gitign
 
 O topo é composto por desenhos SVG, com as matrizes em `svg.gravuras` na própria página para que o WebKit também resolva as tintas, máscaras e recortes. Cada botão `data-objeto` referencia um desenho por ID e usa `data-quadro` para enquadrá-lo na ampliação. A [arte original](docs/assets/convite.jpg) aparece nos metadados de compartilhamento.
 
+O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da festa substitui o mapa de Londres. O traçado foi adaptado de dados © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright), sob a ODbL. O desenho é carregado localmente, sem consultar um serviço de mapas. A leitura do jornal e a consulta ao local preservam a pista atual.
+
+O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas`, `avenidas`, `acessos`, `trilhos`, `referencias` e `destino` em coordenadas inteiras do papel (comandos `M` e `Z`). Cada entrada de `rotulos` contém `[texto, x, y, rotação em graus, tamanho]`. A entrada do local corresponde à marca em `(760, 131)`. Se o endereço mudar, ajuste a planta ou remova o campo para manter apenas a ilustração de Londres e o link normal do Google Maps.
+
 [examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`.
 
 Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação. O jogo é opcional e independente dos botões da festa.

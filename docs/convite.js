@@ -4,6 +4,8 @@
   const byId = id => document.getElementById(id)
   const message = byId('recado')
   const invitation = document.querySelector('[data-lacre]')
+  const mapButton = document.querySelector('[data-objeto="cartografia"]')
+  const publicMap = mapButton.cloneNode(true)
 
   function decode(text) {
     const base64 = text.replace(/-/g, '+').replace(/_/g, '/')
@@ -18,6 +20,41 @@
       { name: 'AES-GCM', iv: data.subarray(0, 12) }, key, data.subarray(12)
     )
     return JSON.parse(new TextDecoder().decode(plain))
+  }
+
+  // Os nomes são texto SVG, e as ruas são caminhos em coordenadas do papel.
+  // A planta inteira é removida quando o fragmento do convite muda.
+  function showMap(map) {
+    const dialog = byId('exame')
+    if (dialog.open && dialog.querySelector('.ampliacao use').getAttribute('href')?.startsWith('#cartografia')) {
+      if (dialog.close) dialog.close()
+      else dialog.removeAttribute('open')
+    }
+    for (const path of document.querySelectorAll('[data-tracado]')) {
+      if (map) path.setAttribute('d', map[path.dataset.tracado])
+      else path.removeAttribute('d')
+    }
+    const labels = byId('rotulos-mapa')
+    labels.replaceChildren()
+    for (const [text, x, y, angle, size] of map?.rotulos ?? []) {
+      const label = document.createElementNS(labels.namespaceURI, 'text')
+      label.textContent = text
+      label.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`)
+      label.setAttribute('font-size', size)
+      labels.append(label)
+    }
+    mapButton.querySelector('use').setAttribute('href', map ? '#cartografia-festa' : '#cartografia')
+    mapButton.dataset.nome = map ? 'Mapa da festa' : publicMap.dataset.nome
+    mapButton.dataset.quadro = map ? '493 -20 558 386' : publicMap.dataset.quadro
+    mapButton.setAttribute('aria-label', map ? 'Examinar o mapa da festa' : publicMap.getAttribute('aria-label'))
+    byId('endereco-mapa').textContent = map ? byId('rua').textContent : ''
+    if (map) {
+      byId('abrir-mapa').href = byId('mapa').href
+      byId('credito-mapa').href = 'https://www.openstreetmap.org/copyright'
+    } else {
+      byId('abrir-mapa').removeAttribute('href')
+      byId('credito-mapa').removeAttribute('href')
+    }
   }
 
   function showDetails(event) {
@@ -45,6 +82,7 @@
 
     const address = [event.rua.replace('nº ', ''), event.bairro, event.cidade, event.uf, event.cep, 'Brasil']
     byId('mapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address.join(', '))
+    if (event.mapa) showMap(event.mapa)
     message.hidden = true
     byId('detalhes').hidden = false
   }
@@ -55,7 +93,10 @@
   const emptyDetails = byId('detalhes').cloneNode(true)
   async function refresh() {
     const token = location.hash.slice(1)
-    if (!byId('detalhes').hidden) byId('detalhes').replaceWith(emptyDetails.cloneNode(true))
+    if (!byId('detalhes').hidden) {
+      byId('detalhes').replaceWith(emptyDetails.cloneNode(true))
+      showMap(null)
+    }
     message.hidden = false
     message.textContent = intro
     if (!token) return

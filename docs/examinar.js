@@ -5,6 +5,8 @@
   const close = dialog.querySelector('.fechar')
   const figure = dialog.querySelector('.ampliacao')
   const name = document.getElementById('nome-objeto')
+  const story = document.getElementById('folhetim')
+  const route = document.getElementById('rota')
   const clue = document.getElementById('pista')
   const progress = document.getElementById('etapa')
   const actions = document.getElementById('investigar')
@@ -65,12 +67,18 @@
 
   function showObject(button) {
     const { objeto, nome, quadro, pista } = button.dataset
-    const result = investigate(objeto)
+    const artwork = button.querySelector('use').getAttribute('href')
+    story.hidden = objeto !== 'jornal'
+    route.hidden = artwork !== '#cartografia-festa'
+    // A leitura do jornal e a consulta ao endereço não interrompem a partida.
+    const result = story.hidden && route.hidden ? investigate(objeto) : null
     const won = Boolean(result?.reward)
-    const drawing = won ? '#distintivo' : button.querySelector('use').getAttribute('href')
+    const drawing = won ? '#distintivo' : artwork
     figure.setAttribute('viewBox', won ? '-135 -145 270 294' : quadro)
     figure.querySelector('use').setAttribute('href', drawing)
     name.textContent = result?.title || nome
+    dialog.classList.toggle('com-folhetim', !story.hidden)
+    dialog.classList.toggle('com-mapa', !route.hidden)
     progress.textContent = result?.label || ''
     progress.hidden = !result
     clue.textContent = result?.text || pista || ''

@@ -32,6 +32,17 @@ test('o endereço público não traz destinos de confirmação nem de localizaç
   assert.match(page, /id="detalhes" hidden/)
   assert.doesNotMatch(page, /wa\.me\/|google\.com\/maps|sofia-holmes\.github\.io\/#/)
   assert.match(page, /<meta name="referrer" content="no-referrer">/)
+  assert.match(page, /id="rota" hidden/)
+  assert.doesNotMatch(page, /<path [^>]*data-tracado=[^>]* d=|<path [^>]* d=[^>]*data-tracado=/)
+  assert.match(page, /<g id="rotulos-mapa"[^>]*\/>/)
+})
+
+test('a manchete e o folhetim apresentam o caso sem revelar as pistas do jogo', () => {
+  const story = page.match(/<article id="folhetim"[^>]*>([\s\S]*?)<\/article>/)[1]
+  assert.match(page, /SOFIA HOLMES ACEITA<\/text>\s*<text [^>]*>SEU MAIOR DESAFIO/)
+  assert.match(story, /investigadora Sofia Holmes/)
+  assert.match(story, /Continua…/)
+  assert.doesNotMatch(story, /distintivo|relógio|borboleta|selo/i)
 })
 
 test('o script atualiza o convite de teste e preserva o link dos convidados', async t => {
@@ -50,6 +61,11 @@ test('o script atualiza o convite de teste e preserva o link dos convidados', as
     data: '2032-02-29', hora: '14:15', local: 'Salão de teste', rua: 'Rua de exemplo, nº 10',
     bairro: 'Centro', cidade: 'Cidade de exemplo', uf: 'MG', cep: '00000-000', telefone: '5500000000000'
   }
+  const map = {
+    ruas: 'M1 2 3 4M5 6 7 8', avenidas: 'M20 10 40 55', acessos: 'M20 24 28 28',
+    trilhos: 'M-12 42 35 32', referencias: 'M110 230 179 200 180 250Z',
+    destino: 'M789 132 767 144 763 124Z', rotulos: [['Rua do Teste', 145, 75, -23.5, 15]]
+  }
   const seal = async event => {
     await writeFile(input, JSON.stringify(event))
     await run(process.execPath, [script])
@@ -58,6 +74,7 @@ test('o script atualiza o convite de teste e preserva o link dos convidados', as
     const keyText = url.hash.slice(1)
     assert.equal(url.origin, 'https://sofia-holmes.github.io')
     assert.ok([event.rua, event.telefone, event.data, keyText].every(value => !source.includes(value)))
+    if (event.mapa) assert.ok(!source.includes(map.destino) && !source.includes(map.rotulos[0][0]))
     const data = Buffer.from(source.match(marker)[1], 'base64url')
     const key = await webcrypto.subtle.importKey('raw', Buffer.from(keyText, 'base64url'), 'AES-GCM', false, ['decrypt'])
     const plain = await webcrypto.subtle.decrypt(
@@ -67,11 +84,13 @@ test('o script atualiza o convite de teste e preserva o link dos convidados', as
     return { url: url.href, source }
   }
   const first = await seal(fixture)
-  const second = await seal({ ...fixture, hora: '17:15' })
+  const second = await seal({ ...fixture, hora: '17:15', mapa: map })
   assert.equal(first.url, second.url)
   assert.notEqual(first.source, second.source)
   await assert.rejects(seal({ ...fixture, data: '2031-02-29' }), /data válida/)
   await assert.rejects(seal({ ...fixture, telefone: '000' }), /telefone com 55/)
+  await assert.rejects(seal({ ...fixture, mapa: { ...map, ruas: '<svg/>' } }), /Traçado inválido/)
+  await assert.rejects(seal({ ...fixture, mapa: { ...map, rotulos: [['Texto', 10]] } }), /rótulos do mapa/)
   await unlink(link)
   await assert.rejects(seal(fixture), /Recupere o link original/)
   assert.equal(await readFile(index, 'utf8'), second.source)

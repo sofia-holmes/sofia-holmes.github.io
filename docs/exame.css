@@ -248,3 +248,121 @@
     from { opacity: 0; transform: translateY(12px) rotate(-9deg) scale(.78); }
   }
 }
+
+.exame.com-folhetim, .exame.com-mapa {
+  max-width: calc(100% - 1.5rem);
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+}
+/* Na edição ampliada, o texto continua legível fora da gravura. */
+.exame.com-folhetim {
+  width: min(94%, 30rem);
+  padding: 2.9rem clamp(1.35rem, 6vw, 2.25rem) 1.2rem;
+}
+.com-folhetim .ampliacao {
+  height: min(29vh, 16rem);
+  height: min(29dvh, 16rem);
+  margin: 0 auto .3rem;
+}
+#folhetim {
+  max-width: 38ch;
+  margin: .5rem auto 0;
+  font: 500 clamp(1rem, 4.65vw, 1.2rem)/1.29 "Alegreya", Georgia, serif;
+  color: #321b0d;
+  text-align: left;
+  text-wrap: pretty;
+}
+#folhetim p { margin: 0; }
+#folhetim p + p { margin-top: .42em; }
+#folhetim p:first-child::first-letter {
+  float: left;
+  color: #741f16;
+  font: 700 3.4em/.78 "Alegreya", Georgia, serif;
+  padding-right: .08em;
+}
+#folhetim p:last-of-type { font-weight: 700; }
+#folhetim footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  color: #6e2014;
+  font: 400 1.55em/1 "Alex Brush", Georgia, serif;
+  margin: .38em 0 0;
+}
+#folhetim footer::before, #folhetim footer::after {
+  content: "";
+  height: 1px;
+  width: 1.8em;
+  background: #9d6734;
+}
+@media (max-height: 38rem) and (max-width: 32rem) {
+  .com-folhetim .ampliacao { height: 26vh; height: 26dvh; }
+  #folhetim { font-size: 1rem; line-height: 1.23; }
+  #folhetim p + p { margin-top: .34em; }
+}
+@media (max-height: 34rem) and (min-width: 32rem) {
+  .exame.com-folhetim {
+    width: min(96%, 49rem);
+    padding: 1.25rem 3.2rem 1.25rem 1rem;
+  }
+  .com-folhetim form {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+    gap: .66rem;
+  }
+  .com-folhetim .ampliacao { height: 13rem; }
+  .com-folhetim #nome-objeto { font-size: 1.88rem; }
+  #folhetim { font-size: 1rem; line-height: 1.18; }
+  #folhetim p + p { margin-top: .26em; }
+  #folhetim footer { margin-top: .24em; }
+}
+
+
+.exame.com-mapa {
+  width: min(94%, 35rem);
+  padding: 3.3rem 1rem 1rem;
+}
+.com-mapa .ampliacao {
+  height: auto;
+  aspect-ratio: 558 / 386;
+  margin: 0 auto .4rem;
+}
+#rota {
+  color: #381d0e;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(1rem, 4.7vw, 1.25rem);
+  text-wrap: balance;
+}
+#endereco-mapa { margin: .28rem .5rem .85rem; }
+#abrir-mapa {
+  width: fit-content;
+  min-height: 48px;
+  padding: .72em 1.26em;
+  font-size: clamp(1rem, 4.35vw, 1.15rem);
+  margin: auto;
+}
+#credito-mapa {
+  display: inline-block;
+  font-size: .8rem;
+  color: #694428;
+  margin-top: .4rem;
+  padding: .5rem .25rem;
+  text-underline-offset: .16em;
+}
+@media (max-height: 34rem) and (min-width: 32rem) {
+  .exame.com-mapa {
+    width: min(96%, 49rem);
+    padding: 2rem 2.8rem 1.3rem 1rem;
+  }
+  .com-mapa form {
+    display: grid;
+    grid-template-columns: 51% 1fr;
+    gap: .4rem;
+    align-items: center;
+  }
+  .com-mapa #nome-objeto { font-size: 1.88rem; }
+  #endereco-mapa { font-size: 1rem; }
+  #abrir-mapa { font-size: 1rem; padding-inline: .86em; }
+}
