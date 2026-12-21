@@ -72,6 +72,11 @@ body > main { width: 100%; }
 .capa-simples summary:focus-visible { outline: 3px solid var(--marfim); outline-offset: -5px; }
 
 .convite {
+  /* O lacre cobre a cera impressa na textura, só onde o envelope aparece. */
+  --lacre: 4.4% bottom / 22% 14.5%;
+  --papel-carta:
+    url("assets/lacre.webp") var(--lacre) no-repeat,
+    url("assets/papel.webp") center / 100% 100% no-repeat;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -91,7 +96,7 @@ body > main { width: 100%; }
   height: max(70%, 151cqw);
   max-height: 100%;
   z-index: -1;
-  background: url("assets/papel.webp") bottom center / 100% 100% no-repeat;
+  background: var(--papel-carta);
 }
 
 /* Cada desenho ocupa sua própria célula, com os contornos livres sobre a margem. */
@@ -350,7 +355,7 @@ h1 {
     align-content: center;
     grid-template-columns: minmax(0, 1fr);
     padding-block: 10% 25%;
-    background: url("assets/papel.webp") center / 100% 100% no-repeat;
+    background: var(--papel-carta);
   }
   .dedicatoria { display: block; padding-block: 5cqw 10cqw; }
   .dedicatoria p:first-child {
