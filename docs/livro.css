@@ -340,13 +340,25 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   background:radial-gradient(ellipse at center,#ffedb42b,#ffde950e 28%,transparent 54%);
 }
 .pouso { top: 29%; left: 77%; width: 19%; aspect-ratio: 1; }
+/* O aro acompanha a lupa mesmo durante a rotação da tela. Na grade, a
+   borboleta ocupa 2 × 5 células e o botão da lupa ocupa 3 × 6. */
+.pouso-lupa {
+  position: absolute;
+  left: 65%;
+  top: 38%;
+  width: calc(100% * 2 / 3);
+  height: calc(100% * 5 / 6);
+  transform: translate(-50%, -50%) rotate(28deg);
+  pointer-events: none;
+}
 .voo { position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; }
 .asas { display: block; position: absolute; inset: 0; perspective: 145px; }
 .asas svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .asas .asa { transform-origin: center; }
 .mesa[data-estado="arrastando"] .encadernado { cursor: grabbing; }
-.mesa:not([data-estado="aberto"]) .p-borboleta .peca,
-.mesa[data-estado="aberto"] .voo { visibility: hidden; }
+.mesa:not([data-estado="aberto"]) .p-borboleta,
+.mesa[data-pouso] .p-borboleta,
+.mesa[data-estado="aberto"]:not([data-pouso="voando"]) .voo { visibility: hidden; }
 .mesa[data-estado="aberto"] .guarda { pointer-events: auto; }
 
 /* A mesma escolha de formato orienta o voo, a dobra e o conteúdo da guarda. */
@@ -432,6 +444,15 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   .mesa:not([data-estado="aberto"]) .centelha { animation: faiscar 5.9s .1s ease-in-out; }
   .mesa[data-estado="fechado"] .asa-e { animation: abrir-esquerda 4.6s ease-in-out infinite; }
   .mesa[data-estado="fechado"] .asa-d { animation: abrir-direita 4.6s ease-in-out infinite; }
+  .mesa[data-estado="aberto"][data-pouso="lupa"] .asa { animation: asas-na-lupa 5s 5s ease-in-out infinite; }
+  .asa-e { --sentido: 1; }
+  .asa-d { --sentido: -1; }
+  @keyframes asas-na-lupa {
+    0%, 15%, 100% { transform: rotateY(0) scaleX(var(--sentido)); }
+    5% { transform: rotateY(calc(51deg * var(--sentido))) scaleX(var(--sentido)); }
+    9% { transform: rotateY(calc(10deg * var(--sentido))) scaleX(var(--sentido)); }
+    11% { transform: rotateY(calc(28deg * var(--sentido))) scaleX(var(--sentido)); }
+  }
   .mesa:not([data-estado="aberto"]) :is(.asa, .volume, .prancha, .sombra-capa, .voo, .luz-na-capa) { will-change: transform; }
   .luz-na-capa { transition:transform .12s linear; }
   @keyframes passar-luz {

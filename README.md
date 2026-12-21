@@ -42,7 +42,9 @@ O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da fe
 
 O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas`, `avenidas`, `acessos`, `trilhos`, `referencias` e `destino` em coordenadas inteiras do papel (comandos `M` e `Z`). Cada entrada de `rotulos` contém `[texto, x, y, rotação em graus, tamanho]`. A entrada do local corresponde à marca em `(760, 131)`. Se o endereço mudar, ajuste a planta ou remova o campo para manter apenas a ilustração de Londres e o link normal do Google Maps.
 
-[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. O evento `sofia:caso` comunica a solução, a restauração do caso resolvido e o reinício em `event.detail.resolvido`.
+[examinar.js](docs/examinar.js) controla as ampliações e o mistério. A lista `riddles` associa cada charada a um identificador de objeto. A lupa inicia o jogo ou relembra a pista atual. O relógio de bolso marca o horário do convite mesmo antes da solução. O progresso fica na aba, em `sessionStorage`, ou em memória se o navegador bloquear o armazenamento.
+
+Ao começar ou retomar o caso, a lupa emite `sofia:iniciar`. Na primeira partida, o livro fornece em `event.detail.voo` a promessa que adia o bilhete até a borboleta pousar à direita. O evento `sofia:examinar` informa o objeto em `event.detail.objeto`. O evento `sofia:caso` comunica a solução, a restauração do caso resolvido e o reinício em `event.detail.resolvido`.
 
 Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação.
 

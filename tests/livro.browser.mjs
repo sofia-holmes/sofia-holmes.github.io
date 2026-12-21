@@ -48,6 +48,16 @@ async function openPage(t, width, height, mode, motion) {
   return page
 }
 
+async function watchAngles(page) {
+  return page.locator('#horas, #minutos').evaluateAll(hands => Object.fromEntries(hands.map(hand => {
+    // No WebKit, a rotação original do SVG em <defs> não aparece no estilo computado.
+    if (!hand.style.transform) return [hand.id, hand.transform.baseVal.getItem(0).angle]
+    const { a, b } = new DOMMatrix(getComputedStyle(hand).transform)
+    const degrees = Math.atan2(b, a) * 180 / Math.PI
+    return [hand.id, Math.round((degrees + 360) * 10) / 10 % 360]
+  })))
+}
+
 async function checkFit(page) {
   const result = await page.evaluate(() => {
     const q = s => document.querySelector(s)
@@ -56,11 +66,21 @@ async function checkFit(page) {
     const sheet = rect('.convite')
     const art = rect('.cena')
     const root = document.documentElement
+    const lens = q('.p-lupa')
+    const perched = !lens.matches('[data-marca], [data-resolvido]')
+    const visible = selector => getComputedStyle(q(selector)).visibility === 'visible'
+    if (visible('.p-borboleta') === perched || visible('.asas') !== perched) failures.push('borboleta duplicada ou ausente')
+    if (perched) {
+      const b = rect('.asas')
+      const x = b.left + b.width / 2, y = b.top + b.height / 2
+      if (!lens.contains(document.elementFromPoint(x, y))) failures.push('pouso fora da lupa')
+    }
     if (root.scrollWidth > innerWidth || root.scrollHeight > innerHeight) failures.push('rolagem')
     if (sheet.left < 1 || sheet.right >= innerWidth || sheet.top < 1 || sheet.bottom >= innerHeight)
       failures.push('folha')
     const contents = 'h1, #sigilo, #recado, #data, .local, .acao'
     for (const el of document.querySelectorAll('.cena button, ' + contents)) {
+      if (perched && el.matches('.p-borboleta')) continue
       const box = el.getBoundingClientRect()
       if (!box.width) continue
       const id = el.id || el.className || el.tagName
@@ -155,7 +175,7 @@ test('se a animação falhar, a capa simples só revela a carta depois do toque'
   }
 })
 
-test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda expansão', async t => {
+test('a borboleta pousa na lupa, mexe as asas a cada cinco segundos e voa sem deslocar a folha', async t => {
   const page = await openPage(t, 360, 628, '', 'no-preference')
   assert.equal(await page.locator('.cena button:enabled').count(), 0)
   const before = await page.evaluate(() => {
@@ -175,10 +195,39 @@ test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda 
   assert.equal(await page.locator('.cena button:enabled').count(), 10)
   assert.equal(await page.locator('#dica-presente').isVisible(), false)
   await checkFit(page)
+  assert.deepEqual(await watchAngles(page), { horas: 135, minutos: 180 })
   const map = page.locator('.p-cartografia')
   const first = await map.screenshot()
-  await page.locator('.p-lupa').tap()
+  const beats = await page.locator('.p-lupa .asa').evaluateAll(wings => wings.map(wing => {
+    const [beat] = wing.getAnimations()
+    beat.pause()
+    const span = time => {
+      beat.currentTime = time
+      return Math.abs(new DOMMatrix(getComputedStyle(wing).transform).m11)
+    }
+    return [span(4900), span(5250), span(6000), span(10250)]
+  }))
+  assert.equal(beats.length, 2)
+  for (const [start, firstBeat, rest, secondBeat] of beats) {
+    assert.ok(start > .99 && firstBeat < .8 && rest > .99 && secondBeat < .8)
+  }
+  const perched = await page.locator('.asas').boundingBox()
+  // Registra a decolagem no evento de toque, sem depender da velocidade do navegador.
+  await page.locator('.p-lupa').evaluate(lens => {
+    lens.addEventListener('click', () => {
+      const drawing = document.querySelector('.voo')
+      window.decolou = drawing.contains(document.querySelector('.asas')) &&
+        drawing.getAnimations().length > 0 && !document.querySelector('#exame').open
+    }, { once: true })
+  })
+  await page.touchscreen.tap(perched.x + perched.width / 2, perched.y + perched.height / 2)
+  assert.equal(await page.evaluate(() => window.decolou), true)
+  await page.locator('#exame[open]').waitFor()
+  assert.equal(await page.locator('.asas').isVisible(), false)
+  assert.equal(await page.locator('.p-borboleta').isVisible(), true)
+  assert.equal(await page.locator('#pista').textContent(), 'Dou voltas sem sair do lugar.')
   await page.locator('.continuar').tap()
+  await checkFit(page)
   assert.ok(first.equals(await map.screenshot()), 'o mapa mudou ao tocar na página')
 })
 
@@ -188,8 +237,18 @@ test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as 
   await tap('.encadernado')
   assert.equal(await page.locator('#sigilo').isVisible(), true)
   assert.equal(await page.locator('#dica-presente').isVisible(), false)
+  assert.deepEqual(await watchAngles(page), { horas: 67.5, minutos: 90 })
+  assert.equal(await page.locator('.asas').evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   const before = await checkFit(page)
-  for (const id of ['lupa', 'relogio', 'borboleta', 'selo']) {
+  for (const id of ['lupa', 'relogio']) {
+    await tap('.p-' + id)
+    await tap('.continuar')
+  }
+  await page.reload()
+  await tap('.encadernado')
+  await page.locator('.p-lupa[data-marca="2"]').waitFor()
+  assert.deepEqual(await checkFit(page), before)
+  for (const id of ['borboleta', 'selo']) {
     await tap('.p-' + id)
     await tap('.continuar')
   }

@@ -134,7 +134,9 @@ As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta re
 
 Na primeira visita e a cada recarga, a primeira imagem é o livro fechado sobre a mesa. A luz e as asas começam a se mover quando a capa aparece. A carta permanece guardada até a pessoa abrir o livro, inclusive na apresentação estática.
 
-A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial. Com movimento reduzido, o livro abre diretamente na posição final por toque ou teclado.
+A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial.
+
+Antes da primeira pista, a borboleta pousa no aro da lupa e mexe as asas a cada cinco segundos. Tocar nela ou na lupa inicia o voo até a margem direita, acima do Big Ben. O bilhete abre ao fim do voo. Ao retomar a investigação, a borboleta já fica à direita. Com movimento reduzido, a abertura e a troca de posição são imediatas e as asas ficam paradas.
 
 ## Elevation & Depth
 
