@@ -59,7 +59,7 @@
       byId('endereco-mapa').textContent = byId('rua').textContent
       link.href = byId('mapa').href
     } else {
-      byId('endereco-mapa').textContent = map ? 'Resolva o caso para revelar o endereço. A lupa guarda a pista.' : ''
+      byId('endereco-mapa').textContent = map ? 'Resolva o caso para revelar o endereço.' : ''
       link.removeAttribute('href')
     }
     if (map) byId('credito-mapa').href = 'https://www.openstreetmap.org/copyright'

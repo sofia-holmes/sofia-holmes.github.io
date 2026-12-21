@@ -151,7 +151,6 @@ h1 {
   mix-blend-mode: multiply;
 }
 #sigilo svg { display: block; width: 50%; margin: 7% auto; }
-#sigilo p:last-child { font-size: .9em; font-weight: 700; color: #672515; }
 
 #data, .local {
   display: flex;
