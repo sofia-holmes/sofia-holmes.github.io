@@ -75,13 +75,9 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   grid-template-rows: auto minmax(0, 1fr);
   container-type: normal;
   margin: 0;
-  /* O lacre e as flores do papel começam a cerca de 17% da base. */
+  /* A carta lacrada e as flores dividem a faixa abaixo das ações. */
   --rodape: min(27.5cqw, 16cqh);
   --altura-papel: min(148cqw, 84cqh);
-  /* O centro da cera fica em 14,4% da largura e 93,2% da altura do papel. */
-  --largura-lacre: 12.375cqw;
-  --lacre: calc(14.4cqw - var(--largura-lacre) / 2)
-           calc(93.2% + .432 * var(--largura-lacre)) / var(--largura-lacre) auto;
   --texto: clamp(225px, 22cqh + 116px, 47cqw + 104px);
   background: var(--papel) url("assets/papel.webp") center 45% / 140% 190%;
   box-shadow: inset -3px 0 4px #61381542;
@@ -367,16 +363,14 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   background: url("assets/papel.webp") center / 100% 100% no-repeat;
   box-shadow: inset 5px 0 8px #49220042;
 }
-.dupla .carta::before, .dupla .carta::after {
+.dupla .carta::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.dupla .carta::after {
   background: linear-gradient(90deg, #3b1b08a3, #50230933 3%, transparent 12%);
 }
-.dupla .convite::before, .dupla .convite::after, .dupla .guarda > svg { display: none; }
+.dupla .convite::before, .dupla .guarda > svg { display: none; }
 .dupla .capa {
   position: absolute;
   inset: 1.2% 2.3% 1.2% 2.5%;
@@ -392,7 +386,6 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .dupla .prancha { right: -.9%; }
 /* As barras do navegador podem deixar menos de 310px em paisagem. */
 @media (max-height: 310px) {
-  .dupla .convite { --largura-lacre: 11.25cqw; }
   .dupla .tampo {
     --topo: max(6px, env(safe-area-inset-top));
     --base: calc(17px + env(safe-area-inset-bottom));

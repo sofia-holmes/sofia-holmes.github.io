@@ -49,6 +49,10 @@
   box-shadow: 0 0 0 4px #fff3d2;
   z-index: 2;
 }
+.p-envelope:focus-visible {
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 4px #fff3d2;
+}
 
 @media (hover: hover) {
   .objeto:enabled:hover { z-index: 1; }
@@ -98,6 +102,10 @@
   height: min(53vh, 20rem);
   height: min(53dvh, 20rem);
   margin: 1rem auto .7rem;
+}
+.exame:not(.com-pista) .ampliacao:has(> use[href="#envelope"]) {
+  height: auto;
+  max-height: 38dvh;
 }
 .exame #nome-objeto {
   margin: 0;

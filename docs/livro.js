@@ -69,7 +69,7 @@
   const reading = () => desk.dataset.estado === 'aberto'
   const sheen = find('.luz-na-capa')
   const artwork = invitation.querySelector('.capa')
-  const objects = artwork.querySelectorAll('button[data-objeto]')
+  const objects = invitation.querySelectorAll('button[data-objeto]')
   const letter = invitation.querySelector('.carta')
   const butterfly = artwork.querySelector('.p-borboleta')
   const wide = matchMedia('(min-width: 480px) and (orientation: landscape), (min-width: 700px)')

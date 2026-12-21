@@ -1,0 +1,4 @@
+{
+  "renderer": "Blender 4.5.18 LTS (Cycles)",
+  "description": "Envelope fechado de papel envelhecido, com abas modeladas individualmente e fundo transparente. O filete da aba e o lacre são aplicados em SVG para manter a mesma composição na carta e na ampliação."
+}

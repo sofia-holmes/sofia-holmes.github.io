@@ -73,7 +73,7 @@ body > main { width: 100%; }
 
 .convite {
   --altura-papel: max(70%, 151cqw);
-  --lacre: 9.4% 97.1% / 12.375% 8.25%;
+  --rodape: 27.5cqw;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -86,7 +86,7 @@ body > main { width: 100%; }
   container-type: inline-size;
 }
 
-.convite::before, .convite::after {
+.convite::before {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -94,20 +94,20 @@ body > main { width: 100%; }
   max-height: 100%;
   z-index: -1;
   pointer-events: none;
+  background: url("assets/papel.webp") center / 100% 100% no-repeat;
 }
 
-.convite::before { background: url("assets/papel.webp") center / 100% 100% no-repeat; }
-
-/* Cobrimos a cera impressa com uma área limpa do mesmo papel e as dobras
-   da aba. Assim o lacre pode mudar de tamanho sem revelar o anterior. */
-.convite::after, .dupla .carta::before {
-  background:
-    url("assets/lacre.webp") var(--lacre) no-repeat,
-    url("assets/dobra.svg") left bottom / 25% 16.667% no-repeat,
-    url("assets/papel.webp") top / 100% 123% no-repeat;
-  --recorte: radial-gradient(ellipse 9.2% 6% at 14.4% 93.2%, #000 85%, transparent);
-  -webkit-mask-image: var(--recorte);
-  mask-image: var(--recorte);
+/* O lacre ocupa 1/5 da gravura, descontada a margem transparente.
+   O envelope inteiro encolhe junto com o espaço livre abaixo das ações. */
+.convite .p-envelope {
+  --diametro-lacre: 30px;
+  position: absolute;
+  left: 3%;
+  bottom: calc(var(--rodape) / 2);
+  transform: translateY(50%);
+  width: min(var(--diametro-lacre) * 5, 46%, var(--rodape) * 1.52);
+  aspect-ratio: 1000 / 620;
+  min-height: 44px;
 }
 
 /* Cada desenho ocupa sua própria célula, com os contornos livres sobre a margem. */
@@ -150,7 +150,7 @@ body > main { width: 100%; }
 .carta {
   position: relative;
   container-type: inline-size;
-  padding-bottom: 23%;
+  padding-bottom: var(--rodape);
 }
 
 h1 {
@@ -355,7 +355,7 @@ h1 {
     z-index: 1;
     background: linear-gradient(90deg, transparent, #481f002c 40%, #36160078 49%, #34190096 50%, #fff5df4d 53%, transparent);
   }
-  .capa-simples .convite::after { left: 50%; height: 100%; z-index: auto; }
+  .capa-simples .p-envelope { left: 52%; --rodape: 12.5cqw; }
   .capa {
     container-type: inline-size;
     background: url("assets/papel.webp") center 10% / 125% 155%;

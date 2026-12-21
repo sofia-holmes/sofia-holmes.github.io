@@ -12,7 +12,7 @@ test('a abertura usa a própria carta e preserva os objetos do caso em uma únic
   assert.ok(letter && cover)
   assert.doesNotMatch(letter, /class="(?:mesa|voltar-capa|encadernado|asas|voo)\b/)
   assert.match(cover, /class="asas"/)
-  assert.equal(letter.match(/<button [^>]*data-objeto=/g)?.length, 10)
+  assert.equal(letter.match(/<button [^>]*data-objeto=/g)?.length, 11)
   assert.equal(page.match(/<button [^>]*data-objeto="borboleta"/g)?.length, 1)
   assert.doesNotMatch(cover, /data-objeto|#distintivo|data-lacre|id="detalhes"/)
   assert.doesNotMatch(page + script, /<(video|canvas|iframe)\b|createElement\(['"](?:video|canvas|iframe)['"]/i)

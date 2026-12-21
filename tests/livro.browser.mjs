@@ -60,7 +60,7 @@ async function checkFit(page) {
     if (sheet.left < 1 || sheet.right >= innerWidth || sheet.top < 1 || sheet.bottom >= innerHeight)
       failures.push('folha')
     const contents = 'h1, #sigilo, #recado, #data, .local, .acao'
-    for (const el of document.querySelectorAll('.cena button, ' + contents)) {
+    for (const el of document.querySelectorAll('button[data-objeto], ' + contents)) {
       const box = el.getBoundingClientRect()
       if (!box.width) continue
       const id = el.id || el.className || el.tagName
@@ -68,7 +68,7 @@ async function checkFit(page) {
         failures.push(id)
       if (el.matches(contents) && (box.bottom > sheet.bottom + 1 || box.top < sheet.top - 1))
         failures.push('fora do papel: ' + id)
-      if (el.matches('.acao') && box.height < 44) failures.push('toque: ' + id)
+      if (el.matches('.acao, .p-envelope') && box.height < 44) failures.push('toque: ' + id)
       const center = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
       if (el.matches('button, a') && !el.contains(center)) failures.push('obstruído: ' + id)
     }
@@ -82,6 +82,7 @@ async function checkFit(page) {
       const illustration = art.right <= sheet.left + 1
         ? sheet.height : parseFloat(getComputedStyle(q('.convite'), '::before').height)
       if (sheet.bottom - right.bottom < illustration * .172) failures.push('ações sobre as flores')
+      if (rect('.p-envelope').top < left.bottom) failures.push('carta lacrada sobre as ações')
     }
     return {
       failures,
@@ -180,6 +181,32 @@ test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda 
   await page.locator('.p-lupa').tap()
   await page.locator('.continuar').tap()
   assert.ok(first.equals(await map.screenshot()), 'o mapa mudou ao tocar na página')
+})
+
+test('a carta do rodapé amplia o envelope e o lacre sem resolver a pista do selo postal', async t => {
+  const page = await openPage(t, 390, 844, 'guest')
+  const envelope = page.locator('.p-envelope')
+  assert.ok(await envelope.isDisabled())
+  await page.locator('.encadernado').tap()
+  assert.equal(await page.locator('#envelope image').count(), 2)
+  await envelope.tap()
+  const image = page.locator('#exame[open] .ampliacao use')
+  assert.equal(await image.getAttribute('href'), '#envelope')
+  assert.equal(await page.locator('#nome-objeto').textContent(), 'Carta lacrada')
+  assert.ok(await page.locator('#pista').isHidden())
+  await page.keyboard.press('Escape')
+  await page.locator('.p-envelope:focus').waitFor()
+  for (const id of ['lupa', 'relogio', 'borboleta']) {
+    await page.locator('.p-' + id).tap()
+    await page.locator('.continuar').tap()
+  }
+  await envelope.press('Enter')
+  assert.equal(await image.getAttribute('href'), '#envelope')
+  assert.match(await page.locator('#etapa').textContent(), /Pista 3 de 3/)
+  assert.ok(await page.locator('#detalhes').isHidden())
+  await page.locator('.continuar').tap()
+  await page.locator('.p-selo').tap()
+  assert.equal(await image.getAttribute('href'), '#distintivo')
 })
 
 test('revelar os dados, ver as dicas e reiniciar preservam o enquadramento e as pistas', async t => {
