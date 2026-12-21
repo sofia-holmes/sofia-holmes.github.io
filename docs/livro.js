@@ -1,11 +1,7 @@
-;(() => {
+;(function prepareBook(assemble) {
   'use strict'
 
-  const invitation = document.querySelector('main.convite')
-  const template = document.getElementById('encadernacao')
   if (
-    !template ||
-    !invitation ||
     !window.CSS ||
     !CSS.supports('width', '1cqw') ||
     !CSS.supports('transform-style', 'preserve-3d') ||
@@ -14,6 +10,52 @@
     !('inert' in HTMLElement.prototype)
   )
     return
+
+  // Alguns navegadores criam uma folha de estilo até quando o download falha.
+  // Só retirar a carta da capa simples se os dois estilos foram aplicados.
+  const root = document.documentElement
+  const theme = getComputedStyle(root)
+  if (!theme.getPropertyValue('--papel') || !theme.getPropertyValue('--textura-mesa')) return
+
+  // Executado no cabeçalho, antes de o navegador poder desenhar a carta.
+  // A capa só precisa da textura da mesa e da fonte da encadernação.
+  const surface = new Promise(resolve => {
+    const texture = document.createElement('link')
+    texture.rel = 'preload'
+    texture.as = 'image'
+    texture.fetchPriority = 'high'
+    texture.href = 'assets/escrivaninha.webp'
+    texture.onload = texture.onerror = resolve
+    document.head.append(texture)
+  })
+  const ready = Promise.allSettled([surface, document.fonts.load('600 1em Alegreya')])
+  root.classList.add('com-livro', 'preparando-livro')
+
+  // Ao terminar de ler o HTML, os módulos das pistas e dos dados ainda podem
+  // estar a caminho. Montar agora permite mostrar a capa sem esperar por eles.
+  document.addEventListener('readystatechange', () => {
+    const fallback = document.querySelector('.capa-simples')
+    const invitation = fallback.querySelector('.convite')
+    const template = document.getElementById('encadernacao')
+    try {
+      assemble(invitation, template)
+      ready.then(() => root.classList.remove('preparando-livro'))
+    } catch (error) {
+      const desk = document.querySelector('.mesa')
+      if (desk) {
+        invitation.prepend(desk.querySelector('.capa'))
+        invitation.removeAttribute('aria-hidden')
+        invitation.querySelector('.carta').inert = false
+        for (const button of invitation.querySelectorAll('.objeto')) button.disabled = false
+        fallback.append(invitation)
+        desk.remove()
+      }
+      root.classList.remove('com-livro', 'preparando-livro')
+      throw error
+    }
+  }, { once: true })
+})(function assembleBook(invitation, template) {
+  'use strict'
 
   const desk = template.content.querySelector('.mesa')
   const find = (selector) => desk.querySelector(selector)
@@ -273,12 +315,11 @@
     if (!reading()) settle(1, false)
   })
 
-  invitation.after(desk)
-  document.documentElement.classList.add('com-livro')
+  invitation.closest('.capa-simples').after(desk)
   // A guarda precede a carta na leitura pelo teclado em duas páginas.
   volume.append(invitation)
   measure()
   const observer = new ResizeObserver(updateSize)
   observer.observe(surface)
   observer.observe(volume)
-})()
+})

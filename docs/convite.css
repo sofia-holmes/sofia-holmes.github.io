@@ -47,6 +47,30 @@ body {
   margin: 0;
 }
 
+/* O próprio HTML mantém a carta fechada até que o livro esteja montado.
+   Se a animação não estiver disponível, a capa simples abre a mesma carta. */
+body > main { width: 100%; }
+.capa-simples .convite { margin-inline: auto; }
+.capa-simples[open] > summary { display: none; }
+.capa-simples summary {
+  display: grid;
+  position: relative;
+  place-items: center;
+  margin: auto;
+  width: min(100vw, 92vh);
+  width: min(100vw, 92svh);
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.capa-simples summary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/capa-sofia-holmes.jpg") center / contain no-repeat;
+}
+.capa-simples summary::-webkit-details-marker { display: none; }
+.capa-simples summary:focus-visible { outline: 3px solid var(--marfim); outline-offset: -5px; }
+
 .convite {
   position: relative;
   display: grid;

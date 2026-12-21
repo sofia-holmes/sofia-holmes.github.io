@@ -132,6 +132,8 @@ As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta re
 
 ## Movimento
 
+Na primeira visita e a cada recarga, a primeira imagem é o livro fechado sobre a mesa. A luz e as asas começam a se mover quando a capa aparece. A carta permanece guardada até a pessoa abrir o livro, inclusive na apresentação estática.
+
 A abertura termina quando a capa chega à mesa. A sombra e a borboleta acompanham a virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial. Com movimento reduzido, o livro abre diretamente na posição final por toque ou teclado.
 
 ## Elevation & Depth

@@ -32,7 +32,9 @@ Para exibir o botão, inclua o objeto opcional `presentes` em `.private/festa.js
 
 ## Ilustração e mistério
 
-Toque na capa, arraste-a para a esquerda ou use Enter ou Espaço para abrir o livro. A carta continua sobre a mesa, em uma ou duas páginas conforme o espaço disponível. Para rever a capa, recarregue a página. Navegadores sem os recursos da animação mostram a carta diretamente.
+O convite começa com o livro fechado sobre a mesa, inclusive ao recarregar a página. Toque na capa, arraste-a para a esquerda ou use Enter ou Espaço para abrir. A carta continua sobre a mesa, em uma ou duas páginas conforme o espaço disponível.
+
+O HTML guarda a carta em um elemento `details` fechado. O [script do livro](docs/livro.js) inicia no cabeçalho e monta a capa assim que o navegador termina de ler o HTML, sem esperar pelos dados da festa. A primeira exibição aguarda a textura da mesa e a fonte da capa. Se a animação estiver indisponível, tocar na capa estática revela a mesma carta.
 
 O topo é composto por desenhos SVG, com as matrizes em `svg.gravuras` na própria página para que o WebKit também resolva as tintas, máscaras e recortes. Cada botão `data-objeto` referencia um desenho por ID e usa `data-quadro` para enquadrá-lo na ampliação. A [capa do livro](docs/assets/capa-sofia-holmes.jpg) aparece nos metadados de compartilhamento.
 

@@ -1,4 +1,8 @@
 /* A ilustração e a carta são as páginas do livro. A capa tem duas faces e uma charneira. */
+:root { --textura-mesa: url("assets/escrivaninha.webp"); }
+html.com-livro .capa-simples { display: none; }
+html.preparando-livro body { visibility: hidden; }
+html.preparando-livro .mesa :is(.asa, .reflexo-metal, .centelha) { animation-play-state: paused; }
 html.com-livro body { display: block; padding: 0; margin: 0; }
 html.com-livro body > .gravuras { top: 0; left: 0; }
 .mesa {
@@ -29,7 +33,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   .tampo { --tela: 100dvh; }
 }
 @media (max-width: 29rem) {
-  .tampo { background: #17261a url("assets/escrivaninha.webp") center center / auto 100% no-repeat; }
+  .tampo { background: #17261a var(--textura-mesa) center center / auto 100% no-repeat; }
 }
 .janela {
   position: absolute;
@@ -284,7 +288,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   border-radius: inherit;
 }
 .couro::before {
-  background: url("assets/escrivaninha.webp") center / auto 177%;
+  background: var(--textura-mesa) center / auto 177%;
   mix-blend-mode: screen;
   opacity: .51;
 }

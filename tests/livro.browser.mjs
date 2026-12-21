@@ -14,7 +14,7 @@ const fixture = {
 }
 const presentes = { roupas: 'Tamanho P', sapatos: 'Número 20', ideias: ['Bola de praia', 'Lápis de cor', 'Livros de aventura'] }
 
-async function openPage(t, width, height, mode, motion = 'reduce') {
+async function preparePage(t, width, height, mode, motion = 'reduce') {
   const party = await createParty(t)
   const invitation = await party.seal({ ...fixture, presentes })
   const hash = mode ? invitation[mode].hash : ''
@@ -37,7 +37,12 @@ async function openPage(t, width, height, mode, motion = 'reduce') {
     const path = fileURLToPath(new URL('../docs' + url.pathname, import.meta.url))
     return route.fulfill({ path })
   })
-  await page.goto('http://localhost/index.html' + hash)
+  return { page, url: 'http://localhost/index.html' + hash }
+}
+
+async function openPage(t, width, height, mode, motion) {
+  const { page, url } = await preparePage(t, width, height, mode, motion)
+  await page.goto(url)
   await page.evaluate(() => document.fonts.ready)
   if (mode) await page.waitForSelector(mode === 'direct' ? '#detalhes:not([hidden])' : '#sigilo:not([hidden])', { state: 'attached' })
   return page
@@ -89,6 +94,66 @@ async function checkFit(page) {
   assert.deepEqual(result.failures, [], JSON.stringify(result))
   return result
 }
+
+test('a primeira imagem é a capa, mesmo com os dados atrasados e ao recarregar a carta aberta', async t => {
+  const { page, url } = await preparePage(t, 360, 628, 'direct')
+  // O primeiro quadro incorreto já teria sumido se esperássemos o evento load.
+  await page.addInitScript(() => {
+    window.cartaAntesDaCapa = false
+    const check = () => {
+      const sheet = document.querySelector('.convite')
+      if (sheet?.getClientRects().length && !sheet.closest('.mesa') && getComputedStyle(sheet).visibility === 'visible') {
+        window.cartaAntesDaCapa = true
+      }
+      if (!document.querySelector('.mesa[data-estado="fechado"]')) requestAnimationFrame(check)
+    }
+    requestAnimationFrame(check)
+  })
+  for (const reload of [false, true]) {
+    let release
+    const pending = new Promise(resolve => { release = resolve })
+    await page.route('**/dados.js', async route => {
+      await pending
+      await route.fallback()
+    }, { times: 1 })
+    const options = { waitUntil: 'commit' }
+    try {
+      if (reload) await page.reload(options)
+      else await page.goto(url, options)
+      await page.waitForFunction(() => document.readyState !== 'loading')
+      assert.equal(await page.locator('.convite:not(.mesa .convite)').isVisible(), false, 'a carta apareceu antes da capa')
+      await page.locator('.mesa[data-estado="fechado"] .encadernado').waitFor()
+      assert.equal(await page.evaluate(() => window.cartaAntesDaCapa), false)
+      assert.equal(await page.locator('#detalhes').isVisible(), false)
+      assert.ok(await page.evaluate(() => document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('.encadernado') !== null))
+    } finally {
+      release()
+    }
+    await page.locator('#detalhes:not([hidden])').waitFor({ state: 'attached' })
+    assert.equal(await page.locator('.mesa').getAttribute('data-estado'), 'fechado')
+    await page.locator('.encadernado').tap()
+    await page.locator('.mesa[data-estado="aberto"] #detalhes').waitFor()
+  }
+})
+
+test('se a animação falhar, a capa simples só revela a carta depois do toque', async t => {
+  const { page, url } = await preparePage(t, 320, 568, 'direct')
+  const summary = page.locator('.capa-simples summary')
+  for (const resource of ['livro.js', 'livro.css']) {
+    await page.goto('about:blank')
+    await page.route('**/' + resource, route => route.abort(), { times: 2 })
+    await page.goto(url)
+    await page.locator('#detalhes:not([hidden])').waitFor({ state: 'attached' })
+    assert.equal(await summary.isVisible(), true)
+    assert.equal(await page.locator('.convite').isVisible(), false)
+    assert.match(await summary.evaluate(el => getComputedStyle(el, '::after').backgroundImage), /capa-sofia-holmes\.jpg/)
+    await summary.tap()
+    assert.equal(await page.locator('#dica-presente').isVisible(), true)
+    await page.reload()
+    assert.equal(await summary.isVisible(), true)
+    assert.equal(await page.locator('.convite').isVisible(), false)
+  }
+})
 
 test('a virada mantém a mesma folha e a mesma escala das gravuras, sem segunda expansão', async t => {
   const page = await openPage(t, 360, 628, '', 'no-preference')
