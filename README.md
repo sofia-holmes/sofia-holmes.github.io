@@ -26,6 +26,8 @@ Use Node.js 22.7 ou mais recente. O diretório local `.private/` está no `.giti
 
 ## Ilustração e mistério
 
+Toque na capa, arraste-a para a esquerda ou use Enter ou Espaço para abrir o livro. A carta continua sobre a mesa, em uma ou duas páginas conforme o espaço disponível. O marcador **Fechar livro** volta à capa e preserva a investigação. Navegadores sem os recursos da animação mostram a carta diretamente.
+
 O topo é composto por desenhos SVG, com as matrizes em `svg.gravuras` na própria página para que o WebKit também resolva as tintas, máscaras e recortes. Cada botão `data-objeto` referencia um desenho por ID e usa `data-quadro` para enquadrá-lo na ampliação. A [arte original](docs/assets/convite.jpg) aparece nos metadados de compartilhamento.
 
 O jornal abre o primeiro capítulo do folhetim. No link completo, a planta da festa substitui o mapa de Londres. O traçado foi adaptado de dados © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright), sob a ODbL. O desenho é carregado localmente, sem consultar um serviço de mapas. A leitura do jornal e a consulta ao local preservam a pista atual.
@@ -37,3 +39,17 @@ O campo opcional `mapa` de `.private/festa.json` guarda os caminhos SVG de `ruas
 Os estilos do [convite](docs/convite.css) e da [inspeção](docs/exame.css) estão separados. A página aceita toque, mouse e teclado. Enter ou Espaço abre o objeto, e Escape fecha a ampliação.
 
 As fontes Alegreya, Alex Brush e UnifrakturMaguntia são servidas localmente com suas [licenças](docs/fonts/).
+
+## Testar a abertura
+
+Execute `node --test` para os testes sem navegador. Os [testes de interação](tests/livro.browser.mjs) usam dados fictícios e leem a pasta `docs` sem iniciar um servidor. Eles exigem `playwright-core` e o navegador correspondente. No Linux, você pode manter essas ferramentas em uma pasta local ignorada pelo Git.
+
+```sh
+npm install --prefix .private/testes-livro --no-save playwright-core@1.59.1
+export NODE_PATH="$PWD/.private/testes-livro/node_modules"
+"$NODE_PATH/.bin/playwright-core" install chromium webkit
+node --test tests/livro.browser.mjs
+BROWSER=webkit node --test tests/livro.browser.mjs
+```
+
+Se já tiver o Chromium instalado, defina `CHROMIUM_PATH` com o caminho do executável para usá-lo nos testes.

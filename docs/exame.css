@@ -51,11 +51,11 @@
 }
 
 @media (hover: hover) {
-  .objeto:hover { z-index: 1; }
-  .objeto:hover .peca { transform: translateY(-2px) scale(1.045); }
+  .objeto:enabled:hover { z-index: 1; }
+  .objeto:enabled:hover .peca { transform: translateY(-2px) scale(1.045); }
 }
 
-.objeto:active .peca { transform: scale(.97); }
+.objeto:enabled:active .peca { transform: scale(.97); }
 .exame:not([open]) { display: none; }
 .exame {
   position: fixed;
@@ -216,7 +216,7 @@
 }
 .exame #investigar button:hover { filter: brightness(1.15); }
 
-@media (max-height: 34rem) and (min-width: 32rem) {
+@media (max-height: 34rem) and (min-width: 30rem) {
   .exame.com-pista {
     width: min(96%, 44rem);
     padding: 1.65rem 3.5rem 1.3rem 1.1rem;
@@ -301,7 +301,7 @@
   #folhetim { font-size: 1rem; line-height: 1.23; }
   #folhetim p + p { margin-top: .34em; }
 }
-@media (max-height: 34rem) and (min-width: 32rem) {
+@media (max-height: 34rem) and (min-width: 30rem) {
   .exame.com-folhetim {
     width: min(96%, 49rem);
     padding: 1.25rem 3.2rem 1.25rem 1rem;
@@ -351,7 +351,7 @@
   padding: .5rem .25rem;
   text-underline-offset: .16em;
 }
-@media (max-height: 34rem) and (min-width: 32rem) {
+@media (max-height: 42rem) and (min-width: 30rem) {
   .exame.com-mapa {
     width: min(96%, 49rem);
     padding: 2rem 2.8rem 1.3rem 1rem;
@@ -365,4 +365,19 @@
   .com-mapa #nome-objeto { font-size: 1.88rem; }
   #endereco-mapa { font-size: 1rem; }
   #abrir-mapa { font-size: 1rem; padding-inline: .86em; }
+}
+
+/* No celular baixo, priorize a leitura do capítulo e os comandos da última pista. */
+@media (max-height: 34rem) and (width < 30rem) {
+  .exame.com-folhetim { padding-block: 2.5rem 1rem; }
+  .com-folhetim .ampliacao { height: 19dvh; }
+  .exame.resolvido .ampliacao { height: 23dvh; }
+}
+@media (max-height: 23rem) and (min-width: 30rem) {
+  .exame:not(.com-pista, .com-mapa, .com-folhetim) .ampliacao { height: 38dvh; }
+  .exame.com-folhetim { padding-block: 1rem; }
+  .com-folhetim form { grid-template-columns: 25% 1fr; }
+  .com-mapa form { grid-template-columns: 44% 1fr; }
+  .exame.com-pista form { grid-template-columns: 25% 1fr; }
+  .exame.com-pista { padding-block: 1.1rem; }
 }

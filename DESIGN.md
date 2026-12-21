@@ -123,9 +123,13 @@ O título acompanha a largura da folha. No bilhete, a pista acompanha a largura 
 
 ## Layout
 
-A carta ocupa uma coluna de até 29rem. A capa distribui as gravuras em 12 colunas e 28 linhas, na proporção 1000 × 924. A partir de 46rem em telas quadradas ou horizontais, ou de 65rem em qualquer orientação, duas folhas iguais se encontram na dobra central.
+O livro aberto permanece sobre a escrivaninha. A folha, a dobra e a aba de fechar cabem juntas na tela. Em uma folha, as gravuras ficam acima da carta. Em duas, ficam na página esquerda e a carta na direita. O livro usa duas páginas a partir de 480px em paisagem ou de 700px em qualquer orientação.
 
-As placas ocupam dez e seis colunas equivalentes da carta. O espaço entre elas soma 6px ao intervalo proporcional. Em telas de até 34rem de altura e pelo menos 32rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
+As gravuras ocupam 12 colunas e 28 linhas na proporção 1000 × 924. A carta reserva a mesma posição para o título antes e depois de resolver o caso. Quando falta altura, as placas de confirmação e mapa ficam lado a lado. Em telas de até 34rem de altura e pelo menos 30rem de largura, o bilhete com pista põe a gravura à esquerda do texto.
+
+## Movimento
+
+A abertura termina quando a capa chega à mesa. A sombra, a borboleta e o marcador acompanham a mesma virada. Ao arrastar, a capa segue o dedo e pode voltar ao ponto inicial. Com a preferência de movimento reduzido, abrir e fechar por toque ou teclado leva diretamente à posição final.
 
 ## Elevation & Depth
 
