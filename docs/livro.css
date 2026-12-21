@@ -78,18 +78,17 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   /* O lacre e as flores do papel começam a cerca de 17% da base. */
   --rodape: min(27.5cqw, 16cqh);
   /* Mantém a cera redonda na dobra do envelope, mesmo com o papel mais baixo. */
-  --lacre: 4.4% calc(97% + 4cqw) / 22% auto;
+  --altura-papel: min(148cqw, 84cqh);
+  --lacre: 7.4% calc(95% + 4.9cqw) / 16.5% auto;
+  --raio-lacre: 9.5cqw;
   --texto: clamp(225px, 22cqh + 116px, 47cqw + 104px);
   background: var(--papel) url("assets/papel.webp") center 45% / 140% 190%;
   box-shadow: inset -3px 0 4px #61381542;
 }
 .mesa .convite::before {
-  display: block;
-  height: min(148cqw, 84cqh);
   -webkit-mask-image: linear-gradient(transparent, black 18%);
   mask-image: linear-gradient(transparent, black 18%);
 }
-.mesa .convite::after { display: none; }
 .mesa .capa { background: none; }
 .mesa .objeto:disabled { opacity: 1; cursor: default; }
 .mesa .dedicatoria { display: none; }
@@ -359,23 +358,24 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .dupla .volume { --lado: 50%; transform-origin: 75% 50%; }
 .dupla .convite {
   --rodape: 18.5cqh;
-  --lacre: 4.4% calc(97% + 2cqw) / 22% auto;
   margin-left: 50%;
   width: 50%;
   grid-template-rows: minmax(0, 1fr);
 }
 .dupla .carta {
-  background: var(--papel-carta);
+  background: url("assets/papel.webp") center / 100% 100% no-repeat;
   box-shadow: inset 5px 0 8px #49220042;
 }
-.dupla .carta::after {
+.dupla .carta::before, .dupla .carta::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #3b1b08a3, #50230933 3%, transparent 12%);
   pointer-events: none;
 }
-.dupla .convite::before, .dupla .guarda > svg { display: none; }
+.dupla .carta::after {
+  background: linear-gradient(90deg, #3b1b08a3, #50230933 3%, transparent 12%);
+}
+.dupla .convite::before, .dupla .convite::after, .dupla .guarda > svg { display: none; }
 .dupla .capa {
   position: absolute;
   inset: 1.2% 2.3% 1.2% 2.5%;
@@ -391,7 +391,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .dupla .prancha { right: -.9%; }
 /* As barras do navegador podem deixar menos de 310px em paisagem. */
 @media (max-height: 310px) {
-  .dupla .convite { --lacre: 5.5% calc(97% + 1.9cqw) / 20% auto; }
+  .dupla .convite { --lacre: 8.1% calc(95% + 4.5cqw) / 15% auto; }
   .dupla .tampo {
     --topo: max(6px, env(safe-area-inset-top));
     --base: calc(17px + env(safe-area-inset-bottom));

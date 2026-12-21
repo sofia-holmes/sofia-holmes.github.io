@@ -72,11 +72,8 @@ body > main { width: 100%; }
 .capa-simples summary:focus-visible { outline: 3px solid var(--marfim); outline-offset: -5px; }
 
 .convite {
-  /* O lacre cobre a cera impressa na textura, só onde o envelope aparece. */
-  --lacre: 4.4% bottom / 22% 14.5%;
-  --papel-carta:
-    url("assets/lacre.webp") var(--lacre) no-repeat,
-    url("assets/papel.webp") center / 100% 100% no-repeat;
+  --altura-papel: max(70%, 151cqw);
+  --lacre: 7.4% 98.8% / 16.5% 11%;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -89,14 +86,27 @@ body > main { width: 100%; }
   container-type: inline-size;
 }
 
-.convite::before {
+.convite::before, .convite::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: max(70%, 151cqw);
+  height: var(--altura-papel);
   max-height: 100%;
   z-index: -1;
-  background: var(--papel-carta);
+  pointer-events: none;
+}
+
+.convite::before { background: url("assets/papel.webp") center / 100% 100% no-repeat; }
+
+/* A cera original faz parte do papel. Reduzimos a textura só sob o novo
+   lacre, com uma transição suave nas dobras do envelope. */
+.convite::after, .dupla .carta::before {
+  background:
+    url("assets/lacre.webp") var(--lacre) no-repeat,
+    url("assets/papel.webp") 14.4% 94.5% / 75% 75% no-repeat;
+  --recorte: radial-gradient(ellipse 9.2% var(--raio-lacre, 6%) at 14.4% 93.2%, #000 85%, transparent);
+  -webkit-mask-image: var(--recorte);
+  mask-image: var(--recorte);
 }
 
 /* Cada desenho ocupa sua própria célula, com os contornos livres sobre a margem. */
@@ -338,14 +348,13 @@ h1 {
     width: min(84vw, max(44rem, 119svh), 72rem);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .convite::before { display: none; }
-  .convite::after {
-    content: "";
-    position: absolute;
+  .capa-simples .convite::before {
     inset: 0 47.5%;
+    height: auto;
+    z-index: 1;
     background: linear-gradient(90deg, transparent, #481f002c 40%, #36160078 49%, #34190096 50%, #fff5df4d 53%, transparent);
-    pointer-events: none;
   }
+  .capa-simples .convite::after { left: 50%; height: 100%; z-index: auto; }
   .capa {
     container-type: inline-size;
     background: url("assets/papel.webp") center 10% / 125% 155%;
@@ -355,7 +364,7 @@ h1 {
     align-content: center;
     grid-template-columns: minmax(0, 1fr);
     padding-block: 10% 25%;
-    background: var(--papel-carta);
+    background: url("assets/papel.webp") center / 100% 100% no-repeat;
   }
   .dedicatoria { display: block; padding-block: 5cqw 10cqw; }
   .dedicatoria p:first-child {
