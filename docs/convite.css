@@ -73,7 +73,7 @@ body > main { width: 100%; }
 
 .convite {
   --altura-papel: max(70%, 151cqw);
-  --lacre: 7.4% 98.8% / 16.5% 11%;
+  --lacre: 9.4% 97.1% / 12.375% 8.25%;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -98,13 +98,14 @@ body > main { width: 100%; }
 
 .convite::before { background: url("assets/papel.webp") center / 100% 100% no-repeat; }
 
-/* A cera original faz parte do papel. Reduzimos a textura só sob o novo
-   lacre, com uma transição suave nas dobras do envelope. */
+/* Cobrimos a cera impressa com uma área limpa do mesmo papel e as dobras
+   da aba. Assim o lacre pode mudar de tamanho sem revelar o anterior. */
 .convite::after, .dupla .carta::before {
   background:
     url("assets/lacre.webp") var(--lacre) no-repeat,
-    url("assets/papel.webp") 14.4% 94.5% / 75% 75% no-repeat;
-  --recorte: radial-gradient(ellipse 9.2% var(--raio-lacre, 6%) at 14.4% 93.2%, #000 85%, transparent);
+    url("assets/dobra.svg") left bottom / 25% 16.667% no-repeat,
+    url("assets/papel.webp") top / 100% 123% no-repeat;
+  --recorte: radial-gradient(ellipse 9.2% 6% at 14.4% 93.2%, #000 85%, transparent);
   -webkit-mask-image: var(--recorte);
   mask-image: var(--recorte);
 }

@@ -77,10 +77,11 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
   margin: 0;
   /* O lacre e as flores do papel começam a cerca de 17% da base. */
   --rodape: min(27.5cqw, 16cqh);
-  /* Mantém a cera redonda na dobra do envelope, mesmo com o papel mais baixo. */
   --altura-papel: min(148cqw, 84cqh);
-  --lacre: 7.4% calc(95% + 4.9cqw) / 16.5% auto;
-  --raio-lacre: 9.5cqw;
+  /* O centro da cera fica em 14,4% da largura e 93,2% da altura do papel. */
+  --largura-lacre: 12.375cqw;
+  --lacre: calc(14.4cqw - var(--largura-lacre) / 2)
+           calc(93.2% + .432 * var(--largura-lacre)) / var(--largura-lacre) auto;
   --texto: clamp(225px, 22cqh + 116px, 47cqw + 104px);
   background: var(--papel) url("assets/papel.webp") center 45% / 140% 190%;
   box-shadow: inset -3px 0 4px #61381542;
@@ -391,7 +392,7 @@ html.com-livro body > .gravuras { top: 0; left: 0; }
 .dupla .prancha { right: -.9%; }
 /* As barras do navegador podem deixar menos de 310px em paisagem. */
 @media (max-height: 310px) {
-  .dupla .convite { --lacre: 8.1% calc(95% + 4.5cqw) / 15% auto; }
+  .dupla .convite { --largura-lacre: 11.25cqw; }
   .dupla .tampo {
     --topo: max(6px, env(safe-area-inset-top));
     --base: calc(17px + env(safe-area-inset-bottom));

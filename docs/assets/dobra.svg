@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 256 256" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sombra" x2="0" y2="1">
+      <stop stop-color="#85431c" stop-opacity=".12"/>
+      <stop offset=".75" stop-color="#894114" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#823a0d" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="aba" x2=".25" y2="1">
+      <stop stop-color="#a15a1e" stop-opacity=".16"/>
+      <stop offset=".3" stop-color="#ffdfaa" stop-opacity=".14"/>
+      <stop offset=".85" stop-color="#ffe7be" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#bc763a" stop-opacity=".18"/>
+    </linearGradient>
+    <path id="dobra" d="M0 86 L67 151 Q94 177 112 195 T143 215 Q149 218 160 218 L183 214 L214 205 L256 190"/>
+  </defs>
+  <path fill="url(#sombra)" d="M0 35 256 114V280H0Z"/>
+  <path d="M0 239 83 197 139 176 182 233 221 280" stroke="#90491c" stroke-opacity=".5" stroke-width="2" fill="#944015" fill-opacity=".04"/>
+  <path d="M0 238 83 196 139 175 183 232 222 280" stroke="#ffe6b8" stroke-width="1.6" fill="none"/>
+  <path d="M55 201Q77 184 117 158L209 256" stroke="#b77943" stroke-opacity=".24" fill="none"/>
+  <g fill="none" stroke="#592004">
+    <use href="#dobra" y="4" opacity=".07" stroke-width="12"/>
+    <use href="#dobra" y="3" opacity=".13" stroke-width="6"/>
+    <use href="#dobra" y="1.5" opacity=".23" stroke-width="3"/>
+    <use href="#dobra" opacity=".76" stroke-width="1.6"/>
+  </g>
+  <path fill="url(#aba)" d="M0 35 256 114V190L214 205 183 214 160 218Q149 218 143 215Q128 211 112 195T67 151L0 86Z"/>
+  <use href="#dobra" y="-.9" fill="none" stroke="#ffe7b9" stroke-width="1.5" opacity=".75"/>
+  <path d="M0 39 126 77 256 119" stroke="#ffe9ba" stroke-width="2" fill="none" opacity=".55"/>
+</svg>
