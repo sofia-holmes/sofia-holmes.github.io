@@ -28,3 +28,11 @@ Antes de implementar ou abrir Pull Requests neste repositório, verifique sempre
 <!-- development-hq:end -->
 
 <!-- Instruções específicas deste repositório podem ser adicionadas abaixo desta linha sem serem sobrescritas pelo sync de governança. -->
+
+## Sofia Holmes
+
+A página publicada começa em `docs/index.html`. O roteiro de atualização está em `README.md`. A origem dos dados, o conteúdo do link e o lacre da página precisam representar a mesma edição do convite.
+
+Use `node --test` para as regras e `node --test tests/livro.browser.mjs` para a abertura do livro com os dados fictícios de `tests/festa-ficticia.mjs`. O segundo ensaio usa Playwright e o navegador descritos no README.
+
+**Alcance e reversão** — cada endereço enviado com `#dados=` carrega os dados daquela edição. Voltar a página publicada recupera o site, enquanto os links em circulação continuam com os dados originais. Compare um link fictício antigo e um novo na mesma versão da página.
